@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>产地直播 - 农鲜直供</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#22c55e',
+                        secondary: '#f97316',
+                        neutral: {
+                            100: '#f3f4f6',
+                            200: '#e5e7eb',
+                            300: '#d1d5db',
+                            400: '#9ca3af',
+                            500: '#6b7280',
+                            600: '#4b5563',
+                            700: '#374151',
+                            800: '#1f2937',
+                            900: '#111827',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+            .card-shadow {
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            }
+            .transition-all {
+                transition: all 0.3s ease;
+            }
+        }
+        
+        /* 自定义样式 */
+        .live-badge {
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+        
+        .gift-animation {
+            animation: slide-up 3s forwards;
+        }
+        
+        @keyframes slide-up {
+            0% {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+            10% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            90% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+        }
+        
+        .comment-animation {
+            animation: slide-in 8s forwards;
+        }
+        
+        @keyframes slide-in {
+            0% {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            10% {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            90% {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+        }
+        
+        .product-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .product-card:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-neutral-100 font-sans">
+    <!-- 顶部导航栏 -->
+    <header class="bg-white sticky top-0 z-50 shadow-sm">
+        <div class="container mx-auto px-4 py-3 flex items-center">
+            <button onclick="window.history.back()" class="text-neutral-600 mr-4">
+                <i class="fa fa-arrow-left text-lg"></i>
+            </button>
+            <h1 class="text-lg font-bold flex-1 text-center">产地直播</h1>
+            <div class="flex items-center space-x-4">
+                <a href="#" class="text-neutral-600">
+                    <i class="fa fa-share-alt text-lg"></i>
+                </a>
+                <a href="#" class="text-neutral-600">
+                    <i class="fa fa-ellipsis-v text-lg"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="pb-20">
+        <!-- 直播视频区域 -->
+        <section class="relative bg-black">
+            <div class="aspect-w-9 aspect-h-16 relative">
+                <video id="live-video" class="w-full h-full object-cover" poster="https://p3-doubao-search-sign.byteimg.com/pgc-image/4cf5af75be0149f4a288654297db363b~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821261&x-signature=GeAYch%2B%2BrH3SHaHx8j7jx5jfFPQ%3D" autoplay muted loop>
+                    <!-- 实际项目中应该使用真实的直播流地址 -->
+                    <source src="#" type="video/mp4">
+                    您的浏览器不支持视频播放。
+                </video>
+                
+                <!-- 直播状态 -->
+                <div class="absolute top-4 left-4 flex items-center">
+                    <span class="bg-red-500 text-white text-xs px-2 py-1 rounded-full flex items-center live-badge">
+                        <i class="fa fa-circle text-xs mr-1"></i>
+                        直播中
+                    </span>
+                </div>
+                
+                <!-- 观看人数 -->
+                <div class="absolute top-4 right-4 flex items-center bg-black/50 text-white text-xs px-2 py-1 rounded-full">
+                    <i class="fa fa-eye mr-1"></i>
+                    <span id="viewer-count">1,234</span>
+                </div>
+                
+                <!-- 农场信息 -->
+                <div class="absolute bottom-4 left-4 right-4">
+                    <div class="flex items-center">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1824127835362557967~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821261&x-signature=SDYaLgRKEb077qTJXSSllPZG5oY%3D" alt="李建国" class="w-10 h-10 rounded-full border-2 border-white">
+                        <div class="ml-2">
+                            <div class="flex items-center">
+                                <h3 class="text-white font-bold text-sm">云南鲜花种植基地</h3>
+                                <span class="ml-2 bg-green-500 text-white text-xs px-1 rounded">有机认证</span>
+                            </div>
+                            <p class="text-white/80 text-xs">李建国 · 种植15年</p>
+                        </div>
+                        <button class="ml-auto bg-secondary text-white text-xs px-3 py-1 rounded-full flex items-center">
+                            <i class="fa fa-plus mr-1"></i>
+                            关注
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 礼物动画区域 -->
+                <div id="gift-container" class="absolute top-1/2 left-0 right-0 pointer-events-none overflow-hidden">
+                    <!-- 礼物动画将在这里动态生成 -->
+                </div>
+                
+                <!-- 评论滚动区域 -->
+                <div id="comment-container" class="absolute bottom-20 left-0 right-0 pointer-events-none overflow-hidden">
+                    <!-- 评论将在这里动态生成 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 直播商品列表 -->
+        <section class="bg-white py-3">
+            <div class="container mx-auto px-4">
+                <div class="flex justify-between items-center mb-3">
+                    <h2 class="text-base font-bold flex items-center">
+                        <i class="fa fa-shopping-bag text-secondary mr-2"></i>
+                        直播商品
+                    </h2>
+                    <div class="flex items-center">
+                        <span class="text-xs text-neutral-500 mr-1">满50单享9折</span>
+                        <span class="text-xs bg-red-50 text-red-500 px-1 rounded">已售32单</span>
+                    </div>
+                </div>
+                
+                <div class="flex space-x-3 overflow-x-auto pb-2 -mx-1 px-1">
+                    <!-- 商品1 -->
+                    <div class="product-card flex-shrink-0 w-28 bg-white rounded-lg overflow-hidden shadow-sm border border-neutral-200">
+                        <div class="relative">
+                            <img src="https://p3-doubao-search-sign.byteimg.com/pgc-image/4cf5af75be0149f4a288654297db363b~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821261&x-signature=GeAYch%2B%2BrH3SHaHx8j7jx5jfFPQ%3D" alt="云南鲜花" class="w-full h-24 object-cover">
+                            <div class="absolute top-1 left-1 bg-red-500 text-white text-xs px-1 rounded">
+                                热卖
+                            </div>
+                        </div>
+                        <div class="p-2">
+                            <h3 class="text-xs font-medium line-clamp-2 h-8">云南新鲜玫瑰 10枝装 多种颜色可选</h3>
+                            <div class="flex justify-between items-center mt-1">
+                                <span class="text-secondary font-bold text-sm">¥29.9</span>
+                                <button class="bg-primary text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">
+                                    <i class="fa fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 商品2 -->
+                    <div class="product-card flex-shrink-0 w-28 bg-white rounded-lg overflow-hidden shadow-sm border border-neutral-200">
+                        <div class="relative">
+                            <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1060959709442080891~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821261&x-signature=idNQHBKnvenwNgqX2BWV4dvktkk%3D" alt="有机蔬菜" class="w-full h-24 object-cover">
+                            <div class="absolute top-1 left-1 bg-green-500 text-white text-xs px-1 rounded">
+                                有机
+                            </div>
+                        </div>
+                        <div class="p-2">
+                            <h3 class="text-xs font-medium line-clamp-2 h-8">有机蔬菜组合 当季新鲜 5种蔬菜混装</h3>
+                            <div class="flex justify-between items-center mt-1">
+                                <span class="text-secondary font-bold text-sm">¥29.9</span>
+                                <button class="bg-primary text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">
+                                    <i class="fa fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 商品3 -->
+                    <div class="product-card flex-shrink-0 w-28 bg-white rounded-lg overflow-hidden shadow-sm border border-neutral-200">
+                        <div class="relative">
+                            <img src="https://p11-doubao-search-sign.byteimg.com/labis/image/f46a31d94aad051840dceffc6dba1a30~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=4NZj4gkEbh95C1lFJHmAuvqpIRQ%3D" alt="云南冰糖橙" class="w-full h-24 object-cover">
+                            <div class="absolute top-1 left-1 bg-orange-500 text-white text-xs px-1 rounded">
+                                特惠
+                            </div>
+                        </div>
+                        <div class="p-2">
+                            <h3 class="text-xs font-medium line-clamp-2 h-8">云南高山冰糖橙 新鲜采摘 无农药种植</h3>
+                            <div class="flex justify-between items-center mt-1">
+                                <span class="text-secondary font-bold text-sm">¥19.9</span>
+                                <button class="bg-primary text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">
+                                    <i class="fa fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 商品4 -->
+                    <div class="product-card flex-shrink-0 w-28 bg-white rounded-lg overflow-hidden shadow-sm border border-neutral-200">
+                        <div class="relative">
+                            <img src="https://p3-doubao-search-sign.byteimg.com/ecom-shop-material/jpeg_m_87310ed0390234b948229a7a877e9d62_sx_712558_www1080-1440~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=BbKFM55rbSVliwcGTYzFe%2FL21PU%3D" alt="云南小黄姜" class="w-full h-24 object-cover">
+                        </div>
+                        <div class="p-2">
+                            <h3 class="text-xs font-medium line-clamp-2 h-8">云南小黄姜 高山种植 姜香浓郁</h3>
+                            <div class="flex justify-between items-center mt-1">
+                                <span class="text-secondary font-bold text-sm">¥15.9</span>
+                                <button class="bg-primary text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">
+                                    <i class="fa fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 商品5 -->
+                    <div class="product-card flex-shrink-0 w-28 bg-white rounded-lg overflow-hidden shadow-sm border border-neutral-200">
+                        <div class="relative">
+                            <img src="https://p11-doubao-search-sign.byteimg.com/labis/b36887421500fd1e1bf53ac9563872d4~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=FSp3fHlPDf3GiBBD8hJDfYXtE7w%3D" alt="新鲜水果拼盘" class="w-full h-24 object-cover">
+                        </div>
+                        <div class="p-2">
+                            <h3 class="text-xs font-medium line-clamp-2 h-8">新鲜水果拼盘 精选6种时令水果</h3>
+                            <div class="flex justify-between items-center mt-1">
+                                <span class="text-secondary font-bold text-sm">¥39.9</span>
+                                <button class="bg-primary text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">
+                                    <i class="fa fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 直播预告 -->
+        <section class="bg-white py-3 mt-2">
+            <div class="container mx-auto px-4">
+                <h2 class="text-base font-bold mb-3 flex items-center">
+                    <i class="fa fa-calendar text-blue-500 mr-2"></i>
+                    直播预告
+                </h2>
+                
+                <div class="space-y-3">
+                    <!-- 预告1 -->
+                    <div class="flex items-center bg-neutral-50 rounded-lg p-3">
+                        <div class="w-16 h-16 bg-neutral-200 rounded overflow-hidden flex-shrink-0">
+                            <img src="https://p3-doubao-search-sign.byteimg.com/ecom-shop-material/jpeg_m_0cd4e0b12ac1a6aca0d5f84b6c572a77_sx_964366_www800-800~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=Ym3rQsAnTcbsmLSaup01W60YjZQ%3D" alt="脐橙采摘直播" class="w-full h-full object-cover">
+                        </div>
+                        <div class="ml-3 flex-1">
+                            <div class="flex justify-between items-center">
+                                <h3 class="text-sm font-medium">江西赣南脐橙采摘</h3>
+                                <span class="text-xs bg-green-50 text-green-500 px-1 rounded">明天 10:00</span>
+                            </div>
+                            <p class="text-xs text-neutral-500 mt-1">带您了解脐橙采摘过程，品尝新鲜脐橙</p>
+                            <div class="flex items-center mt-1">
+                                <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1060959709442080891~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821261&x-signature=idNQHBKnvenwNgqX2BWV4dvktkk%3D" alt="果农" class="w-4 h-4 rounded-full">
+                                <span class="text-xs text-neutral-600 ml-1">陈果农</span>
+                                <span class="text-xs text-neutral-400 mx-1">·</span>
+                                <span class="text-xs text-neutral-500">已有1,234人预约</span>
+                            </div>
+                        </div>
+                        <button class="ml-2 bg-primary text-white text-xs px-3 py-1 rounded-full">
+                            预约
+                        </button>
+                    </div>
+                    
+                    <!-- 预告2 -->
+                    <div class="flex items-center bg-neutral-50 rounded-lg p-3">
+                        <div class="w-16 h-16 bg-neutral-200 rounded overflow-hidden flex-shrink-0">
+                            <img src="https://p3-doubao-search-sign.byteimg.com/ecom-shop-material/jpeg_m_87310ed0390234b948229a7a877e9d62_sx_712558_www1080-1440~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=BbKFM55rbSVliwcGTYzFe%2FL21PU%3D" alt="生姜种植直播" class="w-full h-full object-cover">
+                        </div>
+                        <div class="ml-3 flex-1">
+                            <div class="flex justify-between items-center">
+                                <h3 class="text-sm font-medium">云南小黄姜种植技术</h3>
+                                <span class="text-xs bg-green-50 text-green-500 px-1 rounded">明天 15:00</span>
+                            </div>
+                            <p class="text-xs text-neutral-500 mt-1">生姜种植专家分享种植技巧和经验</p>
+                            <div class="flex items-center mt-1">
+                                <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1824127835362557967~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821261&x-signature=SDYaLgRKEb077qTJXSSllPZG5oY%3D" alt="专家" class="w-4 h-4 rounded-full">
+                                <span class="text-xs text-neutral-600 ml-1">李专家</span>
+                                <span class="text-xs text-neutral-400 mx-1">·</span>
+                                <span class="text-xs text-neutral-500">已有876人预约</span>
+                            </div>
+                        </div>
+                        <button class="ml-2 bg-primary text-white text-xs px-3 py-1 rounded-full">
+                            预约
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 底部互动栏 -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-neutral-200 z-50 py-2">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center">
+                <div class="flex items-center space-x-4">
+                    <button class="w-8 h-8 flex items-center justify-center text-neutral-500">
+                        <i class="fa fa-thumbs-up text-lg"></i>
+                    </button>
+                    <button class="w-8 h-8 flex items-center justify-center text-neutral-500">
+                        <i class="fa fa-gift text-lg"></i>
+                    </button>
+                    <button class="w-8 h-8 flex items-center justify-center text-neutral-500">
+                        <i class="fa fa-share-alt text-lg"></i>
+                    </button>
+                </div>
+                <div class="flex-1 ml-4">
+                    <div class="relative">
+                        <input type="text" placeholder="说点什么..." class="w-full bg-neutral-100 rounded-full py-2 px-4 text-sm focus:outline-none focus:ring-2 focus:ring-primary">
+                        <button class="absolute right-1 top-1 bg-primary text-white rounded-full px-3 py-1 text-xs">
+                            发送
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 模拟直播视频播放
+        const video = document.getElementById('live-video');
+        video.addEventListener('click', function() {
+            if (video.paused) {
+                video.play();
+            } else {
+                video.pause();
+            }
+        });
+        
+        // 模拟观看人数增长
+        const viewerCount = document.getElementById('viewer-count');
+        let count = 1234;
+        
+        function updateViewerCount() {
+            count += Math.floor(Math.random() * 5) + 1;
+            viewerCount.textContent = count.toLocaleString();
+        }
+        
+        setInterval(updateViewerCount, 5000);
+        
+        // 模拟评论滚动
+        const commentContainer = document.getElementById('comment-container');
+        const comments = [
+            { user: '水果爱好者', content: '这个橙子看起来好新鲜啊！' },
+            { user: '健康生活', content: '有机种植的就是不一样，支持！' },
+            { user: '美食达人', content: '上次买的鲜花质量很好，这次再买一些。' },
+            { user: '家庭主妇', content: '生姜看起来不错，想试试。' },
+            { user: '厨房新手', content: '请问这个蔬菜组合怎么保存比较好？' },
+            { user: '团购团长', content: '我想给我们小区团一波，可以优惠吗？' }
+        ];
+        
+        function addComment() {
+            const randomComment = comments[Math.floor(Math.random() * comments.length)];
+            const commentElement = document.createElement('div');
+            commentElement.className = 'comment-animation mb-2 flex items-center';
+            commentElement.innerHTML = `
+                <div class="bg-black/50 text-white text-xs px-3 py-1 rounded-full flex items-center">
+                    <span class="text-secondary mr-1">${randomComment.user}:</span>
+                    <span>${randomComment.content}</span>
+                </div>
+            `;
+            commentContainer.appendChild(commentElement);
+            
+            // 8秒后移除评论
+            setTimeout(() => {
+                commentElement.remove();
+            }, 8000);
+        }
+        
+        // 每3-5秒添加一条评论
+        function scheduleComment() {
+            addComment();
+            const nextTime = Math.random() * 2000 + 3000; // 3-5秒
+            setTimeout(scheduleComment, nextTime);
+        }
+        
+        scheduleComment();
+        
+        // 模拟礼物动画
+        const giftContainer = document.getElementById('gift-container');
+        const gifts = [
+            { name: '鲜花', icon: 'fa fa-pagelines', color: 'text-pink-500' },
+            { name: '水果', icon: 'fa fa-apple', color: 'text-red-500' },
+            { name: '爱心', icon: 'fa fa-heart', color: 'text-red-500' },
+            { name: '火箭', icon: 'fa fa-rocket', color: 'text-orange-500' }
+        ];
+        
+        function addGift() {
+            const randomGift = gifts[Math.floor(Math.random() * gifts.length)];
+            const randomUser = comments[Math.floor(Math.random() * comments.length)].user;
+            const giftElement = document.createElement('div');
+            giftElement.className = 'gift-animation mb-4 flex justify-center';
+            giftElement.innerHTML = `
+                <div class="bg-black/50 text-white text-sm px-4 py-2 rounded-full flex items-center">
+                    <span class="text-secondary mr-2">${randomUser}</span>
+                    <span class="mr-2">送出了</span>
+                    <i class="fa ${randomGift.icon} ${randomGift.color} text-xl mr-2"></i>
+                    <span>${randomGift.name}</span>
+                </div>
+            `;
+            giftContainer.appendChild(giftElement);
+            
+            // 3秒后移除礼物
+            setTimeout(() => {
+                giftElement.remove();
+            }, 3000);
+        }
+        
+        // 每10-15秒添加一个礼物
+        function scheduleGift() {
+            addGift();
+            const nextTime = Math.random() * 5000 + 10000; // 10-15秒
+            setTimeout(scheduleGift, nextTime);
+        }
+        
+        scheduleGift();
+        
+        // 商品卡片点击事件
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.addEventListener('click', function() {
+                // 跳转到商品详情页
+                window.location.href = '../products/detail.html';
+            });
+        });
+        
+        // 购物车按钮点击事件
+        document.querySelectorAll('.bg-primary.text-white.rounded-full.w-5.h-5').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation(); // 阻止冒泡，避免触发卡片点击事件
+                alert('已添加到购物车');
+            });
+        });
+        
+        // 底部互动按钮点击事件
+        document.querySelectorAll('.fixed.bottom-0 button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if (this.querySelector('.fa-thumbs-up')) {
+                    // 点赞
+                    this.querySelector('.fa-thumbs-up').classList.add('text-primary');
+                    setTimeout(() => {
+                        this.querySelector('.fa-thumbs-up').classList.remove('text-primary');
+                    }, 500);
+                } else if (this.querySelector('.fa-gift')) {
+                    // 送礼物
+                    addGift();
+                } else if (this.querySelector('.fa-share-alt')) {
+                    // 分享
+                    alert('分享功能暂未开放');
+                } else if (this.textContent.trim() === '发送') {
+                    // 发送评论
+                    const input = this.parentElement.querySelector('input');
+                    if (input.value.trim()) {
+                        const commentElement = document.createElement('div');
+                        commentElement.className = 'comment-animation mb-2 flex items-center';
+                        commentElement.innerHTML = `
+                            <div class="bg-black/50 text-white text-xs px-3 py-1 rounded-full flex items-center">
+                                <span class="text-secondary mr-1">我:</span>
+                                <span>${input.value}</span>
+                            </div>
+                        `;
+                        commentContainer.appendChild(commentElement);
+                        
+                        // 8秒后移除评论
+                        setTimeout(() => {
+                            commentElement.remove();
+                        }, 8000);
+                        
+                        input.value = '';
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

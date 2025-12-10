@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>购物车 - 农鲜直供</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#22c55e',
+                        secondary: '#f97316',
+                        neutral: {
+                            100: '#f3f4f6',
+                            200: '#e5e7eb',
+                            300: '#d1d5db',
+                            400: '#9ca3af',
+                            500: '#6b7280',
+                            600: '#4b5563',
+                            700: '#374151',
+                            800: '#1f2937',
+                            900: '#111827',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+            .card-shadow {
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            }
+            .transition-all {
+                transition: all 0.3s ease;
+            }
+        }
+        
+        /* 自定义样式 */
+        .quantity-btn {
+            transition: all 0.3s ease;
+        }
+        .quantity-btn:active {
+            transform: scale(0.9);
+        }
+        .cart-item {
+            transition: all 0.3s ease;
+        }
+        .cart-item:active {
+            background-color: rgba(34, 197, 94, 0.05);
+        }
+        .checkbox-custom {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #d1d5db;
+            border-radius: 50%;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .checkbox-custom:checked {
+            background-color: #22c55e;
+            border-color: #22c55e;
+        }
+        .checkbox-custom:checked::after {
+            content: '\f00c';
+            font-family: 'FontAwesome';
+            color: white;
+            font-size: 12px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+    </style>
+</head>
+<body class="bg-neutral-100 font-sans">
+    <!-- 顶部导航栏 -->
+    <header class="bg-white sticky top-0 z-50 shadow-sm">
+        <div class="container mx-auto px-4 py-3 flex items-center">
+            <button onclick="window.history.back()" class="text-neutral-600 mr-4">
+                <i class="fa fa-arrow-left text-lg"></i>
+            </button>
+            <h1 class="text-lg font-bold flex-1 text-center">购物车</h1>
+            <button class="text-neutral-600">
+                <i class="fa fa-trash text-lg"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="pb-24">
+        <!-- 购物车商品列表 -->
+        <section class="bg-white mt-2">
+            <div class="container mx-auto px-4 py-3">
+                <!-- 购物车商品项 1 -->
+                <div class="cart-item flex items-center py-3 border-b border-neutral-100">
+                    <input type="checkbox" class="checkbox-custom mr-3" checked>
+                    <img src="https://p11-doubao-search-sign.byteimg.com/labis/image/f46a31d94aad051840dceffc6dba1a30~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=4NZj4gkEbh95C1lFJHmAuvqpIRQ%3D" alt="云南冰糖橙" class="w-20 h-20 object-cover rounded-lg">
+                    <div class="ml-3 flex-1">
+                        <h3 class="text-sm font-medium line-clamp-2">云南高山冰糖橙 新鲜采摘 无农药种植</h3>
+                        <div class="flex items-center mt-1">
+                            <span class="text-xs bg-green-100 text-green-600 px-1 rounded">有机认证</span>
+                            <span class="text-xs text-neutral-500 ml-2">500g/份</span>
+                        </div>
+                        <div class="flex justify-between items-center mt-2">
+                            <span class="text-secondary font-bold">¥19.9</span>
+                            <div class="flex items-center border border-neutral-200 rounded">
+                                <button class="quantity-btn w-7 h-7 flex items-center justify-center text-neutral-600 bg-neutral-50">-</button>
+                                <span class="w-8 text-center text-sm">2</span>
+                                <button class="quantity-btn w-7 h-7 flex items-center justify-center text-neutral-600 bg-neutral-50">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 购物车商品项 2 -->
+                <div class="cart-item flex items-center py-3 border-b border-neutral-100">
+                    <input type="checkbox" class="checkbox-custom mr-3" checked>
+                    <img src="https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1981926772013924353~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=REUu%2BSJhIOib0pBmxbsc3ILWk7g%3D" alt="有机蔬菜组合" class="w-20 h-20 object-cover rounded-lg">
+                    <div class="ml-3 flex-1">
+                        <h3 class="text-sm font-medium line-clamp-2">有机蔬菜组合 当季新鲜 5种蔬菜混装</h3>
+                        <div class="flex items-center mt-1">
+                            <span class="text-xs bg-green-100 text-green-600 px-1 rounded">有机认证</span>
+                            <span class="text-xs text-neutral-500 ml-2">1kg/份</span>
+                        </div>
+                        <div class="flex justify-between items-center mt-2">
+                            <span class="text-secondary font-bold">¥29.9</span>
+                            <div class="flex items-center border border-neutral-200 rounded">
+                                <button class="quantity-btn w-7 h-7 flex items-center justify-center text-neutral-600 bg-neutral-50">-</button>
+                                <span class="w-8 text-center text-sm">1</span>
+                                <button class="quantity-btn w-7 h-7 flex items-center justify-center text-neutral-600 bg-neutral-50">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 购物车商品项 3 -->
+                <div class="cart-item flex items-center py-3">
+                    <input type="checkbox" class="checkbox-custom mr-3">
+                    <img src="https://p3-doubao-search-sign.byteimg.com/ecom-shop-material/jpeg_m_87310ed0390234b948229a7a877e9d62_sx_712558_www1080-1440~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=BbKFM55rbSVliwcGTYzFe%2FL21PU%3D" alt="云南小黄姜" class="w-20 h-20 object-cover rounded-lg">
+                    <div class="ml-3 flex-1">
+                        <h3 class="text-sm font-medium line-clamp-2">云南小黄姜 高山种植 姜香浓郁 辛辣味足</h3>
+                        <div class="flex items-center mt-1">
+                            <span class="text-xs bg-green-100 text-green-600 px-1 rounded">有机认证</span>
+                            <span class="text-xs text-neutral-500 ml-2">300g/份</span>
+                        </div>
+                        <div class="flex justify-between items-center mt-2">
+                            <span class="text-secondary font-bold">¥15.9</span>
+                            <div class="flex items-center border border-neutral-200 rounded">
+                                <button class="quantity-btn w-7 h-7 flex items-center justify-center text-neutral-600 bg-neutral-50">-</button>
+                                <span class="w-8 text-center text-sm">3</span>
+                                <button class="quantity-btn w-7 h-7 flex items-center justify-center text-neutral-600 bg-neutral-50">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 推荐商品 -->
+        <section class="bg-white mt-2">
+            <div class="container mx-auto px-4 py-3">
+                <h2 class="text-base font-bold mb-3">猜你喜欢</h2>
+                <div class="grid grid-cols-2 gap-3">
+                    <!-- 推荐商品 1 -->
+                    <div class="product-card bg-white rounded-lg overflow-hidden shadow-md">
+                        <div class="relative">
+                            <img src="https://p11-doubao-search-sign.byteimg.com/labis/b36887421500fd1e1bf53ac9563872d4~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=FSp3fHlPDf3GiBBD8hJDfYXtE7w%3D" alt="新鲜水果拼盘" class="w-full h-32 object-cover">
+                            <div class="absolute top-2 left-2 bg-red-500 text-white text-xs px-1 rounded">
+                                热卖
+                            </div>
+                        </div>
+                        <div class="p-3">
+                            <h3 class="text-sm font-medium line-clamp-2 h-10">新鲜水果拼盘 精选6种时令水果</h3>
+                            <div class="flex justify-between items-center mt-2">
+                                <span class="text-secondary font-bold">¥39.9</span>
+                                <button class="bg-primary text-white rounded-full w-6 h-6 flex items-center justify-center text-xs">
+                                    <i class="fa fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 推荐商品 2 -->
+                    <div class="product-card bg-white rounded-lg overflow-hidden shadow-md">
+                        <div class="relative">
+                            <img src="https://p3-doubao-search-sign.byteimg.com/ecom-shop-material/jpeg_m_0cd4e0b12ac1a6aca0d5f84b6c572a77_sx_964366_www800-800~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=Ym3rQsAnTcbsmLSaup01W60YjZQ%3D" alt="江西赣南脐橙" class="w-full h-32 object-cover">
+                            <div class="absolute top-2 left-2 bg-orange-500 text-white text-xs px-1 rounded">
+                                特惠
+                            </div>
+                        </div>
+                        <div class="p-3">
+                            <h3 class="text-sm font-medium line-clamp-2 h-10">江西赣南脐橙 新鲜采摘 酸甜多汁</h3>
+                            <div class="flex justify-between items-center mt-2">
+                                <span class="text-secondary font-bold">¥25.9</span>
+                                <button class="bg-primary text-white rounded-full w-6 h-6 flex items-center justify-center text-xs">
+                                    <i class="fa fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 底部结算栏 -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-neutral-200 z-50">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <input type="checkbox" class="checkbox-custom mr-3" id="select-all" checked>
+                    <label for="select-all" class="text-sm text-neutral-600">全选</label>
+                </div>
+                <div class="flex items-center">
+                    <div class="text-right mr-4">
+                        <div class="text-sm">
+                            合计：<span class="text-secondary font-bold text-lg">¥69.7</span>
+                        </div>
+                        <div class="text-xs text-neutral-500">
+                            已优惠 ¥10.2
+                        </div>
+                    </div>
+                    <button class="bg-secondary text-white px-6 py-2 rounded-full font-medium">
+                        结算(3)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部导航栏 -->
+    <nav class="fixed bottom-16 left-0 right-0 bg-white border-t border-neutral-200 z-40">
+        <div class="container mx-auto">
+            <div class="flex justify-around">
+                <a href="../../index.html" class="flex flex-col items-center py-2 text-neutral-500">
+                    <i class="fa fa-home text-lg"></i>
+                    <span class="text-xs mt-1">首页</span>
+                </a>
+                <a href="../products/category.html" class="flex flex-col items-center py-2 text-neutral-500">
+                    <i class="fa fa-th-large text-lg"></i>
+                    <span class="text-xs mt-1">分类</span>
+                </a>
+                <a href="../live/index.html" class="flex flex-col items-center py-2 text-neutral-500">
+                    <i class="fa fa-video-camera text-lg"></i>
+                    <span class="text-xs mt-1">直播</span>
+                </a>
+                <a href="#" class="flex flex-col items-center py-2 text-primary">
+                    <i class="fa fa-shopping-cart text-lg"></i>
+                    <span class="text-xs mt-1">购物车</span>
+                </a>
+                <a href="../user/index.html" class="flex flex-col items-center py-2 text-neutral-500">
+                    <i class="fa fa-user text-lg"></i>
+                    <span class="text-xs mt-1">我的</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <script>
+        // 数量加减按钮点击事件
+        document.querySelectorAll('.quantity-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const quantitySpan = this.parentElement.querySelector('span');
+                let quantity = parseInt(quantitySpan.textContent);
+                
+                if (this.textContent === '+') {
+                    quantity++;
+                } else if (this.textContent === '-' && quantity > 1) {
+                    quantity--;
+                }
+                
+                quantitySpan.textContent = quantity;
+                updateTotalPrice();
+            });
+        });
+        
+        // 复选框点击事件
+        document.querySelectorAll('.checkbox-custom').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                updateTotalPrice();
+                
+                // 检查是否所有商品都被选中
+                const allItemCheckboxes = document.querySelectorAll('.cart-item .checkbox-custom');
+                const allChecked = Array.from(allItemCheckboxes).every(cb => cb.checked);
+                document.getElementById('select-all').checked = allChecked;
+            });
+        });
+        
+        // 全选按钮点击事件
+        document.getElementById('select-all').addEventListener('change', function() {
+            const allCheckboxes = document.querySelectorAll('.checkbox-custom');
+            allCheckboxes.forEach(checkbox => {
+                checkbox.checked = this.checked;
+            });
+            updateTotalPrice();
+        });
+        
+        // 更新总价
+        function updateTotalPrice() {
+            const cartItems = document.querySelectorAll('.cart-item');
+            let totalPrice = 0;
+            let selectedCount = 0;
+            
+            cartItems.forEach(item => {
+                const checkbox = item.querySelector('.checkbox-custom');
+                if (checkbox.checked) {
+                    const price = parseFloat(item.querySelector('.text-secondary').textContent.replace('¥', ''));
+                    const quantity = parseInt(item.querySelector('.flex.items-center.border span').textContent);
+                    totalPrice += price * quantity;
+                    selectedCount++;
+                }
+            });
+            
+            // 更新总价显示
+            document.querySelector('.text-secondary.font-bold.text-lg').textContent = `¥${totalPrice.toFixed(1)}`;
+            document.querySelector('.bg-secondary.text-white').textContent = `结算(${selectedCount})`;
+        }
+        
+        // 删除按钮点击事件
+        document.querySelector('header .fa-trash').parentElement.addEventListener('click', function() {
+            const selectedItems = document.querySelectorAll('.cart-item .checkbox-custom:checked');
+            if (selectedItems.length === 0) {
+                alert('请选择要删除的商品');
+                return;
+            }
+            
+            if (confirm('确定要删除选中的商品吗？')) {
+                selectedItems.forEach(checkbox => {
+                    const cartItem = checkbox.closest('.cart-item');
+                    cartItem.style.height = cartItem.offsetHeight + 'px';
+                    cartItem.style.overflow = 'hidden';
+                    
+                    setTimeout(() => {
+                        cartItem.style.height = '0';
+                        cartItem.style.padding = '0';
+                        cartItem.style.margin = '0';
+                        cartItem.style.opacity = '0';
+                        
+                        setTimeout(() => {
+                            cartItem.remove();
+                            updateTotalPrice();
+                            
+                            // 如果购物车为空，显示空状态
+                            if (document.querySelectorAll('.cart-item').length === 0) {
+                                showEmptyCart();
+                            }
+                        }, 300);
+                    }, 10);
+                });
+            }
+        });
+        
+        // 结算按钮点击事件
+        document.querySelector('.bg-secondary.text-white').addEventListener('click', function() {
+            const selectedItems = document.querySelectorAll('.cart-item .checkbox-custom:checked');
+            if (selectedItems.length === 0) {
+                alert('请选择要结算的商品');
+                return;
+            }
+            
+            // 跳转到订单确认页面
+            alert('跳转到订单确认页面');
+        });
+        
+        // 推荐商品点击事件
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.addEventListener('click', function() {
+                window.location.href = '../products/detail.html';
+            });
+        });
+        
+        // 推荐商品添加到购物车按钮点击事件
+        document.querySelectorAll('.product-card .bg-primary').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                alert('已添加到购物车');
+            });
+        });
+        
+        // 显示空购物车状态
+        function showEmptyCart() {
+            const main = document.querySelector('main');
+            main.innerHTML = `
+                <div class="flex flex-col items-center justify-center h-64">
+                    <i class="fa fa-shopping-cart text-neutral-300 text-5xl mb-4"></i>
+                    <p class="text-neutral-500 text-sm">购物车还是空的</p>
+                    <button class="mt-4 bg-primary text-white px-6 py-2 rounded-full text-sm">
+                        去逛逛
+                    </button>
+                </div>
+            `;
+            
+            // 去逛逛按钮点击事件
+            main.querySelector('button').addEventListener('click', function() {
+                window.location.href = '../../index.html';
+            });
+            
+            // 隐藏结算栏和推荐商品
+            document.querySelector('.fixed.bottom-0').style.display = 'none';
+            document.querySelector('.fixed.bottom-16').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

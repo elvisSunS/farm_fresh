@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>云南高山冰糖橙 - 商品详情</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#22c55e',
+                        secondary: '#f97316',
+                        neutral: {
+                            100: '#f3f4f6',
+                            200: '#e5e7eb',
+                            300: '#d1d5db',
+                            400: '#9ca3af',
+                            500: '#6b7280',
+                            600: '#4b5563',
+                            700: '#374151',
+                            800: '#1f2937',
+                            900: '#111827',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+            .card-shadow {
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            }
+            .transition-all {
+                transition: all 0.3s ease;
+            }
+        }
+        
+        /* 自定义样式 */
+        .swiper-container {
+            width: 100%;
+            height: 100%;
+        }
+        .swiper-slide {
+            text-align: center;
+            font-size: 18px;
+            background: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .swiper-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .tab-active {
+            color: #22c55e;
+            border-bottom: 2px solid #22c55e;
+        }
+        .step-active {
+            background-color: #22c55e;
+            color: white;
+        }
+        .step-line-active {
+            background-color: #22c55e;
+        }
+    </style>
+</head>
+<body class="bg-neutral-100 font-sans">
+    <!-- 顶部导航栏 -->
+    <header class="bg-white sticky top-0 z-50 shadow-sm">
+        <div class="container mx-auto px-4 py-3 flex items-center">
+            <button onclick="window.history.back()" class="text-neutral-600 mr-4">
+                <i class="fa fa-arrow-left text-lg"></i>
+            </button>
+            <h1 class="text-lg font-bold flex-1 text-center">商品详情</h1>
+            <div class="flex items-center space-x-4">
+                <a href="#" class="text-neutral-600">
+                    <i class="fa fa-share-alt text-lg"></i>
+                </a>
+                <a href="#" class="text-neutral-600">
+                    <i class="fa fa-heart-o text-lg"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="pb-20">
+        <!-- 商品图片轮播 -->
+        <section class="relative h-80 bg-white">
+            <div class="swiper-container h-full">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <img src="https://p11-doubao-search-sign.byteimg.com/labis/image/f46a31d94aad051840dceffc6dba1a30~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=4NZj4gkEbh95C1lFJHmAuvqpIRQ%3D" alt="云南冰糖橙">
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/ecom-shop-material/png_m_24adb1ff714c8dd8ef245086ef7531f6_sx_1836435_www1200-1200~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=kG27H7FC53togvKjKO1VNPayr4w%3D" alt="果园实景">
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1060959709442080891~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821261&x-signature=idNQHBKnvenwNgqX2BWV4dvktkk%3D" alt="果农采摘">
+                    </div>
+                </div>
+                <div class="absolute bottom-2 left-0 right-0 flex justify-center space-x-1">
+                    <span class="w-2 h-2 rounded-full bg-white/80"></span>
+                    <span class="w-2 h-2 rounded-full bg-white/40"></span>
+                    <span class="w-2 h-2 rounded-full bg-white/40"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 商品基本信息 -->
+        <section class="bg-white py-4 mt-2">
+            <div class="container mx-auto px-4">
+                <div class="flex items-baseline">
+                    <span class="text-secondary font-bold text-2xl">¥19.9</span>
+                    <span class="text-neutral-400 line-through ml-2 text-sm">¥29.9</span>
+                    <span class="ml-3 bg-red-50 text-red-500 text-xs px-2 py-1 rounded">限时特惠</span>
+                </div>
+                <h2 class="text-lg font-bold mt-2">云南高山冰糖橙 新鲜采摘 无农药种植</h2>
+                <div class="flex items-center mt-2">
+                    <div class="flex text-yellow-400 text-xs">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-half-o"></i>
+                    </div>
+                    <span class="text-xs text-neutral-500 ml-1">4.8 (234条评价)</span>
+                    <span class="text-xs text-neutral-400 mx-2">|</span>
+                    <span class="text-xs text-neutral-500">已售 1.2万件</span>
+                </div>
+                <div class="flex items-center mt-3 bg-green-50 p-2 rounded-lg">
+                    <i class="fa fa-leaf text-primary mr-2"></i>
+                    <span class="text-sm text-neutral-700">有机认证 · 无农药 · 自然成熟</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 配送信息 -->
+        <section class="bg-white py-4 mt-2">
+            <div class="container mx-auto px-4">
+                <div class="flex items-center">
+                    <div class="w-8 text-center">
+                        <i class="fa fa-truck text-primary"></i>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-neutral-700">配送方式</span>
+                            <span class="text-sm text-neutral-500">社区团购</span>
+                        </div>
+                        <div class="flex justify-between items-center mt-2">
+                            <span class="text-sm text-neutral-700">截单时间</span>
+                            <span class="text-sm text-neutral-500">今日18:00前下单，明天送达</span>
+                        </div>
+                        <div class="flex justify-between items-center mt-2">
+                            <span class="text-sm text-neutral-700">自提点</span>
+                            <span class="text-sm text-neutral-500 flex items-center">
+                                阳光小区团长 - 王阿姨
+                                <i class="fa fa-angle-right ml-1"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 商品详情标签页 -->
+        <section class="bg-white mt-2">
+            <div class="border-b border-neutral-200">
+                <div class="container mx-auto px-4">
+                    <div class="flex">
+                        <button class="py-3 px-4 text-sm tab-active">商品详情</button>
+                        <button class="py-3 px-4 text-sm text-neutral-500">溯源信息</button>
+                        <button class="py-3 px-4 text-sm text-neutral-500">用户评价(234)</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 商品详情内容 -->
+            <div class="container mx-auto px-4 py-4">
+                <div class="space-y-4">
+                    <div>
+                        <h3 class="text-base font-bold mb-2">商品介绍</h3>
+                        <p class="text-sm text-neutral-600 leading-relaxed">
+                            云南高山冰糖橙，种植于海拔1800米的高山地区，这里昼夜温差大，光照充足，土壤肥沃，非常适合橙子生长。我们采用有机种植方式，不使用任何化学农药和化肥，让橙子自然生长，自然成熟。
+                        </p>
+                        <p class="text-sm text-neutral-600 leading-relaxed mt-2">
+                            冰糖橙果实饱满，果皮薄而光滑，果肉细嫩多汁，甜度高，口感清爽，富含维生素C和多种矿物质，是您健康生活的理想选择。
+                        </p>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-base font-bold mb-2">规格参数</h3>
+                        <div class="bg-neutral-50 rounded-lg p-3">
+                            <div class="flex justify-between py-1">
+                                <span class="text-sm text-neutral-600">产地</span>
+                                <span class="text-sm text-neutral-800">云南省玉溪市新平县</span>
+                            </div>
+                            <div class="flex justify-between py-1">
+                                <span class="text-sm text-neutral-600">规格</span>
+                                <span class="text-sm text-neutral-800">5斤装（约12-15个）</span>
+                            </div>
+                            <div class="flex justify-between py-1">
+                                <span class="text-sm text-neutral-600">储存方式</span>
+                                <span class="text-sm text-neutral-800">常温避光保存，或冷藏</span>
+                            </div>
+                            <div class="flex justify-between py-1">
+                                <span class="text-sm text-neutral-600">保质期</span>
+                                <span class="text-sm text-neutral-800">15天</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-base font-bold mb-2">食用建议</h3>
+                        <p class="text-sm text-neutral-600 leading-relaxed">
+                            1. 橙子收到后，建议先放置2-3天，让其糖化，口感更佳。
+                        </p>
+                        <p class="text-sm text-neutral-600 leading-relaxed">
+                            2. 食用前用清水洗净，可连皮一起食用，皮中含有丰富的精油。
+                        </p>
+                        <p class="text-sm text-neutral-600 leading-relaxed">
+                            3. 也可榨汁饮用，或制作沙拉、甜点等。
+                        </p>
+                    </div>
+                    
+                    <!-- 商品图片展示 -->
+                    <div>
+                        <img src="https://p11-doubao-search-sign.byteimg.com/labis/image/f46a31d94aad051840dceffc6dba1a30~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=4NZj4gkEbh95C1lFJHmAuvqpIRQ%3D" alt="云南冰糖橙" class="w-full rounded-lg">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/ecom-shop-material/png_m_24adb1ff714c8dd8ef245086ef7531f6_sx_1836435_www1200-1200~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=kG27H7FC53togvKjKO1VNPayr4w%3D" alt="果园实景" class="w-full rounded-lg mt-2">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1060959709442080891~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821261&x-signature=idNQHBKnvenwNgqX2BWV4dvktkk%3D" alt="果农采摘" class="w-full rounded-lg mt-2">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 溯源信息（默认隐藏） -->
+        <section id="traceability-section" class="bg-white mt-2 hidden">
+            <div class="container mx-auto px-4 py-4">
+                <div class="space-y-4">
+                    <!-- 溯源二维码 -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-40 h-40 bg-white border border-neutral-200 flex items-center justify-center">
+                            <div class="w-32 h-32 bg-neutral-100 flex items-center justify-center">
+                                <span class="text-xs text-neutral-500">溯源二维码</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-neutral-500 mt-2">扫描二维码查看完整溯源信息</p>
+                    </div>
+                    
+                    <!-- 溯源步骤 -->
+                    <div>
+                        <h3 class="text-base font-bold mb-3">产品溯源</h3>
+                        
+                        <!-- 步骤条 -->
+                        <div class="flex items-center mb-4">
+                            <div class="flex flex-col items-center">
+                                <div class="w-6 h-6 rounded-full step-active flex items-center justify-center text-xs">1</div>
+                                <span class="text-xs text-neutral-600 mt-1">种植</span>
+                            </div>
+                            <div class="flex-1 h-1 bg-neutral-200 mx-2 step-line-active"></div>
+                            <div class="flex flex-col items-center">
+                                <div class="w-6 h-6 rounded-full step-active flex items-center justify-center text-xs">2</div>
+                                <span class="text-xs text-neutral-600 mt-1">采摘</span>
+                            </div>
+                            <div class="flex-1 h-1 bg-neutral-200 mx-2 step-line-active"></div>
+                            <div class="flex flex-col items-center">
+                                <div class="w-6 h-6 rounded-full step-active flex items-center justify-center text-xs">3</div>
+                                <span class="text-xs text-neutral-600 mt-1">检测</span>
+                            </div>
+                            <div class="flex-1 h-1 bg-neutral-200 mx-2 step-line-active"></div>
+                            <div class="flex flex-col items-center">
+                                <div class="w-6 h-6 rounded-full step-active flex items-center justify-center text-xs">4</div>
+                                <span class="text-xs text-neutral-600 mt-1">配送</span>
+                            </div>
+                        </div>
+                        
+                        <!-- 溯源详情 -->
+                        <div class="space-y-4">
+                            <!-- 种植信息 -->
+                            <div class="bg-neutral-50 rounded-lg p-3">
+                                <div class="flex items-center">
+                                    <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center mr-2">
+                                        <i class="fa fa-leaf text-primary text-xs"></i>
+                                    </div>
+                                    <h4 class="text-sm font-bold">种植信息</h4>
+                                </div>
+                                <div class="mt-2 ml-10">
+                                    <div class="flex justify-between py-1">
+                                        <span class="text-xs text-neutral-600">种植基地</span>
+                                        <span class="text-xs text-neutral-800">云南省玉溪市新平县高山果园</span>
+                                    </div>
+                                    <div class="flex justify-between py-1">
+                                        <span class="text-xs text-neutral-600">种植时间</span>
+                                        <span class="text-xs text-neutral-800">2023年3月</span>
+                                    </div>
+                                    <div class="flex justify-between py-1">
+                                        <span class="text-xs text-neutral-600">种植方式</span>
+                                        <span class="text-xs text-neutral-800">有机种植，无农药</span>
+                                    </div>
+                                    <div class="flex justify-between py-1">
+                                        <span class="text-xs text-neutral-600">负责人</span>
+                                        <span class="text-xs text-neutral-800">李建国</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 采摘信息 -->
+                            <div class="bg-neutral-50 rounded-lg p-3">
+                                <div class="flex items-center">
+                                    <div class="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center mr-2">
+                                        <i class="fa fa-hand-paper-o text-orange-500 text-xs"></i>
+                                    </div>
+                                    <h4 class="text-sm font-bold">采摘信息</h4>
+                                </div>
+                                <div class="mt-2 ml-10">
+                                    <div class="flex justify-between py-1">
+                                        <span class="text-xs text-neutral-600">采摘时间</span>
+                                        <span class="text-xs text-neutral-800">2023年11月15日</span>
+                                    </div>
+                                    <div class="flex justify-between py-1">
+                                        <span class="text-xs text-neutral-600">采摘批次</span>
+                                        <span class="text-xs text-neutral-800">20231115-002</span>
+                                    </div>
+                                    <div class="flex justify-between py-1">
+                                        <span class="text-xs text-neutral-600">成熟度</span>
+                                        <span class="text-xs text-neutral-800">8.5成熟</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 检测报告 -->
+                            <div class="bg-neutral-50 rounded-lg p-3">
+                                <div class="flex items-center">
+                                    <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center mr-2">
+                                        <i class="fa fa-check-square-o text-blue-500 text-xs"></i>
+                                    </div>
+                                    <h4 class="text-sm font-bold">检测报告</h4>
+                                </div>
+                                <div class="mt-2 ml-10">
+                                    <div class="flex justify-between py-1">
+                                        <span class="text-xs text-neutral-600">检测机构</span>
+                                        <span class="text-xs text-neutral-800">云南省农产品质量安全检测中心</span>
+                                    </div>
+                                    <div class="flex justify-between py-1">
+                                        <span class="text-xs text-neutral-600">检测时间</span>
+                                        <span class="text-xs text-neutral-800">2023年11月16日</span>
+                                    </div>
+                                    <div class="flex justify-between py-1">
+                                        <span class="text-xs text-neutral-600">检测结果</span>
+                                        <span class="text-xs text-green-600">合格，无农药残留</span>
+                                    </div>
+                                    <div class="mt-2">
+                                        <button class="text-xs text-primary flex items-center">
+                                            查看完整检测报告
+                                            <i class="fa fa-angle-right ml-1"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 配送信息 -->
+                            <div class="bg-neutral-50 rounded-lg p-3">
+                                <div class="flex items-center">
+                                    <div class="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center mr-2">
+                                        <i class="fa fa-truck text-red-500 text-xs"></i>
+                                    </div>
+                                    <h4 class="text-sm font-bold">配送信息</h4>
+                                </div>
+                                <div class="mt-2 ml-10">
+                                    <div class="flex justify-between py-1">
+                                        <span class="text-xs text-neutral-600">配送方式</span>
+                                        <span class="text-xs text-neutral-800">冷链物流</span>
+                                    </div>
+                                    <div class="flex justify-between py-1">
+                                        <span class="text-xs text-neutral-600">发货时间</span>
+                                        <span class="text-xs text-neutral-800">2023年11月16日</span>
+                                    </div>
+                                    <div class="flex justify-between py-1">
+                                        <span class="text-xs text-neutral-600">预计到达</span>
+                                        <span class="text-xs text-neutral-800">2023年11月17日</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 农户信息 -->
+                    <div>
+                        <h3 class="text-base font-bold mb-2">农户信息</h3>
+                        <div class="flex items-center bg-neutral-50 rounded-lg p-3">
+                            <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1824127835362557967~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821261&x-signature=SDYaLgRKEb077qTJXSSllPZG5oY%3D" alt="李建国" class="w-12 h-12 rounded-full object-cover">
+                            <div class="ml-3">
+                                <h4 class="text-sm font-bold">李建国</h4>
+                                <p class="text-xs text-neutral-500">种植经验：15年</p>
+                                <p class="text-xs text-neutral-500">有机认证：2018年获得</p>
+                            </div>
+                        </div>
+                        <div class="mt-2">
+                            <p class="text-sm text-neutral-600 leading-relaxed">
+                                李建国是云南省玉溪市新平县的一位资深果农，拥有15年的橙子种植经验。2018年，他决定转型有机种植，不再使用化学农药和化肥，而是采用传统的有机肥料和生物防治方法。虽然初期产量有所下降，但橙子的品质和口感得到了极大提升，深受消费者喜爱。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 用户评价（默认隐藏） -->
+        <section id="reviews-section" class="bg-white mt-2 hidden">
+            <div class="container mx-auto px-4 py-4">
+                <!-- 评分统计 -->
+                <div class="flex items-center mb-4">
+                    <div class="w-20 text-center">
+                        <div class="text-3xl font-bold text-secondary">4.8</div>
+                        <div class="flex justify-center text-yellow-400 text-xs mt-1">
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star-half-o"></i>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex items-center mb-1">
+                            <span class="text-xs text-neutral-600 w-8">5星</span>
+                            <div class="flex-1 h-2 bg-neutral-200 rounded-full overflow-hidden">
+                                <div class="h-full bg-yellow-400 rounded-full" style="width: 75%"></div>
+                            </div>
+                            <span class="text-xs text-neutral-500 w-8 text-right">75%</span>
+                        </div>
+                        <div class="flex items-center mb-1">
+                            <span class="text-xs text-neutral-600 w-8">4星</span>
+                            <div class="flex-1 h-2 bg-neutral-200 rounded-full overflow-hidden">
+                                <div class="h-full bg-yellow-400 rounded-full" style="width: 15%"></div>
+                            </div>
+                            <span class="text-xs text-neutral-500 w-8 text-right">15%</span>
+                        </div>
+                        <div class="flex items-center mb-1">
+                            <span class="text-xs text-neutral-600 w-8">3星</span>
+                            <div class="flex-1 h-2 bg-neutral-200 rounded-full overflow-hidden">
+                                <div class="h-full bg-yellow-400 rounded-full" style="width: 5%"></div>
+                            </div>
+                            <span class="text-xs text-neutral-500 w-8 text-right">5%</span>
+                        </div>
+                        <div class="flex items-center mb-1">
+                            <span class="text-xs text-neutral-600 w-8">2星</span>
+                            <div class="flex-1 h-2 bg-neutral-200 rounded-full overflow-hidden">
+                                <div class="h-full bg-yellow-400 rounded-full" style="width: 3%"></div>
+                            </div>
+                            <span class="text-xs text-neutral-500 w-8 text-right">3%</span>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="text-xs text-neutral-600 w-8">1星</span>
+                            <div class="flex-1 h-2 bg-neutral-200 rounded-full overflow-hidden">
+                                <div class="h-full bg-yellow-400 rounded-full" style="width: 2%"></div>
+                            </div>
+                            <span class="text-xs text-neutral-500 w-8 text-right">2%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 评价标签 -->
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <span class="bg-neutral-100 text-neutral-700 text-xs px-3 py-1 rounded-full">新鲜(124)</span>
+                    <span class="bg-neutral-100 text-neutral-700 text-xs px-3 py-1 rounded-full">甜度高(98)</span>
+                    <span class="bg-neutral-100 text-neutral-700 text-xs px-3 py-1 rounded-full">多汁(87)</span>
+                    <span class="bg-neutral-100 text-neutral-700 text-xs px-3 py-1 rounded-full">口感好(76)</span>
+                    <span class="bg-neutral-100 text-neutral-700 text-xs px-3 py-1 rounded-full">包装好(54)</span>
+                </div>
+                
+                <!-- 评价列表 -->
+                <div class="space-y-4">
+                    <!-- 评价1 -->
+                    <div class="border-b border-neutral-100 pb-4">
+                        <div class="flex justify-between items-start">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-neutral-200 flex items-center justify-center">
+                                    <span class="text-xs text-neutral-500">张</span>
+                                </div>
+                                <div class="ml-2">
+                                    <div class="text-xs font-medium">张先生</div>
+                                    <div class="flex text-yellow-400 text-xs mt-1">
+                                        <i class="fa fa-star"></i>
+                                        <i class="fa fa-star"></i>
+                                        <i class="fa fa-star"></i>
+                                        <i class="fa fa-star"></i>
+                                        <i class="fa fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-xs text-neutral-400">2023-11-10</div>
+                        </div>
+                        <div class="mt-2">
+                            <p class="text-sm text-neutral-700">橙子非常新鲜，口感很好，甜度适中，水分充足。包装也很用心，没有压坏的情况。孩子很喜欢吃，下次还会购买。</p>
+                        </div>
+                        <div class="mt-2 flex gap-2">
+                            <div class="w-16 h-16 bg-neutral-100 rounded overflow-hidden">
+                                <img src="https://p11-doubao-search-sign.byteimg.com/labis/image/f46a31d94aad051840dceffc6dba1a30~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=4NZj4gkEbh95C1lFJHmAuvqpIRQ%3D" alt="用户评价图片" class="w-full h-full object-cover">
+                            </div>
+                            <div class="w-16 h-16 bg-neutral-100 rounded overflow-hidden">
+                                <img src="https://p3-doubao-search-sign.byteimg.com/ecom-shop-material/png_m_24adb1ff714c8dd8ef245086ef7531f6_sx_1836435_www1200-1200~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=kG27H7FC53togvKjKO1VNPayr4w%3D" alt="用户评价图片" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 评价2 -->
+                    <div class="border-b border-neutral-100 pb-4">
+                        <div class="flex justify-between items-start">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-neutral-200 flex items-center justify-center">
+                                    <span class="text-xs text-neutral-500">李</span>
+                                </div>
+                                <div class="ml-2">
+                                    <div class="text-xs font-medium">李女士</div>
+                                    <div class="flex text-yellow-400 text-xs mt-1">
+                                        <i class="fa fa-star"></i>
+                                        <i class="fa fa-star"></i>
+                                        <i class="fa fa-star"></i>
+                                        <i class="fa fa-star"></i>
+                                        <i class="fa fa-star-o"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-xs text-neutral-400">2023-11-08</div>
+                        </div>
+                        <div class="mt-2">
+                            <p class="text-sm text-neutral-700">橙子收到了，很新鲜，但是有几个稍微有点青，放了两天后就变黄了，甜度也提高了。总体来说还是不错的，性价比高。</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 评价3 -->
+                    <div>
+                        <div class="flex justify-between items-start">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-neutral-200 flex items-center justify-center">
+                                    <span class="text-xs text-neutral-500">王</span>
+                                </div>
+                                <div class="ml-2">
+                                    <div class="text-xs font-medium">王女士</div>
+                                    <div class="flex text-yellow-400 text-xs mt-1">
+                                        <i class="fa fa-star"></i>
+                                        <i class="fa fa-star"></i>
+                                        <i class="fa fa-star"></i>
+                                        <i class="fa fa-star"></i>
+                                        <i class="fa fa-star-half-o"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-xs text-neutral-400">2023-11-05</div>
+                        </div>
+                        <div class="mt-2">
+                            <p class="text-sm text-neutral-700">这是我第三次购买了，橙子的品质一直很稳定，新鲜度高，口感好，家里人都很喜欢。团长服务也很好，送货及时，包装完好。</p>
+                        </div>
+                        <div class="mt-2 flex gap-2">
+                            <div class="w-16 h-16 bg-neutral-100 rounded overflow-hidden">
+                                <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1060959709442080891~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821261&x-signature=idNQHBKnvenwNgqX2BWV4dvktkk%3D" alt="用户评价图片" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 查看更多评价 -->
+                    <div class="text-center mt-4">
+                        <button class="text-primary text-sm flex items-center justify-center mx-auto">
+                            查看更多评价
+                            <i class="fa fa-angle-down ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 推荐商品 -->
+        <section class="bg-white py-4 mt-2">
+            <div class="container mx-auto px-4">
+                <h3 class="text-base font-bold mb-3">猜你喜欢</h3>
+                <div class="grid grid-cols-2 gap-3">
+                    <!-- 推荐商品1 -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-sm">
+                        <img src="https://p11-doubao-search-sign.byteimg.com/labis/b36887421500fd1e1bf53ac9563872d4~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=FSp3fHlPDf3GiBBD8hJDfYXtE7w%3D" alt="新鲜水果拼盘" class="w-full h-32 object-cover">
+                        <div class="p-2">
+                            <h4 class="text-xs font-medium line-clamp-2 h-8">新鲜水果拼盘 精选6种时令水果</h4>
+                            <div class="flex justify-between items-center mt-1">
+                                <span class="text-secondary font-bold text-sm">¥39.9</span>
+                                <span class="text-xs text-neutral-400">已售2.3万件</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 推荐商品2 -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-sm">
+                        <img src="https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1981926772013924353~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=REUu%2BSJhIOib0pBmxbsc3ILWk7g%3D" alt="有机蔬菜组合" class="w-full h-32 object-cover">
+                        <div class="p-2">
+                            <h4 class="text-xs font-medium line-clamp-2 h-8">有机蔬菜组合 当季新鲜 5种蔬菜混装</h4>
+                            <div class="flex justify-between items-center mt-1">
+                                <span class="text-secondary font-bold text-sm">¥29.9</span>
+                                <span class="text-xs text-neutral-400">已售1.8万件</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 底部购买栏 -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-neutral-200 z-50 py-2">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center">
+                <div class="flex items-center space-x-4">
+                    <a href="#" class="flex flex-col items-center">
+                        <i class="fa fa-home text-neutral-500 text-lg"></i>
+                        <span class="text-xs text-neutral-500 mt-1">首页</span>
+                    </a>
+                    <a href="#" class="flex flex-col items-center">
+                        <i class="fa fa-shopping-cart text-neutral-500 text-lg"></i>
+                        <span class="text-xs text-neutral-500 mt-1">购物车</span>
+                    </a>
+                </div>
+                <div class="flex-1 flex items-center ml-4">
+                    <div class="flex items-center border border-neutral-200 rounded-full">
+                        <button id="decrease-btn" class="w-8 h-8 flex items-center justify-center text-neutral-500">
+                            <i class="fa fa-minus text-xs"></i>
+                        </button>
+                        <input type="number" id="quantity" value="1" min="1" class="w-8 text-center text-sm border-x border-neutral-200">
+                        <button id="increase-btn" class="w-8 h-8 flex items-center justify-center text-neutral-500">
+                            <i class="fa fa-plus text-xs"></i>
+                        </button>
+                    </div>
+                    <button id="add-to-cart-btn" class="bg-primary text-white rounded-full px-4 py-2 text-sm ml-3">
+                        加入购物车
+                    </button>
+                    <button id="buy-now-btn" class="bg-secondary text-white rounded-full px-4 py-2 text-sm ml-2">
+                        立即购买
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 模拟轮播图自动切换
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.swiper-slide');
+        const dots = document.querySelectorAll('.swiper-container .rounded-full');
+        
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.style.display = i === index ? 'block' : 'none';
+            });
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('bg-white/80', i === index);
+                dot.classList.toggle('bg-white/40', i !== index);
+            });
+        }
+        
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+        
+        // 初始化显示第一张轮播图
+        showSlide(0);
+        
+        // 每3秒自动切换到下一张
+        setInterval(nextSlide, 3000);
+        
+        // 标签页切换
+        const tabs = document.querySelectorAll('.border-b button');
+        const detailSection = document.querySelector('.bg-white.mt-2:not(#traceability-section):not(#reviews-section)');
+        const traceabilitySection = document.getElementById('traceability-section');
+        const reviewsSection = document.getElementById('reviews-section');
+        
+        tabs.forEach((tab, index) => {
+            tab.addEventListener('click', function() {
+                // 移除所有标签页的激活状态
+                tabs.forEach(t => {
+                    t.classList.remove('tab-active');
+                    t.classList.add('text-neutral-500');
+                });
+                
+                // 激活当前标签页
+                this.classList.add('tab-active');
+                this.classList.remove('text-neutral-500');
+                
+                // 显示对应的内容区域
+                if (index === 0) {
+                    detailSection.classList.remove('hidden');
+                    traceabilitySection.classList.add('hidden');
+                    reviewsSection.classList.add('hidden');
+                } else if (index === 1) {
+                    detailSection.classList.add('hidden');
+                    traceabilitySection.classList.remove('hidden');
+                    reviewsSection.classList.add('hidden');
+                } else if (index === 2) {
+                    detailSection.classList.add('hidden');
+                    traceabilitySection.classList.add('hidden');
+                    reviewsSection.classList.remove('hidden');
+                }
+            });
+        });
+        
+        // 数量加减
+        const quantityInput = document.getElementById('quantity');
+        const decreaseBtn = document.getElementById('decrease-btn');
+        const increaseBtn = document.getElementById('increase-btn');
+        
+        decreaseBtn.addEventListener('click', function() {
+            let quantity = parseInt(quantityInput.value);
+            if (quantity > 1) {
+                quantityInput.value = quantity - 1;
+            }
+        });
+        
+        increaseBtn.addEventListener('click', function() {
+            let quantity = parseInt(quantityInput.value);
+            quantityInput.value = quantity + 1;
+        });
+        
+        // 加入购物车
+        const addToCartBtn = document.getElementById('add-to-cart-btn');
+        addToCartBtn.addEventListener('click', function() {
+            const quantity = parseInt(quantityInput.value);
+            alert(`已成功加入购物车，数量：${quantity}`);
+        });
+        
+        // 立即购买
+        const buyNowBtn = document.getElementById('buy-now-btn');
+        buyNowBtn.addEventListener('click', function() {
+            const quantity = parseInt(quantityInput.value);
+            alert(`即将跳转到结算页面，数量：${quantity}`);
+            // 实际项目中应该跳转到结算页面
+            // window.location.href = '../orders/checkout.html';
+        });
+    </script>
+</body>
+</html>

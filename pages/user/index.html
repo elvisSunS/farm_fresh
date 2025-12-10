@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人中心 - 农鲜直供</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#22c55e',
+                        secondary: '#f97316',
+                        neutral: {
+                            100: '#f3f4f6',
+                            200: '#e5e7eb',
+                            300: '#d1d5db',
+                            400: '#9ca3af',
+                            500: '#6b7280',
+                            600: '#4b5563',
+                            700: '#374151',
+                            800: '#1f2937',
+                            900: '#111827',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+            .card-shadow {
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            }
+            .transition-all {
+                transition: all 0.3s ease;
+            }
+        }
+        
+        /* 自定义样式 */
+        .menu-item {
+            transition: all 0.3s ease;
+        }
+        .menu-item:active {
+            background-color: rgba(34, 197, 94, 0.05);
+        }
+        .stat-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .stat-card:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-neutral-100 font-sans">
+    <!-- 顶部导航栏 -->
+    <header class="bg-white sticky top-0 z-50 shadow-sm">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <h1 class="text-lg font-bold">个人中心</h1>
+            <div class="flex items-center space-x-4">
+                <a href="#" class="text-neutral-600">
+                    <i class="fa fa-cog text-lg"></i>
+                </a>
+                <a href="#" class="text-neutral-600">
+                    <i class="fa fa-bell text-lg"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="pb-20">
+        <!-- 用户信息卡片 -->
+        <section class="bg-gradient-to-r from-primary to-green-600 text-white p-4">
+            <div class="container mx-auto">
+                <div class="flex items-center">
+                    <img src="https://p3-doubao-search-sign.byteimg.com/labis/4013c57f70c40b320c5f07431351612c~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821261&x-signature=8v2yU8b6q7p1m5n9r0t2e3w6z5c4x7a8s9d0f1g2h3j4k5l6~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821261&x-signature=8v2yU8b6q7p1m5n9r0t2e3w6z5c4x7a8s9d0f1g2h3j4k5l6" alt="用户头像" class="w-16 h-16 rounded-full border-2 border-white">
+                    <div class="ml-4">
+                        <h2 class="text-lg font-bold">张小鲜</h2>
+                        <p class="text-sm text-white/80">普通会员 | 积分: 235</p>
+                    </div>
+                    <button class="ml-auto bg-white/20 text-white px-4 py-1 rounded-full text-sm">
+                        编辑资料
+                    </button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 订单统计 -->
+        <section class="bg-white mt-2 p-4">
+            <div class="container mx-auto">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-base font-bold">我的订单</h2>
+                    <a href="#" class="text-sm text-neutral-500 flex items-center">
+                        全部订单
+                        <i class="fa fa-angle-right ml-1"></i>
+                    </a>
+                </div>
+                <div class="grid grid-cols-4 gap-2">
+                    <a href="#" class="stat-card flex flex-col items-center">
+                        <div class="w-10 h-10 rounded-full bg-red-50 flex items-center justify-center mb-1">
+                            <i class="fa fa-shopping-bag text-red-500"></i>
+                        </div>
+                        <span class="text-xs text-neutral-600">待付款</span>
+                        <span class="absolute -mt-8 -mr-2 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">2</span>
+                    </a>
+                    <a href="#" class="stat-card flex flex-col items-center">
+                        <div class="w-10 h-10 rounded-full bg-orange-50 flex items-center justify-center mb-1">
+                            <i class="fa fa-truck text-orange-500"></i>
+                        </div>
+                        <span class="text-xs text-neutral-600">待发货</span>
+                    </a>
+                    <a href="#" class="stat-card flex flex-col items-center relative">
+                        <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center mb-1">
+                            <i class="fa fa-truck text-blue-500"></i>
+                        </div>
+                        <span class="text-xs text-neutral-600">待收货</span>
+                        <span class="absolute -mt-8 -mr-2 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">1</span>
+                    </a>
+                    <a href="#" class="stat-card flex flex-col items-center">
+                        <div class="w-10 h-10 rounded-full bg-green-50 flex items-center justify-center mb-1">
+                            <i class="fa fa-comment text-green-500"></i>
+                        </div>
+                        <span class="text-xs text-neutral-600">待评价</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 功能菜单 -->
+        <section class="bg-white mt-2">
+            <div class="container mx-auto">
+                <!-- 第一组菜单 -->
+                <div class="border-b border-neutral-100">
+                    <a href="#" class="menu-item flex items-center justify-between py-4 px-4">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 rounded-full bg-purple-50 flex items-center justify-center mr-3">
+                                <i class="fa fa-heart text-purple-500"></i>
+                            </div>
+                            <span class="text-neutral-700">我的收藏</span>
+                        </div>
+                        <i class="fa fa-angle-right text-neutral-400"></i>
+                    </a>
+                    <a href="#" class="menu-item flex items-center justify-between py-4 px-4">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 rounded-full bg-yellow-50 flex items-center justify-center mr-3">
+                                <i class="fa fa-map-marker text-yellow-500"></i>
+                            </div>
+                            <span class="text-neutral-700">收货地址</span>
+                        </div>
+                        <i class="fa fa-angle-right text-neutral-400"></i>
+                    </a>
+                    <a href="#" class="menu-item flex items-center justify-between py-4 px-4">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 rounded-full bg-red-50 flex items-center justify-center mr-3">
+                                <i class="fa fa-ticket text-red-500"></i>
+                            </div>
+                            <span class="text-neutral-700">优惠券</span>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="text-xs text-red-500 mr-2">3张可用</span>
+                            <i class="fa fa-angle-right text-neutral-400"></i>
+                        </div>
+                    </a>
+                </div>
+                
+                <!-- 第二组菜单 -->
+                <div class="border-b border-neutral-100">
+                    <a href="#" class="menu-item flex items-center justify-between py-4 px-4">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 rounded-full bg-green-50 flex items-center justify-center mr-3">
+                                <i class="fa fa-leaf text-green-500"></i>
+                            </div>
+                            <span class="text-neutral-700">溯源查询</span>
+                        </div>
+                        <i class="fa fa-angle-right text-neutral-400"></i>
+                    </a>
+                    <a href="#" class="menu-item flex items-center justify-between py-4 px-4">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center mr-3">
+                                <i class="fa fa-headphones text-blue-500"></i>
+                            </div>
+                            <span class="text-neutral-700">客服中心</span>
+                        </div>
+                        <i class="fa fa-angle-right text-neutral-400"></i>
+                    </a>
+                    <a href="#" class="menu-item flex items-center justify-between py-4 px-4">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center mr-3">
+                                <i class="fa fa-question-circle text-gray-500"></i>
+                            </div>
+                            <span class="text-neutral-700">常见问题</span>
+                        </div>
+                        <i class="fa fa-angle-right text-neutral-400"></i>
+                    </a>
+                </div>
+                
+                <!-- 第三组菜单 -->
+                <a href="#" class="menu-item flex items-center justify-between py-4 px-4">
+                    <div class="flex items-center">
+                        <div class="w-8 h-8 rounded-full bg-pink-50 flex items-center justify-center mr-3">
+                            <i class="fa fa-user-plus text-pink-500"></i>
+                        </div>
+                        <span class="text-neutral-700">成为团长</span>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="text-xs text-green-500 mr-2">立即申请</span>
+                        <i class="fa fa-angle-right text-neutral-400"></i>
+                    </div>
+                </a>
+            </div>
+        </section>
+        
+        <!-- 退出登录 -->
+        <section class="mt-4 px-4">
+            <button class="w-full bg-white text-neutral-600 py-3 rounded-lg font-medium">
+                退出登录
+            </button>
+        </section>
+    </main>
+
+    <!-- 底部导航栏 -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-neutral-200 z-50">
+        <div class="container mx-auto">
+            <div class="flex justify-around">
+                <a href="../../index.html" class="flex flex-col items-center py-2 text-neutral-500">
+                    <i class="fa fa-home text-lg"></i>
+                    <span class="text-xs mt-1">首页</span>
+                </a>
+                <a href="../products/category.html" class="flex flex-col items-center py-2 text-neutral-500">
+                    <i class="fa fa-th-large text-lg"></i>
+                    <span class="text-xs mt-1">分类</span>
+                </a>
+                <a href="../live/index.html" class="flex flex-col items-center py-2 text-neutral-500">
+                    <i class="fa fa-video-camera text-lg"></i>
+                    <span class="text-xs mt-1">直播</span>
+                </a>
+                <a href="../cart/index.html" class="flex flex-col items-center py-2 text-neutral-500">
+                    <i class="fa fa-shopping-cart text-lg"></i>
+                    <span class="text-xs mt-1">购物车</span>
+                </a>
+                <a href="#" class="flex flex-col items-center py-2 text-primary">
+                    <i class="fa fa-user text-lg"></i>
+                    <span class="text-xs mt-1">我的</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <script>
+        // 菜单点击事件
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // 获取菜单名称
+                const menuName = this.querySelector('span').textContent;
+                
+                // 根据菜单名称执行不同的操作
+                switch(menuName) {
+                    case '我的收藏':
+                        alert('跳转到我的收藏页面');
+                        break;
+                    case '收货地址':
+                        alert('跳转到收货地址页面');
+                        break;
+                    case '优惠券':
+                        alert('跳转到优惠券页面');
+                        break;
+                    case '溯源查询':
+                        alert('跳转到溯源查询页面');
+                        break;
+                    case '客服中心':
+                        alert('跳转到客服中心页面');
+                        break;
+                    case '常见问题':
+                        alert('跳转到常见问题页面');
+                        break;
+                    case '成为团长':
+                        alert('跳转到团长申请页面');
+                        break;
+                    default:
+                        alert(`跳转到${menuName}页面`);
+                }
+            });
+        });
+        
+        // 订单状态点击事件
+        document.querySelectorAll('.stat-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // 获取订单状态
+                const status = this.querySelector('span').textContent;
+                alert(`跳转到${status}订单页面`);
+            });
+        });
+        
+        // 全部订单点击事件
+        document.querySelector('h2.text-base.font-bold + a').addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('跳转到全部订单页面');
+        });
+        
+        // 设置按钮点击事件
+        document.querySelector('.fa-cog').parentElement.addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('跳转到设置页面');
+        });
+        
+        // 消息通知点击事件
+        document.querySelector('.fa-bell').parentElement.addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('跳转到消息通知页面');
+        });
+        
+        // 编辑资料按钮点击事件
+        document.querySelector('.bg-white\\/20').addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('跳转到编辑资料页面');
+        });
+        
+        // 退出登录按钮点击事件
+        document.querySelector('.mt-4 button').addEventListener('click', function() {
+            if (confirm('确定要退出登录吗？')) {
+                alert('已退出登录');
+                // 这里可以添加跳转到登录页面的逻辑
+            }
+        });
+    </script>
+</body>
+</html>

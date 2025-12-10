@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>农鲜特供 - 生鲜电商平台</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- Swiper -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#22c55e',
+                        secondary: '#f97316',
+                        neutral: {
+                            100: '#f3f4f6',
+                            200: '#e5e7eb',
+                            300: '#d1d5db',
+                            400: '#9ca3af',
+                            500: '#6b7280',
+                            600: '#4b5563',
+                            700: '#374151',
+                            800: '#1f2937',
+                            900: '#111827',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'sm': '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
+                        'md': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
+                        'lg': '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+            .card-shadow {
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            }
+            .transition-all {
+                transition: all 0.3s ease;
+            }
+        }
+    </style>
+</head>
+<body class="bg-neutral-100 font-sans">
+    <!-- 顶部导航栏 -->
+    <header class="bg-white sticky top-0 z-50 shadow-sm">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center">
+                <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/6a65463437aa4986b18dc3b318377458~tplv-a9rns2rl98-image.image?rcl=202512092011178BCEB3947DE34D23713C&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1767874289&x-signature=QjJ1ZYLZkgBtaD6XsUZfObbZUyU%3D" alt="农鲜特供" class="h-8 w-8 rounded-full">
+                <h1 class="ml-2 text-lg font-bold text-primary">农鲜特供</h1>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="relative">
+                    <input type="text" placeholder="搜索商品" class="bg-neutral-100 rounded-full py-1 px-4 text-sm w-40 focus:outline-none focus:ring-2 focus:ring-primary">
+                    <i class="fa fa-search absolute right-3 top-1/2 transform -translate-y-1/2 text-neutral-400"></i>
+                </div>
+                <a href="#" class="text-neutral-600">
+                    <i class="fa fa-shopping-cart text-lg"></i>
+                    <span class="absolute -mt-1 -mr-1 bg-secondary text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">3</span>
+                </a>
+                <a href="#" class="text-neutral-600">
+                    <i class="fa fa-user text-lg"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="pb-20">
+        <!-- 轮播图 -->
+        <section class="relative h-64 bg-white">
+            <div class="swiper-container h-full">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide relative">
+                        <img src="https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1981926772013924353~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=REUu%2BSJhIOib0pBmxbsc3ILWk7g%3D" alt="新鲜有机蔬菜" class="w-full h-full object-cover">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/50 to-transparent p-4">
+                            <h3 class="text-white font-bold text-lg">有机蔬菜 产地直发</h3>
+                            <p class="text-white/80 text-sm">无农药种植 新鲜采摘</p>
+                        </div>
+                    </div>
+                    <div class="swiper-slide relative">
+                        <img src="https://p11-doubao-search-sign.byteimg.com/labis/b36887421500fd1e1bf53ac9563872d4~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=FSp3fHlPDf3GiBBD8hJDfYXtE7w%3D" alt="新鲜水果" class="w-full h-full object-cover">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/50 to-transparent p-4">
+                            <h3 class="text-white font-bold text-lg">时令水果 甜蜜直达</h3>
+                            <p class="text-white/80 text-sm">当季水果 自然成熟</p>
+                        </div>
+                    </div>
+                    <div class="swiper-slide relative">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/pgc-image/4cf5af75be0149f4a288654297db363b~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821261&x-signature=GeAYch%2B%2BrH3SHaHx8j7jx5jfFPQ%3D" alt="产地直播" class="w-full h-full object-cover">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/50 to-transparent p-4">
+                            <h3 class="text-white font-bold text-lg">产地直播 见证新鲜</h3>
+                            <p class="text-white/80 text-sm">每日10点 农场直播</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="absolute bottom-2 left-0 right-0 flex justify-center space-x-1 z-10">
+                    <span class="w-2 h-2 rounded-full bg-white/80"></span>
+                    <span class="w-2 h-2 rounded-full bg-white/40"></span>
+                    <span class="w-2 h-2 rounded-full bg-white/40"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 金刚区 -->
+        <section class="bg-white py-3 mt-2">
+            <div class="container mx-auto px-2">
+                <div class="grid grid-cols-5 gap-2">
+                    <div class="category-item flex flex-col items-center">
+                        <div class="w-[40pt] h-[40pt] rounded-full overflow-hidden flex items-center justify-center mb-1">
+                            <img src="https://p3-doubao-search-sign.byteimg.com/labis/7aac28eef11f285ed44b1d6541d9f7bd~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780835302&x-signature=pE9cXMYFusXPY8FCB6X1WzIsw8A%3D" alt="新鲜蔬菜" class="w-full h-full object-contain">
+                        </div>
+                        <span class="text-xs text-neutral-700">新鲜蔬菜</span>
+                    </div>
+                    <div class="category-item flex flex-col items-center">
+                        <div class="w-[40pt] h-[40pt] rounded-full overflow-hidden flex items-center justify-center mb-1">
+                            <img src="https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/923795444781940778~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780835302&x-signature=foSG77cfC9g0yvS8qpeNPVL7QwU%3D" alt="时令水果" class="w-full h-full object-contain">
+                        </div>
+                        <span class="text-xs text-neutral-700">时令水果</span>
+                    </div>
+                    <div class="category-item flex flex-col items-center">
+                        <div class="w-[40pt] h-[40pt] rounded-full overflow-hidden flex items-center justify-center mb-1">
+                            <img src="https://p26-doubao-search-sign.byteimg.com/labis/b411e97a0884ade8dc9f64e37e9dd203~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780835302&x-signature=SATvt90IciFEiwcMsPaya%2B9Vs%2BY%3D" alt="肉禽蛋" class="w-full h-full object-contain">
+                        </div>
+                        <span class="text-xs text-neutral-700">肉禽蛋</span>
+                    </div>
+                    <div class="category-item flex flex-col items-center">
+                        <div class="w-[40pt] h-[40pt] rounded-full overflow-hidden flex items-center justify-center mb-1">
+                            <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1997055588248846346~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780835302&x-signature=x20H6oxjREowe1QwEnd%2BQ3Kg8gE%3D" alt="粮油调味" class="w-full h-full object-contain">
+                        </div>
+                        <span class="text-xs text-neutral-700">粮油调味</span>
+                    </div>
+                    <div class="category-item flex flex-col items-center">
+                        <div class="w-[40pt] h-[40pt] rounded-full overflow-hidden flex items-center justify-center mb-1">
+                            <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1891004796899033145~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780835325&x-signature=RcmObNoJFuuXvJcg7qJJPFDm3aM%3D" alt="休闲零食" class="w-full h-full object-contain">
+                        </div>
+                        <span class="text-xs text-neutral-700">休闲零食</span>
+                    </div>
+                </div>
+                 <div class="grid grid-cols-5 gap-2 mt-3">
+                    <div class="category-item flex flex-col items-center">
+                        <div class="w-[40pt] h-[40pt] rounded-full overflow-hidden flex items-center justify-center mb-1">
+                            <img src="https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/2083216360255651852~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780835324&x-signature=MKbQVZm5SWYZyugEkb9iiFIHhDg%3D" alt="乳品烘焙" class="w-full h-full object-contain">
+                        </div>
+                        <span class="text-xs text-neutral-700">乳品烘焙</span>
+                    </div>
+                    <div class="category-item flex flex-col items-center">
+                        <div class="w-[40pt] h-[40pt] rounded-full overflow-hidden flex items-center justify-center mb-1">
+                            <img src="https://p3-doubao-search-sign.byteimg.com/labis/b67b30db90ffe63b79d3b5091aaa2f62~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780835325&x-signature=GEq9N04g30%2Bbdc2q%2FRUQRShnSF0%3D" alt="海鲜水产" class="w-full h-full object-contain">
+                        </div>
+                        <span class="text-xs text-neutral-700">海鲜水产</span>
+                    </div>
+                    <div class="category-item flex flex-col items-center">
+                        <div class="w-[40pt] h-[40pt] rounded-full overflow-hidden flex items-center justify-center mb-1">
+                            <img src="https://p3-doubao-search-sign.byteimg.com/pgc-image/4cf5af75be0149f4a288654297db363b~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821261&x-signature=GeAYch%2B%2BrH3SHaHx8j7jx5jfFPQ%3D" alt="产地直播" class="w-full h-full object-cover">
+                        </div>
+                        <span class="text-xs text-neutral-700">产地直播</span>
+                    </div>
+                    <div class="category-item flex flex-col items-center">
+                        <div class="w-[40pt] h-[40pt] rounded-full overflow-hidden flex items-center justify-center mb-1">
+                            <img src="https://p11-doubao-search-sign.byteimg.com/labis/3fb43d59ac37e629753e53d51a5c7f9a~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780835325&x-signature=FlPKOrF7rj6j9kRhbIUtBLCDKIM%3D" alt="今日特惠" class="w-full h-full object-contain">
+                        </div>
+                        <span class="text-xs text-neutral-700">今日特惠</span>
+                    </div>
+                    <div class="category-item flex flex-col items-center">
+                        <div class="w-[40pt] h-[40pt] rounded-full overflow-hidden flex items-center justify-center mb-1 bg-neutral-100">
+                            <i class="fa fa-th text-neutral-500 text-2xl"></i>
+                        </div>
+                        <span class="text-xs text-neutral-700">全部分类</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 今日直播 -->
+        <section class="bg-white py-4 mt-2">
+            <div class="container mx-auto px-4">
+                <div class="flex justify-between items-center mb-3">
+                    <h2 class="text-lg font-bold flex items-center">
+                        <i class="fa fa-video-camera text-secondary mr-2"></i>
+                        今日直播
+                    </h2>
+                    <a href="#" class="text-sm text-neutral-500 flex items-center">
+                        查看全部
+                        <i class="fa fa-angle-right ml-1"></i>
+                    </a>
+                </div>
+                <div class="flex space-x-3 overflow-x-auto pb-2 -mx-1 px-1">
+                    <div class="flex-shrink-0 w-36 bg-neutral-100 rounded-lg overflow-hidden relative">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/pgc-image/4cf5af75be0149f4a288654297db363b~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821261&x-signature=GeAYch%2B%2BrH3SHaHx8j7jx5jfFPQ%3D" alt="鲜花种植基地直播" class="w-full h-20 object-cover">
+                        <div class="absolute top-1 left-1 bg-red-500 text-white text-xs px-1 rounded">
+                            直播中
+                        </div>
+                        <div class="p-2">
+                            <h3 class="text-sm font-medium line-clamp-1">云南鲜花种植基地</h3>
+                            <p class="text-xs text-neutral-500 mt-1">观看人数: 1,234</p>
+                        </div>
+                    </div>
+                    <div class="flex-shrink-0 w-36 bg-neutral-100 rounded-lg overflow-hidden relative">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/ecom-shop-material/jpeg_m_0cd4e0b12ac1a6aca0d5f84b6c572a77_sx_964366_www800-800~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=Ym3rQsAnTcbsmLSaup01W60YjZQ%3D" alt="脐橙采摘直播" class="w-full h-20 object-cover">
+                        <div class="absolute top-1 left-1 bg-green-500 text-white text-xs px-1 rounded">
+                            10:00
+                        </div>
+                        <div class="p-2">
+                            <h3 class="text-sm font-medium line-clamp-1">江西赣南脐橙采摘</h3>
+                            <p class="text-xs text-neutral-500 mt-1">预告直播</p>
+                        </div>
+                    </div>
+                    <div class="flex-shrink-0 w-36 bg-neutral-100 rounded-lg overflow-hidden relative">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/ecom-shop-material/jpeg_m_87310ed0390234b948229a7a877e9d62_sx_712558_www1080-1440~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=BbKFM55rbSVliwcGTYzFe%2FL21PU%3D" alt="生姜种植直播" class="w-full h-20 object-cover">
+                        <div class="absolute top-1 left-1 bg-green-500 text-white text-xs px-1 rounded">
+                            15:00
+                        </div>
+                        <div class="p-2">
+                            <h3 class="text-sm font-medium line-clamp-1">云南小黄姜种植技术</h3>
+                            <p class="text-xs text-neutral-500 mt-1">预告直播</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 推荐商品 -->
+        <section class="bg-white py-4 mt-2">
+            <div class="container mx-auto px-4">
+                <div class="flex justify-between items-center mb-3">
+                    <h2 class="text-lg font-bold flex items-center">
+                        <i class="fa fa-star text-yellow-500 mr-2"></i>
+                        推荐商品
+                    </h2>
+                    <a href="#" class="text-sm text-neutral-500 flex items-center">
+                        查看全部
+                        <i class="fa fa-angle-right ml-1"></i>
+                    </a>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <!-- 商品卡片 1 -->
+                    <div class="product-card bg-white rounded-lg overflow-hidden shadow-md">
+                        <div class="relative">
+                            <img src="https://p3-doubao-search-sign.byteimg.com/labis/a44443d55d69000b6e435063bb5d2fc2~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780829280&x-signature=4ZsXeWaNca9bduNRxpN1C1qg36M%3D" alt="新鲜蔬菜" class="w-full h-40 object-cover">
+                            <div class="absolute top-2 left-2 bg-primary text-white text-xs px-1.5 py-0.5 rounded">
+                                有机
+                            </div>
+                        </div>
+                        <div class="p-3">
+                            <h3 class="text-sm font-medium line-clamp-2 h-10">有机西兰花 新鲜蔬菜 产地直发</h3>
+                            <div class="flex items-center justify-between mt-2">
+                                <div class="flex items-baseline">
+                                    <span class="text-secondary font-bold">¥12.9</span>
+                                    <span class="text-neutral-400 text-xs line-through ml-1">¥19.9</span>
+                                </div>
+                                <div class="flex items-center text-xs text-neutral-500">
+                                    <i class="fa fa-shopping-cart mr-1"></i>
+                                    234
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 商品卡片 2 -->
+                    <div class="product-card bg-white rounded-lg overflow-hidden shadow-md">
+                        <div class="relative">
+                            <img src="https://p11-doubao-search-sign.byteimg.com/labis/3569d7a02fcf6c43b21f0769b91aeaac~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780829280&x-signature=ApnbFce33Ra1FGV8Beu6XzZhv5M%3D" alt="时令水果" class="w-full h-40 object-cover">
+                            <div class="absolute top-2 left-2 bg-secondary text-white text-xs px-1.5 py-0.5 rounded">
+                                热卖
+                            </div>
+                        </div>
+                        <div class="p-3">
+                            <h3 class="text-sm font-medium line-clamp-2 h-10">新鲜草莓 红颜草莓 甜嫩多汁</h3>
+                            <div class="flex items-center justify-between mt-2">
+                                <div class="flex items-baseline">
+                                    <span class="text-secondary font-bold">¥29.9</span>
+                                    <span class="text-neutral-400 text-xs line-through ml-1">¥39.9</span>
+                                </div>
+                                <div class="flex items-center text-xs text-neutral-500">
+                                    <i class="fa fa-shopping-cart mr-1"></i>
+                                    567
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 商品卡片 3 -->
+                    <div class="product-card bg-white rounded-lg overflow-hidden shadow-md">
+                        <div class="relative">
+                            <img src="https://p11-doubao-search-sign.byteimg.com/labis/2e6ecbc2bb5a11d734a90a7d9f736049~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780829280&x-signature=CG%2BZTZSmsQcBhYEohzKRIcSSSf0%3D" alt="肉禽蛋" class="w-full h-40 object-cover">
+                            <div class="absolute top-2 left-2 bg-primary text-white text-xs px-1.5 py-0.5 rounded">
+                                土鸡蛋
+                            </div>
+                        </div>
+                        <div class="p-3">
+                            <h3 class="text-sm font-medium line-clamp-2 h-10">农家土鸡蛋 新鲜散养 无抗生素</h3>
+                            <div class="flex items-center justify-between mt-2">
+                                <div class="flex items-baseline">
+                                    <span class="text-secondary font-bold">¥25.9</span>
+                                    <span class="text-neutral-400 text-xs line-through ml-1">¥32.9</span>
+                                </div>
+                                <div class="flex items-center text-xs text-neutral-500">
+                                    <i class="fa fa-shopping-cart mr-1"></i>
+                                    342
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 商品卡片 4 -->
+                    <div class="product-card bg-white rounded-lg overflow-hidden shadow-md">
+                        <div class="relative">
+                            <img src="https://p3-doubao-search-sign.byteimg.com/ecom-shop-material/jpeg_m_0cb7dc7f7665a1b5b74e6bdacc79fb0d_sx_81340_www800-800~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780829281&x-signature=hCZWgOYHdmleZbOTs4YfcfCl6w0%3D" alt="粮油调味" class="w-full h-40 object-cover">
+                            <div class="absolute top-2 left-2 bg-primary text-white text-xs px-1.5 py-0.5 rounded">
+                                粮油
+                            </div>
+                        </div>
+                        <div class="p-3">
+                            <h3 class="text-sm font-medium line-clamp-2 h-10">有机大米 东北大米 5kg装</h3>
+                            <div class="flex items-center justify-between mt-2">
+                                <div class="flex items-baseline">
+                                    <span class="text-secondary font-bold">¥49.9</span>
+                                    <span class="text-neutral-400 text-xs line-through ml-1">¥59.9</span>
+                                </div>
+                                <div class="flex items-center text-xs text-neutral-500">
+                                    <i class="fa fa-shopping-cart mr-1"></i>
+                                    128
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 溯源故事 -->
+        <section class="bg-white py-4 mt-2">
+            <div class="container mx-auto px-4">
+                <div class="flex justify-between items-center mb-3">
+                    <h2 class="text-lg font-bold flex items-center">
+                        <i class="fa fa-book text-blue-500 mr-2"></i>
+                        溯源故事
+                    </h2>
+                    <a href="#" class="text-sm text-neutral-500 flex items-center">
+                        查看全部
+                        <i class="fa fa-angle-right ml-1"></i>
+                    </a>
+                </div>
+                <div class="grid grid-cols-1 gap-3">
+                    <div class="story-card bg-neutral-50 rounded-lg overflow-hidden flex">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/2239433065342042128~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780835302&x-signature=b0kDg%2BYwve1iYp7nD%2BWA7i1a8iM%3D" alt="溯源故事" class="w-1/3 h-24 object-cover">
+                        <div class="p-3 flex-1">
+                            <h3 class="text-sm font-medium line-clamp-2">探秘云南有机蔬菜种植基地</h3>
+                            <p class="text-xs text-neutral-500 mt-1 line-clamp-2">走进云南高原有机蔬菜种植基地，了解无农药种植全过程，从田间到餐桌的新鲜保障。</p>
+                            <div class="flex items-center justify-between mt-2">
+                                <span class="text-xs text-neutral-400">2025-12-09</span>
+                                <span class="text-xs text-neutral-400">阅读 1,234</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 底部导航栏 -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-neutral-200 z-50">
+        <div class="container mx-auto">
+            <div class="flex justify-around">
+                <a href="#" class="flex flex-col items-center py-2 text-primary">
+                    <i class="fa fa-home text-lg"></i>
+                    <span class="text-xs mt-1">首页</span>
+                </a>
+                <a href="pages/products/category.html" class="flex flex-col items-center py-2 text-neutral-500">
+                    <i class="fa fa-th-large text-lg"></i>
+                    <span class="text-xs mt-1">分类</span>
+                </a>
+                <a href="pages/live/index.html" class="flex flex-col items-center py-2 text-neutral-500">
+                    <i class="fa fa-video-camera text-lg"></i>
+                    <span class="text-xs mt-1">直播</span>
+                </a>
+                <a href="pages/cart/index.html" class="flex flex-col items-center py-2 text-neutral-500">
+                    <i class="fa fa-shopping-cart text-lg"></i>
+                    <span class="text-xs mt-1">购物车</span>
+                </a>
+                <a href="pages/user/index.html" class="flex flex-col items-center py-2 text-neutral-500">
+                    <i class="fa fa-user text-lg"></i>
+                    <span class="text-xs mt-1">我的</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 模拟直播悬浮窗 -->
+    <div class="fixed bottom-20 right-4 z-40">
+        <button class="bg-secondary text-white rounded-full w-12 h-12 flex items-center justify-center shadow-lg">
+            <i class="fa fa-video-camera"></i>
+        </button>
+    </div>
+
+    <script>
+        // 初始化轮播图
+        document.addEventListener('DOMContentLoaded', function() {
+            const swiper = new Swiper('.swiper-container', {
+                slidesPerView: 1,
+                spaceBetween: 0,
+                loop: true,
+                autoplay: {
+                    delay: 3000,
+                    disableOnInteraction: false,
+                },
+                pagination: {
+                    el: '.swiper-pagination',
+                    clickable: true,
+                },
+            });
+        });
+    </script>
+</body>
+</html>
