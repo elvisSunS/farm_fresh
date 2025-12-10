@@ -65,14 +65,14 @@
 </head>
 <body class="bg-neutral-100 font-sans">
     <!-- 顶部导航栏 -->
-    <header class="bg-white sticky top-0 z-50 shadow-sm">
+    <header class="bg-gradient-to-r from-[#22c55e] to-[#16a34a] sticky top-0 z-50 shadow-sm">
         <div class="container mx-auto px-4 py-3 flex items-center justify-between">
-            <h1 class="text-lg font-bold">个人中心</h1>
+            <h1 class="text-lg font-bold text-white">个人中心</h1>
             <div class="flex items-center space-x-4">
-                <a href="#" class="text-neutral-600">
+                <a href="#" class="text-white">
                     <i class="fa fa-cog text-lg"></i>
                 </a>
-                <a href="#" class="text-neutral-600">
+                <a href="#" class="text-white">
                     <i class="fa fa-bell text-lg"></i>
                 </a>
             </div>
@@ -207,6 +207,15 @@
                 </div>
                 
                 <!-- 第三组菜单 -->
+                <a href="../manager/index.html" class="menu-item flex items-center justify-between py-4 px-4">
+                    <div class="flex items-center">
+                        <div class="w-8 h-8 rounded-full bg-indigo-50 flex items-center justify-center mr-3">
+                            <i class="fa fa-briefcase text-indigo-500"></i>
+                        </div>
+                        <span class="text-neutral-700">商家管理</span>
+                    </div>
+                    <i class="fa fa-angle-right text-neutral-400"></i>
+                </a>
                 <a href="#" class="menu-item flex items-center justify-between py-4 px-4">
                     <div class="flex items-center">
                         <div class="w-8 h-8 rounded-full bg-pink-50 flex items-center justify-center mr-3">
@@ -262,6 +271,11 @@
         // 菜单点击事件
         document.querySelectorAll('.menu-item').forEach(item => {
             item.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href && href !== '#') {
+                    return; // 如果有真实链接，直接跳转
+                }
+
                 e.preventDefault();
                 
                 // 获取菜单名称
