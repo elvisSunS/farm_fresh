@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>物流详情 - 农鲜优选</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#22c55e',
+                        secondary: '#ff0000',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-neutral-100 font-sans">
+    <!-- 顶部导航栏 -->
+    <header class="bg-gradient-to-r from-[#22c55e] to-[#16a34a] sticky top-0 z-50 shadow-sm">
+        <div class="container mx-auto px-4 py-3 flex items-center">
+            <button onclick="window.history.back()" class="text-white mr-4" title="返回">
+                <i class="fa fa-arrow-left text-lg"></i>
+            </button>
+            <h1 class="text-lg font-bold flex-1 text-center text-white">物流/溯源信息</h1>
+            <div class="w-8"></div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-4 pb-20">
+        <!-- 溯源信息（从商品详情页移动过来） -->
+        <div class="bg-white rounded-lg p-4 mb-4">
+            <h2 class="text-lg font-bold mb-4 flex items-center">
+                <i class="fa fa-qrcode text-primary mr-2"></i>产品溯源
+            </h2>
+            
+            <div class="space-y-4">
+                <!-- 溯源二维码 -->
+                <div class="flex flex-col items-center">
+                    <div class="w-40 h-40 bg-white border border-neutral-200 flex items-center justify-center p-2">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=TraceabilityInfo" alt="溯源二维码" class="w-full h-full">
+                    </div>
+                    <p class="text-xs text-neutral-500 mt-2">扫描二维码查看完整溯源信息</p>
+                </div>
+                
+                <!-- 溯源步骤 -->
+                <div>
+                    <!-- 步骤条 -->
+                    <div class="flex items-center mb-4">
+                        <div class="flex flex-col items-center">
+                            <div class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center text-xs">1</div>
+                            <span class="text-xs text-neutral-600 mt-1">种植</span>
+                        </div>
+                        <div class="flex-1 h-1 bg-primary mx-2"></div>
+                        <div class="flex flex-col items-center">
+                            <div class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center text-xs">2</div>
+                            <span class="text-xs text-neutral-600 mt-1">采摘</span>
+                        </div>
+                        <div class="flex-1 h-1 bg-primary mx-2"></div>
+                        <div class="flex flex-col items-center">
+                            <div class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center text-xs">3</div>
+                            <span class="text-xs text-neutral-600 mt-1">检测</span>
+                        </div>
+                        <div class="flex-1 h-1 bg-neutral-200 mx-2"></div>
+                        <div class="flex flex-col items-center">
+                            <div class="w-6 h-6 rounded-full bg-neutral-200 text-neutral-500 flex items-center justify-center text-xs">4</div>
+                            <span class="text-xs text-neutral-600 mt-1">配送</span>
+                        </div>
+                    </div>
+                    
+                    <!-- 溯源详情 -->
+                    <div class="space-y-4">
+                        <!-- 种植信息 -->
+                        <div class="bg-neutral-50 rounded-lg p-3">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center mr-2">
+                                    <i class="fa fa-leaf text-primary text-xs"></i>
+                                </div>
+                                <h4 class="text-sm font-bold">种植信息</h4>
+                            </div>
+                            <div class="mt-2 ml-10">
+                                <div class="flex justify-between py-1">
+                                    <span class="text-xs text-neutral-600">种植基地</span>
+                                    <span class="text-xs text-neutral-800">云南省玉溪市新平县高山果园</span>
+                                </div>
+                                <div class="flex justify-between py-1">
+                                    <span class="text-xs text-neutral-600">种植时间</span>
+                                    <span class="text-xs text-neutral-800">2023年3月</span>
+                                </div>
+                                <div class="flex justify-between py-1">
+                                    <span class="text-xs text-neutral-600">种植方式</span>
+                                    <span class="text-xs text-neutral-800">有机种植，无农药</span>
+                                </div>
+                                <div class="flex justify-between py-1">
+                                    <span class="text-xs text-neutral-600">负责人</span>
+                                    <span class="text-xs text-neutral-800">李建国</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 采摘信息 -->
+                        <div class="bg-neutral-50 rounded-lg p-3">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center mr-2">
+                                    <i class="fa fa-hand-paper-o text-orange-500 text-xs"></i>
+                                </div>
+                                <h4 class="text-sm font-bold">采摘信息</h4>
+                            </div>
+                            <div class="mt-2 ml-10">
+                                <div class="flex justify-between py-1">
+                                    <span class="text-xs text-neutral-600">采摘时间</span>
+                                    <span class="text-xs text-neutral-800">2023年11月15日</span>
+                                </div>
+                                <div class="flex justify-between py-1">
+                                    <span class="text-xs text-neutral-600">采摘批次</span>
+                                    <span class="text-xs text-neutral-800">20231115-002</span>
+                                </div>
+                                <div class="flex justify-between py-1">
+                                    <span class="text-xs text-neutral-600">成熟度</span>
+                                    <span class="text-xs text-neutral-800">8.5成熟</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 检测报告 -->
+                        <div class="bg-neutral-50 rounded-lg p-3">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center mr-2">
+                                    <i class="fa fa-check-square-o text-blue-500 text-xs"></i>
+                                </div>
+                                <h4 class="text-sm font-bold">检测报告</h4>
+                            </div>
+                            <div class="mt-2 ml-10">
+                                <div class="flex justify-between py-1">
+                                    <span class="text-xs text-neutral-600">检测机构</span>
+                                    <span class="text-xs text-neutral-800">云南省农产品质量安全检测中心</span>
+                                </div>
+                                <div class="flex justify-between py-1">
+                                    <span class="text-xs text-neutral-600">检测时间</span>
+                                    <span class="text-xs text-neutral-800">2023年11月16日</span>
+                                </div>
+                                <div class="flex justify-between py-1">
+                                    <span class="text-xs text-neutral-600">检测结果</span>
+                                    <span class="text-xs text-green-600">合格，无农药残留</span>
+                                </div>
+                                <div class="mt-2">
+                                    <a href="../products/report.html" class="text-xs text-primary flex items-center">
+                                        查看完整检测报告
+                                        <i class="fa fa-angle-right ml-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模拟物流信息 -->
+        <div class="bg-white rounded-lg p-4">
+            <h2 class="text-lg font-bold mb-4 flex items-center">
+                <i class="fa fa-truck text-primary mr-2"></i>预计物流轨迹
+            </h2>
+            <div class="pl-2 border-l-2 border-neutral-200 space-y-6 relative">
+                <!-- 节点1 -->
+                <div class="relative pl-6">
+                    <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-neutral-300 border-2 border-white"></div>
+                    <div class="text-sm text-neutral-400">预计 11-18 送达</div>
+                    <div class="text-sm text-neutral-800 mt-1">到达自提点</div>
+                </div>
+                <!-- 节点2 -->
+                <div class="relative pl-6">
+                    <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-neutral-300 border-2 border-white"></div>
+                    <div class="text-sm text-neutral-400">预计 11-17</div>
+                    <div class="text-sm text-neutral-800 mt-1">昆明分拨中心发货</div>
+                </div>
+                <!-- 节点3 -->
+                <div class="relative pl-6">
+                    <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-primary border-2 border-white animate-pulse"></div>
+                    <div class="text-sm text-primary font-bold">11-16 18:00</div>
+                    <div class="text-sm text-neutral-800 mt-1">果园采摘完成，准备打包</div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

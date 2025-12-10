@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>选择规格 - 农鲜优选</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#22c55e',
+                        secondary: '#ff0000',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-neutral-100 font-sans h-screen flex flex-col">
+    <!-- 顶部导航栏 -->
+    <header class="bg-gradient-to-r from-[#22c55e] to-[#16a34a] sticky top-0 z-50 shadow-sm flex-shrink-0">
+        <div class="container mx-auto px-4 py-3 flex items-center">
+            <button onclick="window.history.back()" class="text-white mr-4" title="返回">
+                <i class="fa fa-arrow-left text-lg"></i>
+            </button>
+            <h1 class="text-lg font-bold flex-1 text-center text-white">选择商品规格</h1>
+            <div class="w-8"></div>
+        </div>
+    </header>
+
+    <main class="flex-1 overflow-y-auto p-4 pb-24">
+        <!-- 商品简述 -->
+        <div class="bg-white rounded-lg p-4 flex mb-4 shadow-sm">
+            <img src="https://p11-doubao-search-sign.byteimg.com/labis/image/f46a31d94aad051840dceffc6dba1a30~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=4NZj4gkEbh95C1lFJHmAuvqpIRQ%3D" alt="商品图" class="w-20 h-20 object-cover rounded-md border border-neutral-100">
+            <div class="ml-3 flex-1">
+                <h2 class="text-sm font-bold line-clamp-2">云南高山冰糖橙 新鲜采摘 无农药种植</h2>
+                <div class="mt-2">
+                    <span class="text-secondary font-bold text-lg" id="price-display">¥19.9</span>
+                    <span class="text-neutral-400 text-xs ml-1">库存: 999+</span>
+                </div>
+                <div class="text-xs text-neutral-500 mt-1" id="selected-spec-text">已选: 5斤家庭装</div>
+            </div>
+        </div>
+
+        <!-- 规格选择 -->
+        <div class="bg-white rounded-lg p-4 shadow-sm mb-4">
+            <h3 class="text-sm font-bold mb-3">规格</h3>
+            <div class="flex flex-wrap gap-3">
+                <button class="spec-btn px-4 py-2 rounded-full text-sm border border-primary bg-green-50 text-primary" data-price="19.9" onclick="selectSpec(this, '5斤家庭装')">
+                    5斤家庭装
+                </button>
+                <button class="spec-btn px-4 py-2 rounded-full text-sm border border-neutral-200 text-neutral-600" data-price="38.8" onclick="selectSpec(this, '10斤家庭装')">
+                    10斤家庭装
+                </button>
+                <button class="spec-btn px-4 py-2 rounded-full text-sm border border-neutral-200 text-neutral-600" data-price="45.9" onclick="selectSpec(this, '5斤精品礼盒')">
+                    5斤精品礼盒
+                </button>
+                <button class="spec-btn px-4 py-2 rounded-full text-sm border border-neutral-200 text-neutral-600" data-price="88.0" onclick="selectSpec(this, '10斤至尊礼盒')">
+                    10斤至尊礼盒
+                </button>
+            </div>
+        </div>
+
+        <!-- 数量选择 -->
+        <div class="bg-white rounded-lg p-4 shadow-sm flex justify-between items-center">
+            <h3 class="text-sm font-bold">购买数量</h3>
+            <div class="flex items-center border border-neutral-200 rounded-md">
+                <button class="w-8 h-8 flex items-center justify-center text-neutral-500 border-r border-neutral-200" onclick="updateQuantity(-1)">-</button>
+                <input type="number" id="quantity-input" value="1" class="w-12 h-8 text-center text-sm outline-none" readonly title="购买数量">
+                <button class="w-8 h-8 flex items-center justify-center text-neutral-500 border-l border-neutral-200" onclick="updateQuantity(1)">+</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- 底部按钮 -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-neutral-200 p-4 z-50">
+        <div class="flex space-x-3">
+            <button class="flex-1 bg-yellow-400 text-white rounded-full h-11 text-sm font-bold shadow-sm hover:bg-yellow-500 transition-colors" onclick="addToCart()">
+                加入购物车
+            </button>
+            <button class="flex-1 bg-secondary text-white rounded-full h-11 text-sm font-bold shadow-sm hover:bg-red-600 transition-colors" onclick="buyNow()">
+                立即购买
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let currentSpec = '5斤家庭装';
+        let currentPrice = 19.9;
+        
+        function selectSpec(btn, specName) {
+            // 更新按钮样式
+            document.querySelectorAll('.spec-btn').forEach(b => {
+                b.className = 'spec-btn px-4 py-2 rounded-full text-sm border border-neutral-200 text-neutral-600';
+            });
+            btn.className = 'spec-btn px-4 py-2 rounded-full text-sm border border-primary bg-green-50 text-primary';
+            
+            // 更新数据
+            currentSpec = specName;
+            currentPrice = parseFloat(btn.getAttribute('data-price'));
+            
+            // 更新显示
+            document.getElementById('price-display').textContent = '¥' + currentPrice;
+            document.getElementById('selected-spec-text').textContent = '已选: ' + currentSpec;
+        }
+        
+        function updateQuantity(change) {
+            const input = document.getElementById('quantity-input');
+            let val = parseInt(input.value);
+            val += change;
+            if (val < 1) val = 1;
+            if (val > 99) val = 99;
+            input.value = val;
+        }
+        
+        function addToCart() {
+            const quantity = document.getElementById('quantity-input').value;
+            alert(`已加入购物车：${currentSpec} x ${quantity}`);
+            // window.history.back();
+        }
+        
+        function buyNow() {
+            const quantity = document.getElementById('quantity-input').value;
+            alert(`正在购买：${currentSpec} x ${quantity}，总价 ¥${(currentPrice * quantity).toFixed(2)}`);
+            // window.location.href = '../orders/confirm.html';
+        }
+    </script>
+</body>
+</html>

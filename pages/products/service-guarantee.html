@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>服务保障 - 农鲜优选</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#22c55e',
+                        secondary: '#ff0000',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-neutral-100 font-sans">
+    <!-- 顶部导航栏 -->
+    <header class="bg-gradient-to-r from-[#22c55e] to-[#16a34a] sticky top-0 z-50 shadow-sm">
+        <div class="container mx-auto px-4 py-3 flex items-center">
+            <button onclick="window.history.back()" class="text-white mr-4" title="返回">
+                <i class="fa fa-arrow-left text-lg"></i>
+            </button>
+            <h1 class="text-lg font-bold flex-1 text-center text-white">服务保障</h1>
+            <div class="w-8"></div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-4 pb-20">
+        <div class="space-y-4">
+            <!-- 服务项1 -->
+            <div class="bg-white rounded-lg p-4 shadow-sm">
+                <div class="flex items-start">
+                    <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center mt-1 flex-shrink-0">
+                        <i class="fa fa-shield text-primary"></i>
+                    </div>
+                    <div class="ml-3">
+                        <h3 class="text-base font-bold text-neutral-800">坏单包赔</h3>
+                        <p class="text-sm text-neutral-600 mt-2 leading-relaxed">
+                            如果您收到的商品存在损坏、腐烂、变质等质量问题，请在签收后24小时内联系客服并提供照片凭证。经核实后，我们将为您办理退款或补发，确保您的权益不受损失。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 服务项2 -->
+            <div class="bg-white rounded-lg p-4 shadow-sm">
+                <div class="flex items-start">
+                    <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center mt-1 flex-shrink-0">
+                        <i class="fa fa-flash text-primary"></i>
+                    </div>
+                    <div class="ml-3">
+                        <h3 class="text-base font-bold text-neutral-800">极速退款</h3>
+                        <p class="text-sm text-neutral-600 mt-2 leading-relaxed">
+                            符合退款条件的订单，在您发起退款申请并经商家审核通过后，退款金额将在0-24小时内原路返回至您的支付账户，无需漫长等待。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 服务项3 -->
+            <div class="bg-white rounded-lg p-4 shadow-sm">
+                <div class="flex items-start">
+                    <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center mt-1 flex-shrink-0">
+                        <i class="fa fa-search text-primary"></i>
+                    </div>
+                    <div class="ml-3">
+                        <h3 class="text-base font-bold text-neutral-800">全程溯源</h3>
+                        <p class="text-sm text-neutral-600 mt-2 leading-relaxed">
+                            我们为每件商品提供唯一的溯源二维码。通过扫描二维码，您可以查看从种植、采摘、检测到配送的全链路信息，让每一口新鲜都吃得放心。
+                        </p>
+                        <a href="../logistics/index.html" class="inline-block mt-3 text-primary text-sm border border-primary px-3 py-1 rounded-full hover:bg-green-50 transition-colors">
+                            查看溯源演示
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+             <!-- 服务项4 -->
+            <div class="bg-white rounded-lg p-4 shadow-sm">
+                <div class="flex items-start">
+                    <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center mt-1 flex-shrink-0">
+                        <i class="fa fa-truck text-primary"></i>
+                    </div>
+                    <div class="ml-3">
+                        <h3 class="text-base font-bold text-neutral-800">产地直供</h3>
+                        <p class="text-sm text-neutral-600 mt-2 leading-relaxed">
+                            所有商品均由产地农户或合作基地直接发货，减少中间环节，确保新鲜直达餐桌，同时为您节省更多成本。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

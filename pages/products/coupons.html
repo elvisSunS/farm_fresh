@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>优惠券 - 农鲜优选</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#22c55e',
+                        secondary: '#ff0000',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-neutral-100 font-sans">
+    <!-- 顶部导航栏 -->
+    <header class="bg-gradient-to-r from-[#22c55e] to-[#16a34a] sticky top-0 z-50 shadow-sm">
+        <div class="container mx-auto px-4 py-3 flex items-center">
+            <button onclick="window.history.back()" class="text-white mr-4" title="返回">
+                <i class="fa fa-arrow-left text-lg"></i>
+            </button>
+            <h1 class="text-lg font-bold flex-1 text-center text-white">领券中心</h1>
+            <div class="w-8"></div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-4 pb-20">
+        <!-- 可领取的优惠券 -->
+        <h2 class="text-base font-bold mb-3 text-neutral-800">可领取优惠券</h2>
+        <div class="space-y-3">
+            <!-- 优惠券1 -->
+            <div class="bg-white rounded-lg shadow-sm flex overflow-hidden">
+                <div class="w-24 bg-red-50 flex flex-col items-center justify-center border-r border-dashed border-red-200 p-2">
+                    <span class="text-red-500 text-xs">¥</span>
+                    <span class="text-red-500 text-2xl font-bold">5</span>
+                    <span class="text-red-400 text-xs mt-1">满29可用</span>
+                </div>
+                <div class="flex-1 p-3 flex justify-between items-center">
+                    <div>
+                        <h3 class="text-sm font-bold text-neutral-800">店铺满减券</h3>
+                        <p class="text-xs text-neutral-500 mt-1">全店通用，限时领取</p>
+                        <p class="text-xs text-neutral-400 mt-1">有效期至 2023-12-31</p>
+                    </div>
+                    <button class="bg-red-500 text-white text-xs px-3 py-1.5 rounded-full hover:bg-red-600 transition-colors" onclick="receiveCoupon(this)">
+                        立即领取
+                    </button>
+                </div>
+            </div>
+
+            <!-- 优惠券2 -->
+            <div class="bg-white rounded-lg shadow-sm flex overflow-hidden">
+                <div class="w-24 bg-red-50 flex flex-col items-center justify-center border-r border-dashed border-red-200 p-2">
+                    <span class="text-red-500 text-xs">¥</span>
+                    <span class="text-red-500 text-2xl font-bold">3</span>
+                    <span class="text-red-400 text-xs mt-1">无门槛</span>
+                </div>
+                <div class="flex-1 p-3 flex justify-between items-center">
+                    <div>
+                        <h3 class="text-sm font-bold text-neutral-800">新客专享券</h3>
+                        <p class="text-xs text-neutral-500 mt-1">仅限新用户使用</p>
+                        <p class="text-xs text-neutral-400 mt-1">有效期至 2023-12-31</p>
+                    </div>
+                    <button class="bg-red-500 text-white text-xs px-3 py-1.5 rounded-full hover:bg-red-600 transition-colors" onclick="receiveCoupon(this)">
+                        立即领取
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 优惠券3 -->
+            <div class="bg-white rounded-lg shadow-sm flex overflow-hidden">
+                <div class="w-24 bg-green-50 flex flex-col items-center justify-center border-r border-dashed border-green-200 p-2">
+                    <span class="text-primary text-xs">¥</span>
+                    <span class="text-primary text-2xl font-bold">10</span>
+                    <span class="text-primary text-xs mt-1">满99可用</span>
+                </div>
+                <div class="flex-1 p-3 flex justify-between items-center">
+                    <div>
+                        <h3 class="text-sm font-bold text-neutral-800">生鲜品类券</h3>
+                        <p class="text-xs text-neutral-500 mt-1">仅限生鲜水果类商品</p>
+                        <p class="text-xs text-neutral-400 mt-1">有效期至 2023-12-31</p>
+                    </div>
+                    <button class="bg-primary text-white text-xs px-3 py-1.5 rounded-full hover:bg-green-600 transition-colors" onclick="receiveCoupon(this)">
+                        立即领取
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 已领取的优惠券 -->
+        <h2 class="text-base font-bold mb-3 text-neutral-800 mt-6">已领取</h2>
+        <div class="space-y-3">
+             <div class="bg-white rounded-lg shadow-sm flex overflow-hidden opacity-60">
+                <div class="w-24 bg-neutral-100 flex flex-col items-center justify-center border-r border-dashed border-neutral-200 p-2">
+                    <span class="text-neutral-500 text-xs">¥</span>
+                    <span class="text-neutral-500 text-2xl font-bold">2</span>
+                    <span class="text-neutral-400 text-xs mt-1">无门槛</span>
+                </div>
+                <div class="flex-1 p-3 flex justify-between items-center">
+                    <div>
+                        <h3 class="text-sm font-bold text-neutral-800">运费券</h3>
+                        <p class="text-xs text-neutral-500 mt-1">抵扣运费</p>
+                        <p class="text-xs text-neutral-400 mt-1">已使用</p>
+                    </div>
+                    <button class="bg-neutral-200 text-neutral-500 text-xs px-3 py-1.5 rounded-full cursor-not-allowed">
+                        已使用
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function receiveCoupon(btn) {
+            btn.textContent = '已领取';
+            btn.classList.remove('bg-red-500', 'bg-primary', 'hover:bg-red-600', 'hover:bg-green-600', 'text-white');
+            btn.classList.add('bg-neutral-100', 'text-primary', 'border', 'border-primary');
+            
+            // 模拟API调用
+            setTimeout(() => {
+                alert('优惠券领取成功！');
+            }, 100);
+        }
+    </script>
+</body>
+</html>

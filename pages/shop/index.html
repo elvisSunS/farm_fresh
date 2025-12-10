@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>店铺详情 - 农鲜优选</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#22c55e',
+                        secondary: '#ff0000',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-neutral-100 font-sans">
+    <!-- 顶部导航栏 -->
+    <header class="bg-gradient-to-r from-[#22c55e] to-[#16a34a] sticky top-0 z-50 shadow-sm">
+        <div class="container mx-auto px-4 py-3 flex items-center">
+            <button onclick="window.history.back()" class="text-white mr-4" title="返回">
+                <i class="fa fa-arrow-left text-lg"></i>
+            </button>
+            <h1 class="text-lg font-bold flex-1 text-center text-white">新平县高山果园</h1>
+            <div class="flex items-center space-x-4 text-white">
+                <button title="分享"><i class="fa fa-share-alt text-lg"></i></button>
+                <button title="更多"><i class="fa fa-ellipsis-h text-lg"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="pb-20">
+        <!-- 店铺头部 -->
+        <div class="bg-white p-4">
+            <div class="flex items-center">
+                <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1824127835362557967~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821261&x-signature=SDYaLgRKEb077qTJXSSllPZG5oY%3D" alt="店铺头像" class="w-16 h-16 rounded-full border-2 border-primary">
+                <div class="ml-3 flex-1">
+                    <h2 class="text-lg font-bold">新平县高山果园</h2>
+                    <div class="flex items-center text-xs text-neutral-500 mt-1">
+                        <span class="bg-primary/10 text-primary px-2 py-0.5 rounded mr-2">有机认证</span>
+                        <span>粉丝 1.2w</span>
+                    </div>
+                </div>
+                <button class="bg-primary text-white text-sm px-4 py-1.5 rounded-full">关注</button>
+            </div>
+            
+            <div class="flex justify-around mt-4 text-center border-t border-neutral-100 pt-4">
+                <div>
+                    <div class="font-bold text-lg">128</div>
+                    <div class="text-xs text-neutral-500">全部商品</div>
+                </div>
+                <div>
+                    <div class="font-bold text-lg">4.9</div>
+                    <div class="text-xs text-neutral-500">店铺评分</div>
+                </div>
+                <div>
+                    <div class="font-bold text-lg">365</div>
+                    <div class="text-xs text-neutral-500">成立天数</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 商品列表 -->
+        <div class="container mx-auto px-4 mt-4">
+            <h3 class="font-bold mb-3">热销推荐</h3>
+            <div class="grid grid-cols-2 gap-3">
+                <!-- 商品1 -->
+                <a href="../products/detail.html" class="bg-white rounded-lg overflow-hidden shadow-sm">
+                    <img src="https://p11-doubao-search-sign.byteimg.com/labis/image/f46a31d94aad051840dceffc6dba1a30~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=4NZj4gkEbh95C1lFJHmAuvqpIRQ%3D" alt="云南冰糖橙" class="w-full h-40 object-cover">
+                    <div class="p-2">
+                        <h4 class="text-sm font-medium line-clamp-2 h-10">云南高山冰糖橙 新鲜采摘 无农药种植</h4>
+                        <div class="flex justify-between items-center mt-2">
+                            <span class="text-secondary font-bold text-base">¥19.9</span>
+                            <span class="text-xs text-neutral-400">已售1.2万</span>
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- 商品2 -->
+                <a href="#" class="bg-white rounded-lg overflow-hidden shadow-sm">
+                    <img src="https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1981926772013924353~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=REUu%2BSJhIOib0pBmxbsc3ILWk7g%3D" alt="有机蔬菜组合" class="w-full h-40 object-cover">
+                    <div class="p-2">
+                        <h4 class="text-sm font-medium line-clamp-2 h-10">有机蔬菜组合 当季新鲜 5种蔬菜混装</h4>
+                        <div class="flex justify-between items-center mt-2">
+                            <span class="text-secondary font-bold text-base">¥29.9</span>
+                            <span class="text-xs text-neutral-400">已售1.8万</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
