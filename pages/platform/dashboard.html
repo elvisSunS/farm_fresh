@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>平台数据看板 - 农鲜直供</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#22c55e',
+                        secondary: '#f97316',
+                        neutral: {
+                            100: '#f3f4f6',
+                            200: '#e5e7eb',
+                            300: '#d1d5db',
+                            400: '#9ca3af',
+                            500: '#6b7280',
+                            600: '#4b5563',
+                            700: '#374151',
+                            800: '#1f2937',
+                            900: '#111827',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-neutral-100 font-sans">
+    <div class="flex h-screen overflow-hidden">
+        <!-- 侧边栏 -->
+        <aside class="w-64 bg-white shadow-md hidden md:block z-10">
+            <div class="p-4 border-b border-neutral-200">
+                <div class="flex items-center">
+                    <img src="https://p11-doubao-search-sign.byteimg.com/labis/eaf84bf2520e967e6d4db590818bd958~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=8DLZ5%2BoAwhkHNcG0fc9zE0pgRGc%3D" alt="农鲜直供" class="h-8 w-8 rounded-full">
+                    <h1 class="ml-2 text-lg font-bold text-primary">农鲜直供平台</h1>
+                </div>
+                <p class="text-xs text-neutral-500 mt-1">数据决策中心</p>
+            </div>
+            
+            <nav class="mt-4">
+                <ul>
+                    <li>
+                        <a href="#" class="flex items-center px-4 py-3 bg-green-50 text-primary border-r-4 border-primary">
+                            <i class="fa fa-bar-chart w-6 text-center"></i>
+                            <span class="ml-2">数据看板</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center px-4 py-3 text-neutral-600 hover:bg-neutral-50">
+                            <i class="fa fa-truck w-6 text-center"></i>
+                            <span class="ml-2">供应链管理</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center px-4 py-3 text-neutral-600 hover:bg-neutral-50">
+                            <i class="fa fa-video-camera w-6 text-center"></i>
+                            <span class="ml-2">直播监控</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+        
+        <!-- 主内容区 -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- 顶部栏 -->
+            <header class="bg-white shadow-sm z-10">
+                <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+                    <h2 class="text-xl font-bold text-neutral-800">全平台数据概览</h2>
+                    <div class="flex items-center space-x-4">
+                        <span class="text-sm text-neutral-500">数据更新时间: 2023-12-10 16:30</span>
+                        <div class="w-8 h-8 bg-neutral-200 rounded-full flex items-center justify-center">
+                            <i class="fa fa-user text-neutral-500"></i>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- 内容滚动区 -->
+            <main class="flex-1 overflow-y-auto p-6">
+                <!-- 关键指标卡片 -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+                    <div class="bg-white p-4 rounded-lg shadow-sm">
+                        <h3 class="text-sm text-neutral-500">今日总交易额 (GMV)</h3>
+                        <p class="text-2xl font-bold text-neutral-800 mt-1">¥128,450</p>
+                        <p class="text-xs text-green-500 mt-1"><i class="fa fa-arrow-up"></i> 15.2% 较昨日</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-sm">
+                        <h3 class="text-sm text-neutral-500">今日活跃团长</h3>
+                        <p class="text-2xl font-bold text-neutral-800 mt-1">342</p>
+                        <p class="text-xs text-green-500 mt-1"><i class="fa fa-arrow-up"></i> 5.8% 较昨日</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-sm">
+                        <h3 class="text-sm text-neutral-500">直播间实时观看</h3>
+                        <p class="text-2xl font-bold text-neutral-800 mt-1">12,504</p>
+                        <p class="text-xs text-red-500 mt-1"><i class="fa fa-fire"></i> 火热进行中</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-sm">
+                        <h3 class="text-sm text-neutral-500">待发货订单</h3>
+                        <p class="text-2xl font-bold text-neutral-800 mt-1">1,205</p>
+                        <p class="text-xs text-blue-500 mt-1">需尽快处理</p>
+                    </div>
+                </div>
+                
+                <!-- 图表区域 -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- 社区购买偏好 -->
+                    <div class="bg-white p-6 rounded-lg shadow-sm">
+                        <h3 class="font-bold text-lg mb-4 text-neutral-800">各社区品类购买偏好</h3>
+                        <div class="h-64">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                        <p class="text-xs text-neutral-500 mt-3 text-center">数据说明：基于近30天阳光小区、幸福里等核心社区的订单数据分析</p>
+                    </div>
+                    
+                    <!-- 每日下单高峰 -->
+                    <div class="bg-white p-6 rounded-lg shadow-sm">
+                        <h3 class="font-bold text-lg mb-4 text-neutral-800">用户下单时间分布</h3>
+                        <div class="h-64">
+                            <canvas id="timeChart"></canvas>
+                        </div>
+                        <p class="text-xs text-neutral-500 mt-3 text-center">数据说明：用于指导团长社群推送的最佳时间点</p>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 gap-6 mt-6">
+                     <!-- 直播转化漏斗 -->
+                     <div class="bg-white p-6 rounded-lg shadow-sm">
+                        <h3 class="font-bold text-lg mb-4 text-neutral-800">直播带货转化漏斗</h3>
+                        <div class="h-64 w-full flex justify-center">
+                            <canvas id="funnelChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // 1. 各社区品类购买偏好 (雷达图)
+        const ctxCategory = document.getElementById('categoryChart').getContext('2d');
+        new Chart(ctxCategory, {
+            type: 'radar',
+            data: {
+                labels: ['蔬菜', '水果', '肉禽', '蛋奶', '零食', '粮油'],
+                datasets: [{
+                    label: '阳光小区',
+                    data: [85, 70, 60, 90, 40, 50],
+                    fill: true,
+                    backgroundColor: 'rgba(34, 197, 94, 0.2)',
+                    borderColor: '#22c55e',
+                    pointBackgroundColor: '#22c55e',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: '#22c55e'
+                }, {
+                    label: '幸福里',
+                    data: [50, 80, 85, 60, 75, 40],
+                    fill: true,
+                    backgroundColor: 'rgba(249, 115, 22, 0.2)',
+                    borderColor: '#f97316',
+                    pointBackgroundColor: '#f97316',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: '#f97316'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                elements: {
+                    line: { borderWidth: 3 }
+                }
+            }
+        });
+
+        // 2. 用户下单时间分布 (折线图)
+        const ctxTime = document.getElementById('timeChart').getContext('2d');
+        new Chart(ctxTime, {
+            type: 'line',
+            data: {
+                labels: ['6:00', '9:00', '12:00', '15:00', '18:00', '21:00', '24:00'],
+                datasets: [{
+                    label: '订单量',
+                    data: [120, 350, 480, 200, 850, 600, 150],
+                    fill: true,
+                    backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                    borderColor: '#3b82f6',
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+
+        // 3. 直播转化漏斗 (柱状图模拟漏斗)
+        const ctxFunnel = document.getElementById('funnelChart').getContext('2d');
+        new Chart(ctxFunnel, {
+            type: 'bar',
+            data: {
+                labels: ['曝光人数', '点击进入', '商品浏览', '加入购物车', '支付成功'],
+                datasets: [{
+                    label: '转化人数',
+                    data: [50000, 12500, 8000, 3200, 2800],
+                    backgroundColor: [
+                        '#9ca3af',
+                        '#60a5fa',
+                        '#34d399',
+                        '#fcd34d',
+                        '#f87171'
+                    ],
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

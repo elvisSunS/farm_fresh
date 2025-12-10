@@ -177,7 +177,7 @@
                 <h2 class="text-base font-bold mb-3">猜你喜欢</h2>
                 <div class="grid grid-cols-2 gap-3">
                     <!-- 推荐商品 1 -->
-                    <div class="product-card bg-white rounded-lg overflow-hidden shadow-md">
+                    <a href="../products/detail.html?id=5&name=新鲜水果拼盘%20精选6种时令水果&price=39.9&originalPrice=49.9&sales=23000&image=https://p11-doubao-search-sign.byteimg.com/labis/b36887421500fd1e1bf53ac9563872d4~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=FSp3fHlPDf3GiBBD8hJDfYXtE7w%3D" class="product-card block bg-white rounded-lg overflow-hidden shadow-md">
                         <div class="relative">
                             <img src="https://p11-doubao-search-sign.byteimg.com/labis/b36887421500fd1e1bf53ac9563872d4~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=FSp3fHlPDf3GiBBD8hJDfYXtE7w%3D" alt="新鲜水果拼盘" class="w-full h-32 object-cover">
                             <div class="absolute top-2 left-2 bg-red-500 text-white text-xs px-1 rounded">
@@ -193,10 +193,10 @@
                                 </button>
                             </div>
                         </div>
-                    </div>
+                    </a>
                     
                     <!-- 推荐商品 2 -->
-                    <div class="product-card bg-white rounded-lg overflow-hidden shadow-md">
+                    <a href="../products/detail.html?id=6&name=江西赣南脐橙%20新鲜采摘%20酸甜多汁&price=25.9&originalPrice=35.9&sales=5600&image=https://p3-doubao-search-sign.byteimg.com/ecom-shop-material/jpeg_m_0cd4e0b12ac1a6aca0d5f84b6c572a77_sx_964366_www800-800~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=Ym3rQsAnTcbsmLSaup01W60YjZQ%3D" class="product-card block bg-white rounded-lg overflow-hidden shadow-md">
                         <div class="relative">
                             <img src="https://p3-doubao-search-sign.byteimg.com/ecom-shop-material/jpeg_m_0cd4e0b12ac1a6aca0d5f84b6c572a77_sx_964366_www800-800~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=Ym3rQsAnTcbsmLSaup01W60YjZQ%3D" alt="江西赣南脐橙" class="w-full h-32 object-cover">
                             <div class="absolute top-2 left-2 bg-orange-500 text-white text-xs px-1 rounded">
@@ -212,7 +212,7 @@
                                 </button>
                             </div>
                         </div>
-                    </div>
+                    </a>
                 </div>
             </div>
         </section>
@@ -377,12 +377,7 @@
             alert('跳转到订单确认页面');
         });
         
-        // 推荐商品点击事件
-        document.querySelectorAll('.product-card').forEach(card => {
-            card.addEventListener('click', function() {
-                window.location.href = '../products/detail.html';
-            });
-        });
+
         
         // 推荐商品添加到购物车按钮点击事件
         document.querySelectorAll('.product-card .bg-primary').forEach(btn => {

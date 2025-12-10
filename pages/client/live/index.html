@@ -186,6 +186,17 @@
                 <div id="gift-container" class="absolute top-1/2 left-0 right-0 pointer-events-none overflow-hidden">
                     <!-- 礼物动画将在这里动态生成 -->
                 </div>
+
+                <!-- 快捷下单按钮（模拟直播间特性） -->
+                <div class="absolute bottom-20 right-4 flex flex-col items-center space-y-3 z-10">
+                    <button class="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white border border-white/30" title="商品列表">
+                        <i class="fa fa-shopping-bag"></i>
+                        <span class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] rounded-full w-4 h-4 flex items-center justify-center">5</span>
+                    </button>
+                    <button onclick="alert('正在为您抢购当前讲解商品！')" class="w-12 h-12 bg-secondary rounded-full flex items-center justify-center text-white shadow-lg animate-bounce" title="一键抢购">
+                        <span class="text-xs font-bold">抢</span>
+                    </button>
+                </div>
                 
                 <!-- 评论滚动区域 -->
                 <div id="comment-container" class="absolute bottom-20 left-0 right-0 pointer-events-none overflow-hidden">
