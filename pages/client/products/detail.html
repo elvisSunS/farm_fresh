@@ -28,7 +28,7 @@
                         }
                     },
                     fontFamily: {
-                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        sans: ['PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'sans-serif'],
                     }
                 }
             }
@@ -42,6 +42,7 @@
             const originalPrice = urlParams.get('originalPrice');
             const sales = urlParams.get('sales');
             const image = urlParams.get('image');
+            const unit = urlParams.get('unit');
 
             if (name) {
                 document.getElementById('product-title').textContent = name;
@@ -52,6 +53,32 @@
             }
             if (originalPrice) {
                 document.getElementById('product-original-price').textContent = '¥' + originalPrice;
+            }
+            if (unit) {
+                const specDisplay = document.getElementById('product-spec-display');
+                if (specDisplay) {
+                    specDisplay.textContent = unit;
+                }
+                
+                // Update Spec Link & Preview Text
+                const specLink = document.getElementById('specs-link');
+                const specPreview = document.getElementById('spec-preview-text');
+                
+                if (specLink) {
+                    // Pass all params to specs.html
+                    const params = new URLSearchParams({
+                        id: id || '',
+                        name: name || '',
+                        price: price || '',
+                        image: image || '',
+                        unit: unit
+                    });
+                    specLink.href = "specs.html?" + params.toString();
+                }
+                
+                if (specPreview) {
+                    specPreview.textContent = unit + "，礼盒装 (" + unit + " x 2)";
+                }
             }
             if (sales) {
                 // 如果传入的sales是纯数字，添加"已售"前缀
@@ -66,21 +93,10 @@
                 // Update first swiper image
                 document.getElementById('product-image-1').src = image;
                 
-                // Hide other swiper slides since we only have one image
-                const slides = document.querySelectorAll('.swiper-slide');
-                for (let i = 1; i < slides.length; i++) {
-                    slides[i].style.display = 'none';
-                }
-                
-                // Update description images
-                // Since we don't have IDs, we select by structure or just hide them if they are not the main image
-                // For now, let's update the first description image and hide others to match the single image context
-                const descImages = document.querySelectorAll('#detail-content img');
-                if (descImages.length > 0) {
-                    descImages[0].src = image;
-                    for (let i = 1; i < descImages.length; i++) {
-                        descImages[i].style.display = 'none';
-                    }
+                // Update description image
+                const detailImage = document.getElementById('detail-image-1');
+                if (detailImage) {
+                    detailImage.src = image;
                 }
             }
         }
@@ -156,21 +172,13 @@
         <!-- 商品图片轮播 -->
         <section class="relative w-full h-96 bg-white">
             <div class="swiper-container h-full w-full">
-                <div class="swiper-wrapper h-full">
+                <div class="swiper-wrapper h-full" id="swiper-wrapper">
                     <div class="swiper-slide h-full bg-white">
-                        <img id="product-image-1" src="https://p11-doubao-search-sign.byteimg.com/labis/image/f46a31d94aad051840dceffc6dba1a30~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=4NZj4gkEbh95C1lFJHmAuvqpIRQ%3D" alt="云南冰糖橙" class="w-full h-full object-contain">
-                    </div>
-                    <div class="swiper-slide h-full bg-white">
-                        <img src="https://p3-doubao-search-sign.byteimg.com/ecom-shop-material/png_m_24adb1ff714c8dd8ef245086ef7531f6_sx_1836435_www1200-1200~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=kG27H7FC53togvKjKO1VNPayr4w%3D" alt="果园实景" class="w-full h-full object-contain">
-                    </div>
-                    <div class="swiper-slide h-full bg-white">
-                        <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1060959709442080891~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821261&x-signature=idNQHBKnvenwNgqX2BWV4dvktkk%3D" alt="果农采摘" class="w-full h-full object-contain">
+                        <img id="product-image-1" src="https://p11-doubao-search-sign.byteimg.com/labis/image/f46a31d94aad051840dceffc6dba1a30~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=4NZj4gkEbh95C1lFJHmAuvqpIRQ%3D" alt="商品图片" class="w-full h-full object-contain">
                     </div>
                 </div>
-                <div class="absolute bottom-[10px] left-0 right-0 flex justify-center space-x-1">
+                <div class="absolute bottom-[10px] left-0 right-0 flex justify-center space-x-1" id="swiper-dots">
                     <span class="w-2 h-2 rounded-full bg-white/80"></span>
-                    <span class="w-2 h-2 rounded-full bg-white/40"></span>
-                    <span class="w-2 h-2 rounded-full bg-white/40"></span>
                 </div>
             </div>
         </section>
@@ -217,10 +225,10 @@
                 </a>
                 
                 <!-- 套餐选择 -->
-                <a href="specs.html" class="flex items-center mb-4 block">
+                <a id="specs-link" href="specs.html" class="flex items-center mb-4 block">
                     <span class="text-sm font-bold text-neutral-700 w-12">选择</span>
                     <div class="flex-1">
-                        <span class="text-sm text-neutral-800">5斤家庭装，10斤礼盒装</span>
+                        <span class="text-sm text-neutral-800" id="spec-preview-text">加载中...</span>
                     </div>
                     <i class="fa fa-angle-right text-neutral-400"></i>
                 </a>
@@ -334,7 +342,7 @@
                             </div>
                             <div class="flex justify-between py-1">
                                 <span class="text-sm text-neutral-600">规格</span>
-                                <span class="text-sm text-neutral-800">5斤装（约12-15个）</span>
+                                <span class="text-sm text-neutral-800" id="product-spec-display">5斤装（约12-15个）</span>
                             </div>
                             <div class="flex justify-between py-1">
                                 <span class="text-sm text-neutral-600">储存方式</span>
@@ -362,9 +370,7 @@
                     
                     <!-- 商品图片展示 -->
                     <div>
-                        <img src="https://p11-doubao-search-sign.byteimg.com/labis/image/f46a31d94aad051840dceffc6dba1a30~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=4NZj4gkEbh95C1lFJHmAuvqpIRQ%3D" alt="云南冰糖橙" class="w-full rounded-lg">
-                        <img src="https://p3-doubao-search-sign.byteimg.com/ecom-shop-material/png_m_24adb1ff714c8dd8ef245086ef7531f6_sx_1836435_www1200-1200~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=kG27H7FC53togvKjKO1VNPayr4w%3D" alt="果园实景" class="w-full rounded-lg mt-2">
-                        <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1060959709442080891~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821261&x-signature=idNQHBKnvenwNgqX2BWV4dvktkk%3D" alt="果农采摘" class="w-full rounded-lg mt-2">
+                        <img id="detail-image-1" src="https://p11-doubao-search-sign.byteimg.com/labis/image/f46a31d94aad051840dceffc6dba1a30~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=4NZj4gkEbh95C1lFJHmAuvqpIRQ%3D" alt="商品详情图" class="w-full rounded-lg">
                     </div>
                 </div>
             </div>
@@ -540,7 +546,7 @@
                 <h3 class="text-base font-bold mb-3">猜你喜欢</h3>
                 <div class="grid grid-cols-2 gap-3">
                     <!-- 推荐商品1 -->
-                    <a href="detail.html?id=5&name=新鲜水果拼盘%20精选6种时令水果&price=39.9&originalPrice=49.9&sales=23000&image=https://p11-doubao-search-sign.byteimg.com/labis/b36887421500fd1e1bf53ac9563872d4~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=FSp3fHlPDf3GiBBD8hJDfYXtE7w%3D" class="bg-white rounded-lg overflow-hidden shadow-sm block">
+                    <a href="detail.html?id=5&name=新鲜水果拼盘%20精选6种时令水果&price=39.9&originalPrice=49.9&sales=23000&image=https%3A%2F%2Fp11-doubao-search-sign.byteimg.com%2Flabis%2Fb36887421500fd1e1bf53ac9563872d4~tplv-be4g95zd3a-image.jpeg%3Frk3s%3D542c0f93%26x-expires%3D1780821242%26x-signature%3DFSp3fHlPDf3GiBBD8hJDfYXtE7w%253D" class="bg-white rounded-lg overflow-hidden shadow-sm block">
                         <img src="https://p11-doubao-search-sign.byteimg.com/labis/b36887421500fd1e1bf53ac9563872d4~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=FSp3fHlPDf3GiBBD8hJDfYXtE7w%3D" alt="新鲜水果拼盘" class="w-full h-32 object-cover">
                         <div class="p-2">
                             <h4 class="text-xs font-medium line-clamp-2 h-8">新鲜水果拼盘 精选6种时令水果</h4>
@@ -552,7 +558,7 @@
                     </a>
                     
                     <!-- 推荐商品2 -->
-                    <a href="detail.html?id=7&name=有机蔬菜组合%20当季新鲜%205种蔬菜混装&price=29.9&originalPrice=39.9&sales=18000&image=https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1981926772013924353~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=REUu%2BSJhIOib0pBmxbsc3ILWk7g%3D" class="bg-white rounded-lg overflow-hidden shadow-sm block">
+                    <a href="detail.html?id=7&name=有机蔬菜组合%20当季新鲜%205种蔬菜混装&price=29.9&originalPrice=39.9&sales=18000&image=https%3A%2F%2Fp11-doubao-search-sign.byteimg.com%2Ftos-cn-i-be4g95zd3a%2F1981926772013924353~tplv-be4g95zd3a-image.jpeg%3Frk3s%3D542c0f93%26x-expires%3D1780821242%26x-signature%3DREUu%252BSJhIOib0pBmxbsc3ILWk7g%253D" class="bg-white rounded-lg overflow-hidden shadow-sm block">
                         <img src="https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1981926772013924353~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=REUu%2BSJhIOib0pBmxbsc3ILWk7g%3D" alt="有机蔬菜组合" class="w-full h-32 object-cover">
                         <div class="p-2">
                             <h4 class="text-xs font-medium line-clamp-2 h-8">有机蔬菜组合 当季新鲜 5种蔬菜混装</h4>
@@ -572,24 +578,27 @@
         <div class="container mx-auto px-4">
             <div class="flex items-center">
                 <div class="flex items-center space-x-5 mr-4">
-                    <a href="../shop/index.html" class="flex flex-col items-center text-neutral-500 hover:text-primary transition-colors">
-                        <i class="fa fa-university text-lg"></i>
-                        <span class="text-xs mt-0.5">店铺</span>
+                    <a href="../service/chat.html" class="flex flex-col items-center text-neutral-500 hover:text-primary transition-colors group">
+                        <!-- Lucide Headset Icon -->
+                        <svg class="w-6 h-6 mb-0.5 stroke-neutral-500 group-hover:stroke-primary transition-colors" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/>
+                            <path d="M21 16v2a4 4 0 0 1-4 4h-5"/>
+                        </svg>
+                        <span class="text-[10px]">客服</span>
                     </a>
-                    <a href="../service/chat.html" class="flex flex-col items-center text-neutral-500 hover:text-primary transition-colors">
-                        <i class="fa fa-comments-o text-lg"></i>
-                        <span class="text-xs mt-0.5">客服</span>
-                    </a>
-                    <button id="fav-btn" class="flex flex-col items-center text-neutral-500 hover:text-secondary transition-colors" onclick="toggleFav()">
-                        <i class="fa fa-star-o text-lg"></i>
-                        <span class="text-xs mt-0.5">收藏</span>
+                    <button id="fav-btn" class="flex flex-col items-center text-neutral-500 hover:text-secondary transition-colors group" onclick="toggleFav()">
+                        <!-- Lucide Heart Icon -->
+                        <svg id="fav-icon" class="w-6 h-6 mb-0.5 stroke-neutral-500 group-hover:stroke-secondary transition-colors" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                        </svg>
+                        <span class="text-[10px]">收藏</span>
                     </button>
                 </div>
                 <div class="flex-1 flex items-center space-x-2">
-                    <button id="add-to-cart-btn" class="flex-1 bg-yellow-400 text-white rounded-full h-10 text-sm font-medium shadow-sm hover:bg-yellow-500 transition-colors">
+                    <button id="add-to-cart-btn" class="flex-1 bg-primary text-white rounded-full h-10 text-sm font-medium shadow-sm hover:bg-green-600 transition-colors">
                         加入购物车
                     </button>
-                    <button id="buy-now-btn" class="flex-1 bg-secondary text-white rounded-full h-10 text-sm font-medium shadow-sm hover:bg-red-600 transition-colors">
+                    <button id="buy-now-btn" class="flex-1 bg-secondary text-white rounded-full h-10 text-sm font-medium shadow-sm hover:bg-orange-600 transition-colors">
                         立即购买
                     </button>
                 </div>
@@ -604,25 +613,37 @@
         const dots = document.querySelectorAll('.swiper-container .rounded-full');
         
         function showSlide(index) {
+            if (slides.length === 0) return;
+            
             slides.forEach((slide, i) => {
-                slide.style.display = i === index ? 'block' : 'none';
+                slide.style.display = i === index ? 'flex' : 'none';
             });
             dots.forEach((dot, i) => {
-                dot.classList.toggle('bg-white/80', i === index);
-                dot.classList.toggle('bg-white/40', i !== index);
+                if (i === index) {
+                    dot.classList.remove('bg-white/40');
+                    dot.classList.add('bg-white/80');
+                } else {
+                    dot.classList.remove('bg-white/80');
+                    dot.classList.add('bg-white/40');
+                }
             });
         }
         
         function nextSlide() {
+            if (slides.length <= 1) return;
             currentSlide = (currentSlide + 1) % slides.length;
             showSlide(currentSlide);
         }
         
         // 初始化显示第一张轮播图
-        showSlide(0);
+        if (slides.length > 0) {
+            showSlide(0);
+        }
         
-        // 每3秒自动切换到下一张
-        setInterval(nextSlide, 3000);
+        // 只有当图片数量大于1时才自动切换
+        if (slides.length > 1) {
+            setInterval(nextSlide, 3000);
+        }
         
         // 标签页切换
         const tabs = document.querySelectorAll('.border-b button');
@@ -657,13 +678,32 @@
         function toggleFav() {
             isFav = !isFav;
             const btn = document.getElementById('fav-btn');
-            const icon = btn.querySelector('i');
+            const icon = document.getElementById('fav-icon');
+            const text = btn.querySelector('span');
             
             if (isFav) {
-                icon.className = 'fa fa-star text-lg text-secondary';
+                // Active state: Filled red heart
+                icon.setAttribute('fill', '#ef4444'); // red-500
+                icon.setAttribute('stroke', '#ef4444');
+                icon.classList.remove('stroke-neutral-500');
+                icon.classList.add('stroke-red-500');
+                
+                text.className = 'text-[10px] text-red-500';
+                
+                // Animation
+                icon.classList.add('scale-110');
+                setTimeout(() => icon.classList.remove('scale-110'), 200);
+                
                 alert('已收藏商品');
             } else {
-                icon.className = 'fa fa-star-o text-lg';
+                // Inactive state: Outline neutral heart
+                icon.setAttribute('fill', 'none');
+                icon.setAttribute('stroke', 'currentColor'); // Reset to use class color
+                icon.classList.add('stroke-neutral-500');
+                icon.classList.remove('stroke-red-500');
+                
+                text.className = 'text-[10px]';
+                
                 alert('已取消收藏');
             }
         }
@@ -678,11 +718,25 @@
         // 立即购买
         const buyNowBtn = document.getElementById('buy-now-btn');
         buyNowBtn.addEventListener('click', function() {
-            // 默认为 1
-            const quantity = 1;
-            alert(`即将跳转到结算页面，数量：${quantity}`);
-            // 实际项目中应该跳转到结算页面
-            // window.location.href = '../orders/checkout.html';
+            // 获取当前页面商品信息
+            const urlParams = new URLSearchParams(window.location.search);
+            const id = urlParams.get('id');
+            const name = urlParams.get('name') || document.getElementById('product-title').textContent;
+            const price = urlParams.get('price') || document.getElementById('product-price').textContent.replace('¥', '');
+            const image = urlParams.get('image') || document.getElementById('product-image-1').src;
+            const unit = urlParams.get('unit') || '默认规格';
+            
+            // 构建跳转参数
+            const params = new URLSearchParams({
+                id: id,
+                name: name,
+                price: price,
+                image: image,
+                spec: unit
+            });
+            
+            // 跳转到确认订单页
+            window.location.href = '../orders/checkout.html?' + params.toString();
         });
     </script>
 </body>

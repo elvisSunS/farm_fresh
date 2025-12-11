@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>确认订单</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#22c55e',
+                        secondary: '#f97316',
+                        neutral: {
+                            100: '#f3f4f6',
+                            200: '#e5e7eb',
+                            300: '#d1d5db',
+                            400: '#9ca3af',
+                            500: '#6b7280',
+                            600: '#4b5563',
+                            700: '#374151',
+                            800: '#1f2937',
+                            900: '#111827',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-neutral-100 pb-24">
+    <!-- 顶部导航 -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 h-12 flex items-center">
+            <button onclick="history.back()" class="w-10 h-10 flex items-center justify-center -ml-2 text-neutral-600" aria-label="返回">
+                <i class="fa fa-angle-left text-2xl"></i>
+            </button>
+            <h1 class="flex-1 text-center text-lg font-bold text-neutral-800 pr-8">确认订单</h1>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 pt-4 space-y-3">
+        <!-- 1. 社区与自提信息区域 -->
+        <div class="relative mt-3">
+            <!-- Main Content -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm relative z-0">
+                <!-- Station Name & Switch -->
+                <div class="flex justify-between items-start mb-2">
+                    <h3 class="font-bold text-lg text-neutral-900 leading-tight tracking-tight" id="pickup-point">加载中...</h3>
+                    <button class="flex items-center text-primary text-xs font-bold shrink-0 ml-4 hover:bg-green-50 px-2 py-1 rounded-full transition-colors">
+                        切换 <i class="fa fa-angle-right ml-1 text-sm"></i>
+                    </button>
+                </div>
+                
+                <!-- Address & Map -->
+                <div class="flex justify-between items-start mb-3">
+                    <p class="text-xs text-neutral-500 pr-4 leading-relaxed line-clamp-2" id="pickup-address">加载中...</p>
+                    <div class="flex flex-col items-center text-neutral-600 shrink-0 ml-2 cursor-pointer hover:text-primary transition-colors">
+                         <div class="w-6 h-6 rounded-full bg-neutral-100 flex items-center justify-center mb-0.5">
+                             <i class="fa fa-location-arrow text-xs"></i>
+                         </div>
+                         <span class="text-[10px] font-medium">地图</span>
+                    </div>
+                </div>
+                
+                <!-- Distance & Guide -->
+                <div class="flex items-center text-xs mb-4 bg-neutral-50 p-2 rounded-lg">
+                    <span class="text-primary flex items-center font-bold">
+                        <i class="fa fa-map-marker mr-1 text-xs"></i>
+                        直线距离 1.3km
+                    </span>
+                    <span class="mx-2 text-neutral-300">|</span>
+                    <span class="text-neutral-500 flex items-center cursor-pointer hover:text-neutral-800 transition-colors font-medium">
+                        站点指引图片 <i class="fa fa-angle-right ml-1"></i>
+                    </span>
+                </div>
+                
+                <hr class="border-neutral-100 mb-4">
+                
+                <!-- Phone Input -->
+                <div class="flex justify-between items-center">
+                    <span class="text-sm font-bold text-neutral-800 shrink-0 mr-4">取货电话</span>
+                    <div class="flex-1 flex items-center justify-between bg-neutral-50 rounded-lg px-3 py-1">
+                         <input type="tel" placeholder="请填写手机号" class="w-full text-sm text-neutral-800 placeholder-neutral-400 outline-none bg-transparent h-8 font-medium">
+                         <i class="fa fa-pencil-square-o text-neutral-400 ml-2 text-base"></i>
+                    </div>
+                </div>
+                
+                <!-- Hidden fields for script compatibility -->
+                <div class="hidden">
+                    <span id="community-name"></span>
+                    <span id="pickup-time"></span>
+                    <span id="pickup-hint"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. 商品摘要区域 -->
+        <section class="bg-white rounded-2xl p-5 shadow-sm">
+            <div class="flex gap-4">
+                <div class="w-24 h-24 rounded-xl bg-neutral-100 shrink-0 overflow-hidden border border-neutral-100">
+                    <img id="product-image" src="" alt="商品图片" class="w-full h-full object-cover">
+                </div>
+                <div class="flex-1 flex flex-col justify-between py-1">
+                    <div>
+                        <h3 class="text-base font-bold text-neutral-800 line-clamp-2 mb-2 leading-snug" id="product-name">加载中...</h3>
+                        <p class="text-xs text-neutral-500 bg-neutral-100 px-2 py-1 rounded-md inline-block font-medium" id="product-spec">规格：默认</p>
+                    </div>
+                    <div class="flex justify-between items-end">
+                        <span class="text-secondary font-bold text-xl" id="product-price">¥0.00</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 规格与数量选择区域 -->
+        <section class="bg-white rounded-2xl p-5 shadow-sm space-y-5">
+            <!-- 规格选择 (占位) -->
+            <div class="flex justify-between items-center">
+                <span class="text-base font-bold text-neutral-800">规格</span>
+                <div class="flex items-center text-sm text-neutral-500 font-medium">
+                    <span id="selected-spec-display">默认规格</span>
+                    <i class="fa fa-angle-right ml-2 text-lg"></i>
+                </div>
+            </div>
+            
+            <hr class="border-neutral-100">
+
+            <!-- 数量选择 -->
+            <div class="flex justify-between items-center">
+                <span class="text-base font-bold text-neutral-800">购买数量</span>
+                <div class="flex items-center gap-1">
+                    <button class="w-8 h-8 rounded-full bg-neutral-100 text-neutral-600 flex items-center justify-center hover:bg-neutral-200 transition-colors" onclick="updateQuantity(-1)" aria-label="减少数量">
+                        <i class="fa fa-minus text-xs"></i>
+                    </button>
+                    <input type="number" id="quantity-input" value="1" readonly class="w-12 text-center text-base bg-transparent border-none focus:ring-0 p-0 font-bold text-neutral-800" aria-label="购买数量">
+                    <button class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center hover:bg-green-600 transition-colors shadow-sm" onclick="updateQuantity(1)" aria-label="增加数量">
+                        <i class="fa fa-plus text-xs"></i>
+                    </button>
+                </div>
+            </div>
+            <p class="text-xs text-secondary text-right font-medium" id="limit-hint">每个账户限购 5 份</p>
+        </section>
+
+        <!-- 4. 价格汇总区域 -->
+        <section class="bg-white rounded-2xl p-5 shadow-sm space-y-3">
+            <div class="flex justify-between items-center text-sm">
+                <span class="text-neutral-600">商品小计</span>
+                <span class="font-bold text-neutral-800" id="subtotal-price">¥0.00</span>
+            </div>
+            <div class="flex justify-between items-center text-sm">
+                <span class="text-neutral-600">运费</span>
+                <span class="font-bold text-primary" id="shipping-fee">自提免运费</span>
+            </div>
+            <hr class="border-neutral-100 my-3">
+            <div class="flex justify-between items-center">
+                <span class="text-neutral-800 font-bold text-base">合计</span>
+                <span class="text-secondary font-bold text-2xl" id="total-price">¥0.00</span>
+            </div>
+        </section>
+
+        <!-- 5. 活动提示区域 -->
+        <section class="bg-orange-50 rounded-xl p-3 shadow-sm border border-orange-100 flex items-start gap-2">
+            <i class="fa fa-tags text-secondary mt-0.5 text-sm"></i>
+            <p class="text-xs text-orange-700 leading-tight" id="activity-hint">
+                本批次价格已包含团购优惠，如下单后未成团将自动退款。
+            </p>
+        </section>
+    </main>
+
+    <!-- 6. 提交订单区域 -->
+    <footer class="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-md border-t border-neutral-200 z-50 safe-area-bottom pb-4 pt-3">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-center mb-3">
+                <span class="text-[10px] text-neutral-400 bg-neutral-100 px-3 py-1 rounded-full" id="footer-hint">提交后可在订单页面查看自提时间和取货信息</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="flex-1">
+                    <span class="text-xs text-neutral-500 font-medium">合计:</span>
+                    <span class="text-secondary font-bold text-2xl" id="footer-total-price">¥0.00</span>
+                </div>
+                <button class="bg-primary text-white px-8 py-3 rounded-full font-bold shadow-lg shadow-green-200 hover:bg-green-600 transition-all w-2/3 text-lg" onclick="submitOrder()">
+                    提交订单
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 模拟外部传入的数据
+        // 在实际场景中，这些数据可能来自 URL 参数、LocalStorage 或 API
+        let orderData = {
+            community: {
+                name: "幸福里社区",
+                pickupPoint: "幸福里社区便利店自提点",
+                address: "北京市朝阳区幸福里小区 3 号楼 101 商铺",
+                time: "预计明日 16:00 - 20:00 可自提",
+                hint: "到店报手机号或出示订单码自提"
+            },
+            product: {
+                id: "",
+                name: "",
+                image: "",
+                price: 0,
+                spec: "默认规格",
+                limit: 5
+            },
+            activity: {
+                hint: "本批次价格已包含团购优惠"
+            }
+        };
+
+        let currentQuantity = 1;
+
+        // 初始化页面
+        function initPage() {
+            // 1. 解析 URL 参数获取商品信息
+            const urlParams = new URLSearchParams(window.location.search);
+            orderData.product.id = urlParams.get('id') || '0';
+            orderData.product.name = urlParams.get('name') || '未命名商品';
+            orderData.product.image = urlParams.get('image') || 'https://via.placeholder.com/150';
+            orderData.product.price = parseFloat(urlParams.get('price')) || 0;
+            if (urlParams.get('spec')) {
+                orderData.product.spec = urlParams.get('spec');
+            }
+            if (urlParams.get('quantity')) {
+                currentQuantity = parseInt(urlParams.get('quantity')) || 1;
+            }
+            
+            // 2. 填充社区信息
+            document.getElementById('community-name').textContent = orderData.community.name;
+            document.getElementById('pickup-point').textContent = orderData.community.pickupPoint;
+            document.getElementById('pickup-address').textContent = orderData.community.address;
+            document.getElementById('pickup-time').textContent = orderData.community.time;
+            document.getElementById('pickup-hint').textContent = orderData.community.hint;
+
+            // 3. 填充商品信息
+            document.getElementById('product-name').textContent = orderData.product.name;
+            document.getElementById('product-image').src = orderData.product.image;
+            document.getElementById('product-price').textContent = '¥' + orderData.product.price.toFixed(2);
+            document.getElementById('product-spec').textContent = '规格：' + orderData.product.spec;
+            document.getElementById('selected-spec-display').textContent = orderData.product.spec;
+            document.getElementById('limit-hint').textContent = `每个账户限购 ${orderData.product.limit} 份`;
+            document.getElementById('quantity-input').value = currentQuantity;
+
+            // 4. 填充活动信息
+            document.getElementById('activity-hint').textContent = orderData.activity.hint;
+
+            // 5. 计算价格
+            updatePrice();
+        }
+
+        // 更新数量
+        function updateQuantity(change) {
+            const newQuantity = currentQuantity + change;
+            if (newQuantity < 1) return;
+            if (newQuantity > orderData.product.limit) {
+                alert(`每人限购 ${orderData.product.limit} 份`);
+                return;
+            }
+            currentQuantity = newQuantity;
+            document.getElementById('quantity-input').value = currentQuantity;
+            updatePrice();
+        }
+
+        // 更新价格显示
+        function updatePrice() {
+            const subtotal = orderData.product.price * currentQuantity;
+            document.getElementById('subtotal-price').textContent = '¥' + subtotal.toFixed(2);
+            document.getElementById('total-price').textContent = '¥' + subtotal.toFixed(2);
+            document.getElementById('footer-total-price').textContent = '¥' + subtotal.toFixed(2);
+        }
+
+        // 提交订单
+        function submitOrder() {
+            const btn = document.querySelector('footer button');
+            const originalText = btn.textContent;
+            
+            btn.disabled = true;
+            btn.textContent = '提交中...';
+            btn.classList.add('opacity-75');
+
+            // 模拟提交延迟
+            setTimeout(() => {
+                alert('订单提交成功！\n\n自提点：' + orderData.community.pickupPoint + '\n合计金额：¥' + (orderData.product.price * currentQuantity).toFixed(2));
+                // 实际场景应跳转到订单详情或支付页
+                // window.location.href = 'order-detail.html?id=...';
+                
+                // 恢复按钮状态
+                btn.disabled = false;
+                btn.textContent = originalText;
+                btn.classList.remove('opacity-75');
+            }, 1000);
+        }
+
+        // 启动
+        window.addEventListener('load', initPage);
+    </script>
+</body>
+</html>

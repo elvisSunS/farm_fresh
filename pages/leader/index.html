@@ -8,8 +8,6 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome -->
     <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
-    <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
     <script>
         tailwind.config = {
             theme: {
@@ -30,7 +28,7 @@
                         }
                     },
                     fontFamily: {
-                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        sans: ['PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'sans-serif'],
                     }
                 }
             }
@@ -44,37 +42,31 @@
             .card-shadow {
                 box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
             }
-            .transition-all {
-                transition: all 0.3s ease;
+            .no-scrollbar::-webkit-scrollbar {
+                display: none;
+            }
+            .no-scrollbar {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
             }
         }
         
-        /* 自定义样式 */
         .sidebar-active {
             background-color: rgba(34, 197, 94, 0.1);
             border-left: 3px solid #22c55e;
             color: #22c55e;
         }
-        
-        .tab-active {
-            color: #22c55e;
-            border-bottom: 2px solid #22c55e;
-        }
-        
-        .progress-bar {
-            transition: width 1s ease-in-out;
-        }
     </style>
 </head>
-<body class="bg-neutral-100 font-sans">
+<body class="bg-neutral-100 font-sans text-neutral-800">
     <div class="flex h-screen overflow-hidden">
-        <!-- 侧边栏 -->
-        <aside class="w-64 bg-white shadow-md hidden md:block">
+        <!-- 侧边栏 (Desktop) -->
+        <aside class="w-64 bg-white shadow-md hidden md:block z-20">
             <div class="p-4 border-b border-neutral-200">
-                <div class="flex items-center">
+                <a href="../../index.html" class="flex items-center hover:opacity-80 transition">
                     <img src="https://p11-doubao-search-sign.byteimg.com/labis/eaf84bf2520e967e6d4db590818bd958~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=8DLZ5%2BoAwhkHNcG0fc9zE0pgRGc%3D" alt="农鲜直供" class="h-8 w-8 rounded-full">
                     <h1 class="ml-2 text-lg font-bold text-primary">农鲜直供</h1>
-                </div>
+                </a>
                 <p class="text-xs text-neutral-500 mt-1">团长管理后台</p>
             </div>
             
@@ -87,34 +79,27 @@
                             <p class="text-xs text-neutral-500">阳光小区团长</p>
                         </div>
                     </div>
-                    <div class="mt-3 flex justify-between text-xs">
-                        <div class="text-center">
-                            <div class="text-neutral-500">本月销售额</div>
-                            <div class="font-bold text-secondary">¥8,532</div>
-                        </div>
-                        <div class="text-center">
-                            <div class="text-neutral-500">佣金比例</div>
-                            <div class="font-bold text-primary">12%</div>
-                        </div>
-                        <div class="text-center">
-                            <div class="text-neutral-500">待结算</div>
-                            <div class="font-bold text-blue-500">¥1,024</div>
-                        </div>
-                    </div>
                 </div>
                 
                 <nav class="mt-4">
                     <ul>
                         <li>
                             <a href="#" class="flex items-center px-4 py-3 sidebar-active">
-                                <i class="fa fa-dashboard w-6 text-center"></i>
-                                <span class="ml-2">数据概览</span>
+                                <i class="fa fa-home w-6 text-center"></i>
+                                <span class="ml-2">工作台</span>
                             </a>
                         </li>
                         <li>
                             <a href="#" class="flex items-center px-4 py-3 text-neutral-600 hover:bg-neutral-50">
                                 <i class="fa fa-shopping-bag w-6 text-center"></i>
                                 <span class="ml-2">订单管理</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="flex items-center px-4 py-3 text-neutral-600 hover:bg-neutral-50">
+                                <i class="fa fa-bell w-6 text-center"></i>
+                                <span class="ml-2">系统通知</span>
+                                <span class="ml-auto bg-red-500 text-white text-[10px] px-1.5 py-0.5 rounded-full">2</span>
                             </a>
                         </li>
                         <li>
@@ -135,537 +120,224 @@
                                 <span class="ml-2">销售统计</span>
                             </a>
                         </li>
-                        <li>
-                            <a href="#" class="flex items-center px-4 py-3 text-neutral-600 hover:bg-neutral-50">
-                                <i class="fa fa-money w-6 text-center"></i>
-                                <span class="ml-2">佣金结算</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#" class="flex items-center px-4 py-3 text-neutral-600 hover:bg-neutral-50">
-                                <i class="fa fa-cog w-6 text-center"></i>
-                                <span class="ml-2">个人设置</span>
-                            </a>
-                        </li>
                     </ul>
                 </nav>
             </div>
         </aside>
         
-        <!-- 主内容区 -->
-        <div class="flex-1 flex flex-col overflow-hidden">
-            <!-- 顶部导航栏 -->
-            <header class="bg-gradient-to-r from-[#22c55e] to-[#16a34a] shadow-sm z-10">
-                <div class="container mx-auto px-4 py-3 flex items-center justify-between">
-                    <div class="flex items-center">
-                        <button id="mobile-menu-button" class="md:hidden text-white mr-4">
-                            <i class="fa fa-bars text-lg"></i>
-                        </button>
-                        <h2 class="text-lg font-bold text-white">数据概览</h2>
-                    </div>
-                    <div class="flex items-center space-x-4">
-                        <div class="relative">
-                            <button class="text-white">
-                                <i class="fa fa-bell text-lg"></i>
-                                <span class="absolute -mt-1 -mr-1 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">2</span>
-                            </button>
-                        </div>
-                        <div class="relative">
-                            <button class="text-white">
-                                <i class="fa fa-envelope text-lg"></i>
-                                <span class="absolute -mt-1 -mr-1 bg-blue-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">5</span>
-                            </button>
-                        </div>
-                        <div class="flex items-center">
-                            <img src="https://p26-doubao-search-sign.byteimg.com/labis/image/d883af8d186e35f8265e7b883131c987~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821261&x-signature=wJb%2FhZW5YYRByQLN5Jaj%2BwhS6NI%3D" alt="王阿姨" class="h-8 w-8 rounded-full">
-                            <span class="ml-2 text-sm font-medium hidden md:inline text-white">王阿姨</span>
-                        </div>
-                    </div>
+        <!-- 移动端侧边栏 -->
+        <div id="mobile-sidebar" class="fixed inset-0 bg-black/50 z-50 hidden transition-opacity">
+            <div class="w-64 h-full bg-white transform transition-transform duration-300">
+                <div class="p-4 border-b border-neutral-200 flex justify-between items-center">
+                    <a href="../../index.html" class="flex items-center hover:opacity-80 transition">
+                        <img src="https://p11-doubao-search-sign.byteimg.com/labis/eaf84bf2520e967e6d4db590818bd958~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=8DLZ5%2BoAwhkHNcG0fc9zE0pgRGc%3D" alt="农鲜直供" class="h-8 w-8 rounded-full">
+                        <h1 class="ml-2 text-lg font-bold text-primary">农鲜直供</h1>
+                    </a>
+                    <button id="close-sidebar-button" class="text-neutral-600" aria-label="关闭侧边栏">
+                        <i class="fa fa-times text-lg"></i>
+                    </button>
                 </div>
-            </header>
+                <!-- Mobile Menu Items (Same as desktop) -->
+                <nav class="mt-4">
+                    <ul>
+                        <li><a href="#" class="flex items-center px-4 py-3 sidebar-active"><i class="fa fa-home w-6 text-center"></i><span class="ml-2">工作台</span></a></li>
+                        <li><a href="#" class="flex items-center px-4 py-3 text-neutral-600 hover:bg-neutral-50"><i class="fa fa-shopping-bag w-6 text-center"></i><span class="ml-2">订单管理</span></a></li>
+                        <li><a href="#" class="flex items-center px-4 py-3 text-neutral-600 hover:bg-neutral-50"><i class="fa fa-bell w-6 text-center"></i><span class="ml-2">系统通知</span><span class="ml-auto bg-red-500 text-white text-[10px] px-1.5 py-0.5 rounded-full">2</span></a></li>
+                        <li><a href="#" class="flex items-center px-4 py-3 text-neutral-600 hover:bg-neutral-50"><i class="fa fa-cubes w-6 text-center"></i><span class="ml-2">商品管理</span></a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+
+        <!-- 主内容区 -->
+        <main class="flex-1 flex flex-col overflow-hidden relative">
             
-            <!-- 移动端侧边栏 -->
-            <div id="mobile-sidebar" class="fixed inset-0 bg-black/50 z-50 hidden">
-                <div class="w-64 h-full bg-white">
-                    <div class="p-4 border-b border-neutral-200 flex justify-between items-center">
+            <div class="flex-1 overflow-x-hidden overflow-y-auto bg-neutral-100 pb-12 md:pb-4 relative scroll-smooth">
+                <!-- 1. 顶部社区和批次信息 -->
+                <div class="bg-gradient-to-b from-primary to-green-600 pt-6 pb-20 px-4 rounded-b-[2.5rem] relative z-0">
+                    <div class="flex justify-between items-start text-white">
                         <div class="flex items-center">
-                            <img src="https://p11-doubao-search-sign.byteimg.com/labis/eaf84bf2520e967e6d4db590818bd958~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=8DLZ5%2BoAwhkHNcG0fc9zE0pgRGc%3D" alt="农鲜直供" class="h-8 w-8 rounded-full">
-                            <h1 class="ml-2 text-lg font-bold text-primary">农鲜直供</h1>
-                        </div>
-                        <button id="close-sidebar-button" class="text-neutral-600">
-                            <i class="fa fa-times text-lg"></i>
-                        </button>
-                    </div>
-                    
-                    <div class="py-4">
-                        <div class="px-4 py-2">
-                            <div class="flex items-center">
-                                <img src="https://p26-doubao-search-sign.byteimg.com/labis/image/d883af8d186e35f8265e7b883131c987~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821261&x-signature=wJb%2FhZW5YYRByQLN5Jaj%2BwhS6NI%3D" alt="王阿姨" class="h-10 w-10 rounded-full">
-                                <div class="ml-3">
-                                    <h3 class="text-sm font-bold">王阿姨</h3>
-                                    <p class="text-xs text-neutral-500">阳光小区团长</p>
+                            <button id="mobile-menu-button" class="md:hidden text-white mr-3 hover:bg-white/20 rounded-full w-8 h-8 flex items-center justify-center transition" aria-label="打开侧边栏">
+                                <i class="fa fa-bars text-lg"></i>
+                            </button>
+                            <div>
+                                <div class="flex items-center text-xs opacity-90 mb-1">
+                                    <i class="fa fa-map-marker mr-1"></i>
+                                    <span>阳光小区</span>
+                                    <i class="fa fa-angle-down ml-1"></i>
                                 </div>
+                                <h2 class="text-xl font-bold tracking-wide">1号楼便利店</h2>
                             </div>
                         </div>
                         
-                        <nav class="mt-4">
-                            <ul>
-                                <li>
-                                    <a href="#" class="flex items-center px-4 py-3 sidebar-active">
-                                        <i class="fa fa-dashboard w-6 text-center"></i>
-                                        <span class="ml-2">数据概览</span>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#" class="flex items-center px-4 py-3 text-neutral-600 hover:bg-neutral-50">
-                                        <i class="fa fa-shopping-bag w-6 text-center"></i>
-                                        <span class="ml-2">订单管理</span>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#" class="flex items-center px-4 py-3 text-neutral-600 hover:bg-neutral-50">
-                                        <i class="fa fa-cubes w-6 text-center"></i>
-                                        <span class="ml-2">商品管理</span>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#" class="flex items-center px-4 py-3 text-neutral-600 hover:bg-neutral-50">
-                                        <i class="fa fa-users w-6 text-center"></i>
-                                        <span class="ml-2">客户管理</span>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#" class="flex items-center px-4 py-3 text-neutral-600 hover:bg-neutral-50">
-                                        <i class="fa fa-line-chart w-6 text-center"></i>
-                                        <span class="ml-2">销售统计</span>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#" class="flex items-center px-4 py-3 text-neutral-600 hover:bg-neutral-50">
-                                        <i class="fa fa-money w-6 text-center"></i>
-                                        <span class="ml-2">佣金结算</span>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#" class="flex items-center px-4 py-3 text-neutral-600 hover:bg-neutral-50">
-                                        <i class="fa fa-cog w-6 text-center"></i>
-                                        <span class="ml-2">个人设置</span>
-                                    </a>
-                                </li>
-                            </ul>
-                        </nav>
+                        <!-- 日期切换 -->
+                        <div class="flex bg-white/20 rounded-lg p-1 text-xs backdrop-blur-sm">
+                            <button class="px-3 py-1.5 text-white/80 hover:bg-white/10 rounded transition">昨日</button>
+                            <button class="px-3 py-1.5 bg-white text-primary rounded shadow-sm font-bold transition">今日</button>
+                            <button class="px-3 py-1.5 text-white/80 hover:bg-white/10 rounded transition">明日</button>
+                        </div>
                     </div>
+                </div>
+
+                <!-- 2. 统计概览 (Compact) -->
+                <div class="px-4 -mt-16 relative z-10">
+                    <div class="bg-white rounded-xl shadow-lg p-3 flex gap-[10px]">
+                        <a href="arrivals.html" class="flex-1 flex flex-col items-center justify-center p-2 hover:bg-neutral-50 rounded-lg transition text-center">
+                             <div class="text-xs text-neutral-500 mb-1 flex items-center justify-center"><i class="fa fa-truck text-primary mr-1"></i> 今日到店</div>
+                             <div class="font-bold text-neutral-800">1/2 批次</div>
+                             <div class="text-[10px] text-neutral-400 mt-1">待分拣: 5</div>
+                        </a>
+                        <a href="orders.html" class="flex-1 flex flex-col items-center justify-center p-2 hover:bg-neutral-50 rounded-lg transition text-center">
+                             <div class="text-xs text-neutral-500 mb-1 flex items-center justify-center"><i class="fa fa-check-circle text-secondary mr-1"></i> 社区订单</div>
+                             <div class="font-bold text-neutral-800">27/45 单</div>
+                             <div class="text-[10px] text-neutral-400 mt-1">待自提: 12</div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="mt-4 px-4 space-y-3">
+                    <!-- 3. 今日主推 -->
+                    <section>
+                         <div class="bg-white rounded-xl p-4 shadow-sm mb-3">
+                             <div class="flex justify-between items-center mb-3">
+                                 <h3 class="font-bold text-neutral-800 text-sm">今日主推</h3>
+                                 <a href="#" class="text-xs text-neutral-400">查看更多 <i class="fa fa-angle-right"></i></a>
+                             </div>
+                             <div class="grid grid-cols-2 gap-3">
+                                <!-- Product Card 1 -->
+                                <div class="bg-white rounded-lg p-2 shadow-sm border border-neutral-100 flex flex-col">
+                                    <img src="https://images.unsplash.com/photo-1583663848850-46af132dc08e?w=400" alt="云南高山草莓" class="w-full h-24 object-cover rounded mb-2">
+                                    <h4 class="text-sm font-bold line-clamp-1">云南高山草莓</h4>
+                                    <p class="text-[10px] text-neutral-500 line-clamp-1 mb-2">甜度高，现摘现发</p>
+                                    <div class="flex justify-between items-center mt-auto">
+                                        <span class="text-secondary font-bold text-xs">¥29.9</span>
+                                        <button class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center text-xs" aria-label="分享商品"><i class="fa fa-wechat"></i></button>
+                                    </div>
+                                </div>
+                                <!-- Product Card 2 -->
+                                <div class="bg-white rounded-lg p-2 shadow-sm border border-neutral-100 flex flex-col">
+                                    <img src="https://images.unsplash.com/photo-1506976785307-8732e854ad03?w=400" alt="农家散养土鸡蛋" class="w-full h-24 object-cover rounded mb-2">
+                                    <h4 class="text-sm font-bold line-clamp-1">农家散养土鸡蛋</h4>
+                                    <p class="text-[10px] text-neutral-500 line-clamp-1 mb-2">蛋黄红，营养高</p>
+                                    <div class="flex justify-between items-center mt-auto">
+                                        <span class="text-secondary font-bold text-xs">¥19.9</span>
+                                        <button class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center text-xs" aria-label="分享商品"><i class="fa fa-wechat"></i></button>
+                                    </div>
+                                </div>
+                                 <!-- Product Card 3 -->
+                                <div class="bg-white rounded-lg p-2 shadow-sm border border-neutral-100 flex flex-col">
+                                    <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400" alt="有机蔬菜组合" class="w-full h-24 object-cover rounded mb-2">
+                                    <h4 class="text-sm font-bold line-clamp-1">有机蔬菜组合</h4>
+                                    <p class="text-[10px] text-neutral-500 line-clamp-1 mb-2">当季新鲜 5种混装</p>
+                                    <div class="flex justify-between items-center mt-auto">
+                                        <span class="text-secondary font-bold text-xs">¥29.9</span>
+                                        <button class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center text-xs" aria-label="分享商品"><i class="fa fa-wechat"></i></button>
+                                    </div>
+                                </div>
+                                <!-- Product Card 4 -->
+                                <div class="bg-white rounded-lg p-2 shadow-sm border border-neutral-100 flex flex-col">
+                                    <img src="https://images.unsplash.com/photo-1567306301408-9b74779a11af?w=400" alt="精选红富士苹果" class="w-full h-24 object-cover rounded mb-2">
+                                    <h4 class="text-sm font-bold line-clamp-1">精选红富士苹果</h4>
+                                    <p class="text-[10px] text-neutral-500 line-clamp-1 mb-2">脆甜多汁 5斤装</p>
+                                    <div class="flex justify-between items-center mt-auto">
+                                        <span class="text-secondary font-bold text-xs">¥35.9</span>
+                                        <button class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center text-xs" aria-label="分享商品"><i class="fa fa-wechat"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                              <!-- Target -->
+                             <div class="mt-3 bg-orange-50 border border-orange-100 rounded-lg p-3 flex items-center justify-between">
+                                 <div class="flex items-center">
+                                     <div class="w-8 h-8 rounded-full bg-white flex items-center justify-center mr-3 text-orange-500 shadow-sm">
+                                         <i class="fa fa-bullseye"></i>
+                                     </div>
+                                     <div>
+                                         <p class="text-sm font-bold text-orange-800">本社区团购目标</p>
+                                         <p class="text-xs text-orange-600">再卖 10 份草莓，全员享 95 折</p>
+                                     </div>
+                                 </div>
+                                 <button class="text-xs bg-orange-500 text-white px-3 py-1.5 rounded-full shadow-sm hover:bg-orange-600" aria-label="去推广">去推广</button>
+                             </div>
+                         </div>
+
+                        <div class="bg-gradient-to-r from-emerald-500 to-green-600 rounded-xl p-4 text-white shadow-md relative overflow-hidden group cursor-pointer">
+                            <div class="absolute right-0 top-0 w-24 h-24 bg-white/10 rounded-full -mr-8 -mt-8 blur-xl transition group-hover:bg-white/20"></div>
+                            <div class="flex justify-between items-center relative z-10">
+                                <div>
+                                    <h3 class="font-bold text-lg flex items-center">
+                                        <i class="fa fa-wechat mr-2"></i> 一键转发到微信群
+                                    </h3>
+                                    <p class="text-xs opacity-90 mt-1">今日主推：云南高山草莓 & 散养土鸡蛋</p>
+                                </div>
+                                <button class="bg-white text-primary rounded-full px-4 py-2 text-sm font-bold shadow-sm hover:bg-green-50 transition transform hover:scale-105" aria-label="立即转发">
+                                    立即转发
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+
+
+                    
+                    <!-- 6. 佣金和表现小卡片 -->
+                    <section class="bg-white rounded-xl p-4 shadow-sm">
+                         <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-bold text-neutral-800 text-sm">本月业绩表现</h3>
+                            <button class="text-xs text-neutral-400 hover:text-primary" aria-label="查看报表">查看报表 <i class="fa fa-angle-right"></i></button>
+                        </div>
+                        <div class="flex items-center justify-between mb-2">
+                            <div>
+                                <p class="text-xs text-neutral-500 mb-1">累计销售额</p>
+                                <h4 class="text-xl font-bold text-neutral-800">¥8,532</h4>
+                                <p class="text-[10px] text-green-500 mt-0.5 flex items-center">
+                                    <i class="fa fa-arrow-up mr-0.5"></i> 12% 
+                                    <span class="text-neutral-400 ml-1">较上月</span>
+                                </p>
+                            </div>
+                             <div class="h-8 w-px bg-neutral-200"></div>
+                             <div>
+                                <p class="text-xs text-neutral-500 mb-1">预估佣金</p>
+                                <h4 class="text-xl font-bold text-secondary">¥1,024</h4>
+                                 <p class="text-[10px] text-red-500 mt-0.5 flex items-center">
+                                    <i class="fa fa-arrow-down mr-0.5"></i> 2% 
+                                    <span class="text-neutral-400 ml-1">较上月</span>
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- 7. 快捷入口区 -->
+                     <section class="grid grid-cols-4 gap-4 py-4 bg-white rounded-xl shadow-sm px-2">
+                        <a href="#" class="flex flex-col items-center group">
+                            <div class="w-12 h-12 rounded-full bg-blue-50 text-blue-500 flex items-center justify-center mb-2 group-hover:bg-blue-100 transition">
+                                <i class="fa fa-list-alt text-xl"></i>
+                            </div>
+                            <span class="text-xs text-neutral-600">订单列表</span>
+                        </a>
+                        <a href="#" class="flex flex-col items-center group">
+                            <div class="w-12 h-12 rounded-full bg-purple-50 text-purple-500 flex items-center justify-center mb-2 group-hover:bg-purple-100 transition">
+                                <i class="fa fa-truck text-xl"></i>
+                            </div>
+                            <span class="text-xs text-neutral-600">到货明细</span>
+                        </a>
+                        <a href="#" class="flex flex-col items-center group">
+                            <div class="w-12 h-12 rounded-full bg-orange-50 text-orange-500 flex items-center justify-center mb-2 group-hover:bg-orange-100 transition">
+                                <i class="fa fa-wrench text-xl"></i>
+                            </div>
+                            <span class="text-xs text-neutral-600">售后处理</span>
+                        </a>
+                        <a href="#" class="flex flex-col items-center group">
+                            <div class="w-12 h-12 rounded-full bg-green-50 text-green-500 flex items-center justify-center mb-2 group-hover:bg-green-100 transition">
+                                <i class="fa fa-user text-xl"></i>
+                            </div>
+                            <span class="text-xs text-neutral-600">我的账户</span>
+                        </a>
+                     </section>
+                     
+                     <div class="h-8"></div>
+
                 </div>
             </div>
-            
-            <!-- 内容区域 -->
-            <main class="flex-1 overflow-y-auto p-4">
-                <!-- 统计卡片 -->
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-                    <div class="bg-white rounded-lg shadow-sm p-4">
-                        <div class="flex justify-between items-start">
-                            <div>
-                                <p class="text-sm text-neutral-500">今日订单</p>
-                                <h3 class="text-2xl font-bold mt-1">32</h3>
-                                <p class="text-xs text-green-500 mt-1">
-                                    <i class="fa fa-arrow-up"></i>
-                                    <span>12% 较昨日</span>
-                                </p>
-                            </div>
-                            <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center">
-                                <i class="fa fa-shopping-cart text-blue-500"></i>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="bg-white rounded-lg shadow-sm p-4">
-                        <div class="flex justify-between items-start">
-                            <div>
-                                <p class="text-sm text-neutral-500">今日销售额</p>
-                                <h3 class="text-2xl font-bold mt-1">¥1,256</h3>
-                                <p class="text-xs text-green-500 mt-1">
-                                    <i class="fa fa-arrow-up"></i>
-                                    <span>8.5% 较昨日</span>
-                                </p>
-                            </div>
-                            <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center">
-                                <i class="fa fa-money text-green-500"></i>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="bg-white rounded-lg shadow-sm p-4">
-                        <div class="flex justify-between items-start">
-                            <div>
-                                <p class="text-sm text-neutral-500">今日佣金</p>
-                                <h3 class="text-2xl font-bold mt-1">¥150.72</h3>
-                                <p class="text-xs text-green-500 mt-1">
-                                    <i class="fa fa-arrow-up"></i>
-                                    <span>8.5% 较昨日</span>
-                                </p>
-                            </div>
-                            <div class="w-10 h-10 rounded-full bg-yellow-100 flex items-center justify-center">
-                                <i class="fa fa-percent text-yellow-500"></i>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="bg-white rounded-lg shadow-sm p-4">
-                        <div class="flex justify-between items-start">
-                            <div>
-                                <p class="text-sm text-neutral-500">活跃客户</p>
-                                <h3 class="text-2xl font-bold mt-1">28</h3>
-                                <p class="text-xs text-green-500 mt-1">
-                                    <i class="fa fa-arrow-up"></i>
-                                    <span>5.2% 较昨日</span>
-                                </p>
-                            </div>
-                            <div class="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center">
-                                <i class="fa fa-users text-red-500"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- 销售趋势图表 -->
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
-                    <div class="bg-white rounded-lg shadow-sm p-4 lg:col-span-2">
-                        <div class="flex justify-between items-center mb-4">
-                            <h3 class="font-bold">销售趋势</h3>
-                            <div class="flex space-x-2">
-                                <button class="text-xs px-2 py-1 rounded bg-primary text-white">日</button>
-                                <button class="text-xs px-2 py-1 rounded bg-neutral-200 text-neutral-600">周</button>
-                                <button class="text-xs px-2 py-1 rounded bg-neutral-200 text-neutral-600">月</button>
-                            </div>
-                        </div>
-                        <div class="h-64">
-                            <canvas id="salesChart"></canvas>
-                        </div>
-                    </div>
-                    
-                    <div class="bg-white rounded-lg shadow-sm p-4">
-                        <div class="flex justify-between items-center mb-4">
-                            <h3 class="font-bold">商品销售排行</h3>
-                            <button class="text-xs text-primary">查看全部</button>
-                        </div>
-                        <div class="space-y-4">
-                            <!-- 团购商品列表 -->
-                            <div class="border-b border-neutral-100 pb-4">
-                                <h4 class="font-bold text-sm mb-3 text-neutral-700">当前团购商品</h4>
-                                <div class="space-y-3">
-                                    <div class="flex items-center bg-neutral-50 p-2 rounded">
-                                        <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1060959709442080891~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821261&x-signature=idNQHBKnvenwNgqX2BWV4dvktkk%3D" class="w-10 h-10 rounded object-cover">
-                                        <div class="ml-3 flex-1">
-                                            <div class="flex justify-between">
-                                                <span class="text-sm font-medium">有机蔬菜组合</span>
-                                                <span class="text-xs text-neutral-500">库存: 45</span>
-                                            </div>
-                                            <div class="flex justify-between items-center mt-1">
-                                                <span class="text-xs text-secondary">团购价: ¥29.9</span>
-                                                <span class="text-xs bg-green-100 text-green-600 px-1 rounded">进行中</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="flex items-center bg-neutral-50 p-2 rounded">
-                                        <img src="https://p11-doubao-search-sign.byteimg.com/labis/image/f46a31d94aad051840dceffc6dba1a30~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=4NZj4gkEbh95C1lFJHmAuvqpIRQ%3D" class="w-10 h-10 rounded object-cover">
-                                        <div class="ml-3 flex-1">
-                                            <div class="flex justify-between">
-                                                <span class="text-sm font-medium">云南冰糖橙</span>
-                                                <span class="text-xs text-neutral-500">库存: 120</span>
-                                            </div>
-                                            <div class="flex justify-between items-center mt-1">
-                                                <span class="text-xs text-secondary">团购价: ¥19.9</span>
-                                                <span class="text-xs bg-green-100 text-green-600 px-1 rounded">进行中</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <!-- 订单汇总 -->
-                            <div>
-                                <h4 class="font-bold text-sm mb-3 text-neutral-700">待配送订单汇总</h4>
-                                <div class="bg-blue-50 p-3 rounded-lg">
-                                    <div class="flex justify-between items-center mb-2">
-                                        <span class="text-sm text-blue-800">总订单数</span>
-                                        <span class="text-lg font-bold text-blue-600">32单</span>
-                                    </div>
-                                    <div class="space-y-1 text-xs text-blue-700">
-                                        <div class="flex justify-between">
-                                            <span>待自提</span>
-                                            <span>28单</span>
-                                        </div>
-                                        <div class="flex justify-between">
-                                            <span>需配送</span>
-                                            <span>4单</span>
-                                        </div>
-                                        <div class="border-t border-blue-200 my-1 pt-1 flex justify-between font-medium">
-                                            <span>预计到货</span>
-                                            <span>今日 16:00</span>
-                                        </div>
-                                    </div>
-                                    <button class="w-full mt-2 bg-blue-500 text-white text-xs py-1.5 rounded hover:bg-blue-600 transition">
-                                        导出配送清单
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div>
-                                <div class="flex justify-between items-center mb-1">
-                                    <span class="text-sm">有机蔬菜组合</span>
-                                    <span class="text-xs font-medium">¥320</span>
-                                </div>
-                                <div class="w-full h-2 bg-neutral-200 rounded-full overflow-hidden">
-                                    <div class="h-full bg-primary rounded-full progress-bar" style="width: 85%"></div>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="flex justify-between items-center mb-1">
-                                    <span class="text-sm">云南冰糖橙</span>
-                                    <span class="text-xs font-medium">¥280</span>
-                                </div>
-                                <div class="w-full h-2 bg-neutral-200 rounded-full overflow-hidden">
-                                    <div class="h-full bg-primary rounded-full progress-bar" style="width: 75%"></div>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="flex justify-between items-center mb-1">
-                                    <span class="text-sm">新鲜水果拼盘</span>
-                                    <span class="text-xs font-medium">¥240</span>
-                                </div>
-                                <div class="w-full h-2 bg-neutral-200 rounded-full overflow-hidden">
-                                    <div class="h-full bg-primary rounded-full progress-bar" style="width: 65%"></div>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="flex justify-between items-center mb-1">
-                                    <span class="text-sm">云南小黄姜</span>
-                                    <span class="text-xs font-medium">¥180</span>
-                                </div>
-                                <div class="w-full h-2 bg-neutral-200 rounded-full overflow-hidden">
-                                    <div class="h-full bg-primary rounded-full progress-bar" style="width: 45%"></div>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="flex justify-between items-center mb-1">
-                                    <span class="text-sm">江西赣南脐橙</span>
-                                    <span class="text-xs font-medium">¥150</span>
-                                </div>
-                                <div class="w-full h-2 bg-neutral-200 rounded-full overflow-hidden">
-                                    <div class="h-full bg-primary rounded-full progress-bar" style="width: 35%"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- 订单状态和用户购买习惯 -->
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
-                    <div class="bg-white rounded-lg shadow-sm p-4">
-                        <div class="flex justify-between items-center mb-4">
-                            <h3 class="font-bold">订单状态</h3>
-                            <button class="text-xs text-primary">查看全部</button>
-                        </div>
-                        <div class="h-48">
-                            <canvas id="orderStatusChart"></canvas>
-                        </div>
-                    </div>
-                    
-                    <div class="bg-white rounded-lg shadow-sm p-4 lg:col-span-2">
-                        <div class="flex justify-between items-center mb-4">
-                            <h3 class="font-bold">用户购买习惯</h3>
-                            <div class="flex space-x-2">
-                                <button class="text-xs px-2 py-1 rounded bg-primary text-white">按品类</button>
-                                <button class="text-xs px-2 py-1 rounded bg-neutral-200 text-neutral-600">按时段</button>
-                            </div>
-                        </div>
-                        <div class="h-48">
-                            <canvas id="userHabitChart"></canvas>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- 最近订单 -->
-                <div class="bg-white rounded-lg shadow-sm p-4 mb-6">
-                    <div class="flex justify-between items-center mb-4">
-                        <h3 class="font-bold">最近订单</h3>
-                        <button class="text-xs text-primary">查看全部</button>
-                    </div>
-                    <div class="overflow-x-auto">
-                        <table class="min-w-full">
-                            <thead>
-                                <tr class="border-b border-neutral-200">
-                                    <th class="text-left py-2 px-3 text-xs font-medium text-neutral-500">订单编号</th>
-                                    <th class="text-left py-2 px-3 text-xs font-medium text-neutral-500">客户</th>
-                                    <th class="text-left py-2 px-3 text-xs font-medium text-neutral-500">商品</th>
-                                    <th class="text-left py-2 px-3 text-xs font-medium text-neutral-500">金额</th>
-                                    <th class="text-left py-2 px-3 text-xs font-medium text-neutral-500">状态</th>
-                                    <th class="text-left py-2 px-3 text-xs font-medium text-neutral-500">时间</th>
-                                    <th class="text-left py-2 px-3 text-xs font-medium text-neutral-500">操作</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr class="border-b border-neutral-100">
-                                    <td class="py-3 px-3 text-xs">OD20231117001</td>
-                                    <td class="py-3 px-3 text-xs">张小姐</td>
-                                    <td class="py-3 px-3 text-xs">有机蔬菜组合</td>
-                                    <td class="py-3 px-3 text-xs font-medium">¥29.9</td>
-                                    <td class="py-3 px-3">
-                                        <span class="text-xs bg-green-100 text-green-800 px-2 py-0.5 rounded-full">已完成</span>
-                                    </td>
-                                    <td class="py-3 px-3 text-xs">2023-11-17 10:23</td>
-                                    <td class="py-3 px-3">
-                                        <button class="text-xs text-primary">查看</button>
-                                    </td>
-                                </tr>
-                                <tr class="border-b border-neutral-100">
-                                    <td class="py-3 px-3 text-xs">OD20231117002</td>
-                                    <td class="py-3 px-3 text-xs">李先生</td>
-                                    <td class="py-3 px-3 text-xs">云南冰糖橙</td>
-                                    <td class="py-3 px-3 text-xs font-medium">¥19.9</td>
-                                    <td class="py-3 px-3">
-                                        <span class="text-xs bg-green-100 text-green-800 px-2 py-0.5 rounded-full">已完成</span>
-                                    </td>
-                                    <td class="py-3 px-3 text-xs">2023-11-17 09:45</td>
-                                    <td class="py-3 px-3">
-                                        <button class="text-xs text-primary">查看</button>
-                                    </td>
-                                </tr>
-                                <tr class="border-b border-neutral-100">
-                                    <td class="py-3 px-3 text-xs">OD20231117003</td>
-                                    <td class="py-3 px-3 text-xs">王女士</td>
-                                    <td class="py-3 px-3 text-xs">新鲜水果拼盘</td>
-                                    <td class="py-3 px-3 text-xs font-medium">¥39.9</td>
-                                    <td class="py-3 px-3">
-                                        <span class="text-xs bg-yellow-100 text-yellow-800 px-2 py-0.5 rounded-full">待取货</span>
-                                    </td>
-                                    <td class="py-3 px-3 text-xs">2023-11-17 09:12</td>
-                                    <td class="py-3 px-3">
-                                        <button class="text-xs text-primary">查看</button>
-                                    </td>
-                                </tr>
-                                <tr class="border-b border-neutral-100">
-                                    <td class="py-3 px-3 text-xs">OD20231116001</td>
-                                    <td class="py-3 px-3 text-xs">赵先生</td>
-                                    <td class="py-3 px-3 text-xs">云南小黄姜</td>
-                                    <td class="py-3 px-3 text-xs font-medium">¥15.9</td>
-                                    <td class="py-3 px-3">
-                                        <span class="text-xs bg-green-100 text-green-800 px-2 py-0.5 rounded-full">已完成</span>
-                                    </td>
-                                    <td class="py-3 px-3 text-xs">2023-11-16 16:30</td>
-                                    <td class="py-3 px-3">
-                                        <button class="text-xs text-primary">查看</button>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="py-3 px-3 text-xs">OD20231116002</td>
-                                    <td class="py-3 px-3 text-xs">刘女士</td>
-                                    <td class="py-3 px-3 text-xs">江西赣南脐橙</td>
-                                    <td class="py-3 px-3 text-xs font-medium">¥25.9</td>
-                                    <td class="py-3 px-3">
-                                        <span class="text-xs bg-green-100 text-green-800 px-2 py-0.5 rounded-full">已完成</span>
-                                    </td>
-                                    <td class="py-3 px-3 text-xs">2023-11-16 15:45</td>
-                                    <td class="py-3 px-3">
-                                        <button class="text-xs text-primary">查看</button>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-                
-                <!-- 团购活动 -->
-                <div class="bg-white rounded-lg shadow-sm p-4">
-                    <div class="flex justify-between items-center mb-4">
-                        <h3 class="font-bold">团购活动</h3>
-                        <button class="text-xs bg-primary text-white px-3 py-1 rounded-full flex items-center">
-                            <i class="fa fa-plus mr-1"></i>
-                            创建活动
-                        </button>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                        <!-- 活动1 -->
-                        <div class="border border-neutral-200 rounded-lg overflow-hidden">
-                            <div class="relative">
-                                <img src="https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1981926772013924353~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=REUu%2BSJhIOib0pBmxbsc3ILWk7g%3D" alt="有机蔬菜团购" class="w-full h-32 object-cover">
-                                <div class="absolute top-2 right-2 bg-green-500 text-white text-xs px-2 py-1 rounded-full">
-                                    进行中
-                                </div>
-                            </div>
-                            <div class="p-3">
-                                <h4 class="text-sm font-bold">有机蔬菜团购</h4>
-                                <div class="flex justify-between items-center mt-2">
-                                    <span class="text-xs text-neutral-500">已售 28 件</span>
-                                    <span class="text-xs text-neutral-500">剩余 2 天</span>
-                                </div>
-                                <div class="mt-3 flex justify-between">
-                                    <button class="text-xs bg-primary text-white px-3 py-1 rounded-full">
-                                        查看详情
-                                    </button>
-                                    <button class="text-xs bg-neutral-200 text-neutral-600 px-3 py-1 rounded-full flex items-center">
-                                        <i class="fa fa-share-alt mr-1"></i>
-                                        分享
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <!-- 活动2 -->
-                        <div class="border border-neutral-200 rounded-lg overflow-hidden">
-                            <div class="relative">
-                                <img src="https://p11-doubao-search-sign.byteimg.com/labis/b36887421500fd1e1bf53ac9563872d4~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=FSp3fHlPDf3GiBBD8hJDfYXtE7w%3D" alt="水果拼盘团购" class="w-full h-32 object-cover">
-                                <div class="absolute top-2 right-2 bg-green-500 text-white text-xs px-2 py-1 rounded-full">
-                                    进行中
-                                </div>
-                            </div>
-                            <div class="p-3">
-                                <h4 class="text-sm font-bold">水果拼盘团购</h4>
-                                <div class="flex justify-between items-center mt-2">
-                                    <span class="text-xs text-neutral-500">已售 15 件</span>
-                                    <span class="text-xs text-neutral-500">剩余 3 天</span>
-                                </div>
-                                <div class="mt-3 flex justify-between">
-                                    <button class="text-xs bg-primary text-white px-3 py-1 rounded-full">
-                                        查看详情
-                                    </button>
-                                    <button class="text-xs bg-neutral-200 text-neutral-600 px-3 py-1 rounded-full flex items-center">
-                                        <i class="fa fa-share-alt mr-1"></i>
-                                        分享
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <!-- 活动3 -->
-                        <div class="border border-neutral-200 rounded-lg overflow-hidden">
-                            <div class="relative">
-                                <img src="https://p3-doubao-search-sign.byteimg.com/ecom-shop-material/jpeg_m_0cd4e0b12ac1a6aca0d5f84b6c572a77_sx_964366_www800-800~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=Ym3rQsAnTcbsmLSaup01W60YjZQ%3D" alt="脐橙团购" class="w-full h-32 object-cover">
-                                <div class="absolute top-2 right-2 bg-yellow-500 text-white text-xs px-2 py-1 rounded-full">
-                                    未开始
-                                </div>
-                            </div>
-                            <div class="p-3">
-                                <h4 class="text-sm font-bold">赣南脐橙团购</h4>
-                                <div class="flex justify-between items-center mt-2">
-                                    <span class="text-xs text-neutral-500">已预约 8 人</span>
-                                    <span class="text-xs text-neutral-500">明天开始</span>
-                                </div>
-                                <div class="mt-3 flex justify-between">
-                                    <button class="text-xs bg-primary text-white px-3 py-1 rounded-full">
-                                        查看详情
-                                    </button>
-                                    <button class="text-xs bg-neutral-200 text-neutral-600 px-3 py-1 rounded-full flex items-center">
-                                        <i class="fa fa-share-alt mr-1"></i>
-                                        分享
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </main>
-        </div>
+        </main>
     </div>
 
     <script>
@@ -674,177 +346,23 @@
         const closeSidebarButton = document.getElementById('close-sidebar-button');
         const mobileSidebar = document.getElementById('mobile-sidebar');
         
-        mobileMenuButton.addEventListener('click', function() {
-            mobileSidebar.classList.remove('hidden');
-        });
-        
-        closeSidebarButton.addEventListener('click', function() {
-            mobileSidebar.classList.add('hidden');
-        });
-        
-        // 销售趋势图表
-        const salesCtx = document.getElementById('salesChart').getContext('2d');
-        const salesChart = new Chart(salesCtx, {
-            type: 'line',
-            data: {
-                labels: ['11/11', '11/12', '11/13', '11/14', '11/15', '11/16', '11/17'],
-                datasets: [{
-                    label: '销售额',
-                    data: [850, 920, 780, 1050, 980, 1150, 1256],
-                    borderColor: '#22c55e',
-                    backgroundColor: 'rgba(34, 197, 94, 0.1)',
-                    tension: 0.4,
-                    fill: true
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: {
-                        display: false
-                    }
-                },
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        grid: {
-                            display: true,
-                            color: 'rgba(0, 0, 0, 0.05)'
-                        }
-                    },
-                    x: {
-                        grid: {
-                            display: false
-                        }
-                    }
-                }
-            }
-        });
-        
-        // 订单状态图表
-        const orderStatusCtx = document.getElementById('orderStatusChart').getContext('2d');
-        const orderStatusChart = new Chart(orderStatusCtx, {
-            type: 'doughnut',
-            data: {
-                labels: ['已完成', '待取货', '待配送', '已取消'],
-                datasets: [{
-                    data: [65, 15, 18, 2],
-                    backgroundColor: [
-                        '#22c55e',
-                        '#f97316',
-                        '#3b82f6',
-                        '#ef4444'
-                    ],
-                    borderWidth: 0
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: {
-                        position: 'bottom',
-                        labels: {
-                            boxWidth: 12,
-                            padding: 15,
-                            font: {
-                                size: 11
-                            }
-                        }
-                    }
-                },
-                cutout: '70%'
-            }
-        });
-        
-        // 用户购买习惯图表
-        const userHabitCtx = document.getElementById('userHabitChart').getContext('2d');
-        const userHabitChart = new Chart(userHabitCtx, {
-            type: 'bar',
-            data: {
-                labels: ['蔬菜', '水果', '肉禽蛋', '零食', '饮品', '其他'],
-                datasets: [{
-                    label: '购买比例',
-                    data: [35, 30, 15, 10, 5, 5],
-                    backgroundColor: [
-                        '#22c55e',
-                        '#f97316',
-                        '#3b82f6',
-                        '#eab308',
-                        '#8b5cf6',
-                        '#6b7280'
-                    ],
-                    borderWidth: 0,
-                    borderRadius: 4
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: {
-                        display: false
-                    }
-                },
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        grid: {
-                            display: true,
-                            color: 'rgba(0, 0, 0, 0.05)'
-                        },
-                        ticks: {
-                            callback: function(value) {
-                                return value + '%';
-                            }
-                        }
-                    },
-                    x: {
-                        grid: {
-                            display: false
-                        }
-                    }
-                }
-            }
-        });
-        
-        // 进度条动画
-        document.addEventListener('DOMContentLoaded', function() {
-            const progressBars = document.querySelectorAll('.progress-bar');
-            setTimeout(() => {
-                progressBars.forEach(bar => {
-                    const width = bar.style.width;
-                    bar.style.width = '0';
-                    setTimeout(() => {
-                        bar.style.width = width;
-                    }, 100);
-                });
-            }, 300);
-        });
-        
-        // 表格行点击事件
-        document.querySelectorAll('tbody tr').forEach(row => {
-            row.addEventListener('click', function() {
-                const orderId = this.querySelector('td:first-child').textContent;
-                alert(`查看订单详情: ${orderId}`);
+        if (mobileMenuButton) {
+            mobileMenuButton.addEventListener('click', function() {
+                mobileSidebar.classList.remove('hidden');
             });
-        });
+        }
         
-        // 团购活动卡片点击事件
-        document.querySelectorAll('.border.border-neutral-200.rounded-lg').forEach(card => {
-            card.addEventListener('click', function() {
-                const title = this.querySelector('h4').textContent;
-                alert(`查看团购活动详情: ${title}`);
+        if (closeSidebarButton) {
+            closeSidebarButton.addEventListener('click', function() {
+                mobileSidebar.classList.add('hidden');
             });
-        });
-        
-        // 分享按钮点击事件
-        document.querySelectorAll('.fa-share-alt').forEach(btn => {
-            btn.parentElement.addEventListener('click', function(e) {
-                e.stopPropagation();
-                alert('已复制分享链接到剪贴板');
-            });
+        }
+
+        // 点击遮罩层关闭侧边栏
+        mobileSidebar.addEventListener('click', function(e) {
+            if (e.target === mobileSidebar) {
+                mobileSidebar.classList.add('hidden');
+            }
         });
     </script>
 </body>

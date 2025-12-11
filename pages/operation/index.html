@@ -1,0 +1,2172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>运营后台 - 农鲜特供</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#22c55e',
+                        secondary: '#f97316',
+                        indigo: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .sidebar-item.active {
+            background-color: #e0e7ff;
+            color: #4f46e5;
+            border-right: 3px solid #4f46e5;
+        }
+        /* Custom scrollbar for tables */
+        .table-container::-webkit-scrollbar {
+            height: 8px;
+        }
+        .table-container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .table-container::-webkit-scrollbar-thumb {
+            background: #c7c7c7;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 h-screen flex overflow-hidden font-sans">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white border-r border-gray-200 flex flex-col z-20">
+        <div class="h-16 flex items-center px-6 border-b border-gray-200">
+            <a href="../../index.html" class="flex items-center hover:opacity-80 transition group" title="返回入口页">
+                <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white mr-3 shadow-md group-hover:scale-105 transition-transform">
+                    <i class="fa fa-leaf"></i>
+                </div>
+                <h1 class="text-lg font-bold text-gray-800">农鲜特供 · 运营后台</h1>
+            </a>
+        </div>
+        
+        <nav class="flex-1 overflow-y-auto py-4 space-y-1">
+            <!-- Dashboard -->
+            <div>
+                <button onclick="showSection('dashboard')" id="nav-dashboard" class="sidebar-item w-full flex items-center justify-between px-6 py-3 text-gray-600 hover:bg-gray-50 hover:text-indigo-600 transition group active">
+                    <div class="flex items-center">
+                        <i class="fa fa-tachometer w-6 text-center"></i>
+                        <span class="ml-2 font-medium">仪表盘首页</span>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Products -->
+            <div>
+                <button onclick="toggleMenu('menu-products', this)" id="nav-products" class="sidebar-item w-full flex items-center justify-between px-6 py-3 text-gray-600 hover:bg-gray-50 hover:text-indigo-600 transition group">
+                    <div class="flex items-center">
+                        <i class="fa fa-cubes w-6 text-center"></i>
+                        <span class="ml-2 font-medium">商品与品类</span>
+                    </div>
+                    <i class="fa fa-chevron-right text-xs transition-transform duration-200"></i>
+                </button>
+                <div id="menu-products" class="hidden bg-gray-50">
+                    <a href="#" onclick="showSection('products'); switchInnerTab('products-container', 'tab-products')" class="block pl-14 pr-6 py-2 text-sm text-gray-500 hover:text-indigo-600 hover:bg-gray-100 transition">商品列表</a>
+                    <a href="#" onclick="showSection('products'); switchInnerTab('products-container', 'tab-categories')" class="block pl-14 pr-6 py-2 text-sm text-gray-500 hover:text-indigo-600 hover:bg-gray-100 transition">品类管理</a>
+                    <a href="#" onclick="openModal('product-edit')" class="block pl-14 pr-6 py-2 text-sm text-gray-500 hover:text-indigo-600 hover:bg-gray-100 transition">新增商品</a>
+                </div>
+            </div>
+
+            <!-- Origins -->
+            <div>
+                <button onclick="toggleMenu('menu-origins', this)" id="nav-origins" class="sidebar-item w-full flex items-center justify-between px-6 py-3 text-gray-600 hover:bg-gray-50 hover:text-indigo-600 transition group">
+                    <div class="flex items-center">
+                        <i class="fa fa-map-marker w-6 text-center"></i>
+                        <span class="ml-2 font-medium">产地与供应商</span>
+                    </div>
+                    <i class="fa fa-chevron-right text-xs transition-transform duration-200"></i>
+                </button>
+                <div id="menu-origins" class="hidden bg-gray-50">
+                    <a href="#" onclick="showSection('origins')" class="block pl-14 pr-6 py-2 text-sm text-gray-500 hover:text-indigo-600 hover:bg-gray-100 transition">产地列表</a>
+                    <a href="#" onclick="showSection('origins')" class="block pl-14 pr-6 py-2 text-sm text-gray-500 hover:text-indigo-600 hover:bg-gray-100 transition">供应商管理</a>
+                    <a href="#" onclick="openModal('origin-detail')" class="block pl-14 pr-6 py-2 text-sm text-gray-500 hover:text-indigo-600 hover:bg-gray-100 transition">供应商详情</a>
+                </div>
+            </div>
+
+            <!-- Communities -->
+            <div>
+                <button onclick="toggleMenu('menu-communities', this)" id="nav-communities" class="sidebar-item w-full flex items-center justify-between px-6 py-3 text-gray-600 hover:bg-gray-50 hover:text-indigo-600 transition group">
+                    <div class="flex items-center">
+                        <i class="fa fa-building w-6 text-center"></i>
+                        <span class="ml-2 font-medium">社区与自提点</span>
+                    </div>
+                    <i class="fa fa-chevron-right text-xs transition-transform duration-200"></i>
+                </button>
+                <div id="menu-communities" class="hidden bg-gray-50">
+                    <a href="#" onclick="showSection('communities'); switchInnerTab('communities-container', 'tab-communities')" class="block pl-14 pr-6 py-2 text-sm text-gray-500 hover:text-indigo-600 hover:bg-gray-100 transition">社区列表</a>
+                    <a href="#" onclick="showSection('communities'); switchInnerTab('communities-container', 'tab-pickups')" class="block pl-14 pr-6 py-2 text-sm text-gray-500 hover:text-indigo-600 hover:bg-gray-100 transition">自提点管理</a>
+                    <a href="#" onclick="openModal('pickup-edit')" class="block pl-14 pr-6 py-2 text-sm text-gray-500 hover:text-indigo-600 hover:bg-gray-100 transition">新增自提点</a>
+                </div>
+            </div>
+
+            <!-- Leaders -->
+            <div>
+                <button onclick="toggleMenu('menu-leaders', this)" id="nav-leaders" class="sidebar-item w-full flex items-center justify-between px-6 py-3 text-gray-600 hover:bg-gray-50 hover:text-indigo-600 transition group">
+                    <div class="flex items-center">
+                        <i class="fa fa-users w-6 text-center"></i>
+                        <span class="ml-2 font-medium">团长与佣金</span>
+                    </div>
+                    <i class="fa fa-chevron-right text-xs transition-transform duration-200"></i>
+                </button>
+                <div id="menu-leaders" class="hidden bg-gray-50">
+                    <a href="#" onclick="showSection('leaders'); switchInnerTab('leaders-container', 'tab-leaders')" class="block pl-14 pr-6 py-2 text-sm text-gray-500 hover:text-indigo-600 hover:bg-gray-100 transition">团长列表</a>
+                    <a href="#" onclick="showSection('leaders'); switchInnerTab('leaders-container', 'tab-commissions')" class="block pl-14 pr-6 py-2 text-sm text-gray-500 hover:text-indigo-600 hover:bg-gray-100 transition">佣金结算</a>
+                </div>
+            </div>
+
+            <!-- Orders -->
+            <div>
+                <button onclick="toggleMenu('menu-orders', this)" id="nav-orders" class="sidebar-item w-full flex items-center justify-between px-6 py-3 text-gray-600 hover:bg-gray-50 hover:text-indigo-600 transition group">
+                    <div class="flex items-center">
+                        <i class="fa fa-list-alt w-6 text-center"></i>
+                        <span class="ml-2 font-medium">订单管理</span>
+                    </div>
+                    <i class="fa fa-chevron-right text-xs transition-transform duration-200"></i>
+                </button>
+                <div id="menu-orders" class="hidden bg-gray-50">
+                    <a href="#" onclick="showSection('orders')" class="block pl-14 pr-6 py-2 text-sm text-gray-500 hover:text-indigo-600 hover:bg-gray-100 transition">全部订单</a>
+                    <a href="#" onclick="showSection('orders')" class="block pl-14 pr-6 py-2 text-sm text-gray-500 hover:text-indigo-600 hover:bg-gray-100 transition">待处理订单</a>
+                    <a href="#" onclick="showSection('orders')" class="block pl-14 pr-6 py-2 text-sm text-gray-500 hover:text-indigo-600 hover:bg-gray-100 transition">售后订单</a>
+                </div>
+            </div>
+
+            <!-- Supply Chain -->
+            <div>
+                <button onclick="toggleMenu('menu-supply-chain', this)" id="nav-supply-chain" class="sidebar-item w-full flex items-center justify-between px-6 py-3 text-gray-600 hover:bg-gray-50 hover:text-indigo-600 transition group">
+                    <div class="flex items-center">
+                        <i class="fa fa-truck w-6 text-center"></i>
+                        <span class="ml-2 font-medium">供应链与批次</span>
+                    </div>
+                    <i class="fa fa-chevron-right text-xs transition-transform duration-200"></i>
+                </button>
+                <div id="menu-supply-chain" class="hidden bg-gray-50">
+                    <a href="#" onclick="showSection('supply-chain')" class="block pl-14 pr-6 py-2 text-sm text-gray-500 hover:text-indigo-600 hover:bg-gray-100 transition">批次列表</a>
+                    <a href="#" onclick="showSection('supply-chain')" class="block pl-14 pr-6 py-2 text-sm text-gray-500 hover:text-indigo-600 hover:bg-gray-100 transition">发货计划</a>
+                    <a href="#" onclick="openModal('batch-detail')" class="block pl-14 pr-6 py-2 text-sm text-gray-500 hover:text-indigo-600 hover:bg-gray-100 transition">批次详情</a>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div>
+                <button onclick="toggleMenu('menu-content', this)" id="nav-content" class="sidebar-item w-full flex items-center justify-between px-6 py-3 text-gray-600 hover:bg-gray-50 hover:text-indigo-600 transition group">
+                    <div class="flex items-center">
+                        <i class="fa fa-video-camera w-6 text-center"></i>
+                        <span class="ml-2 font-medium">内容与直播</span>
+                    </div>
+                    <i class="fa fa-chevron-right text-xs transition-transform duration-200"></i>
+                </button>
+                <div id="menu-content" class="hidden bg-gray-50">
+                    <a href="#" onclick="showSection('content'); switchInnerTab('content-container', 'tab-content')" class="block pl-14 pr-6 py-2 text-sm text-gray-500 hover:text-indigo-600 hover:bg-gray-100 transition">内容列表</a>
+                    <a href="#" onclick="showSection('content'); switchInnerTab('content-container', 'tab-live')" class="block pl-14 pr-6 py-2 text-sm text-gray-500 hover:text-indigo-600 hover:bg-gray-100 transition">直播排期</a>
+                </div>
+            </div>
+
+            <!-- Users -->
+            <div>
+                <button onclick="toggleMenu('menu-users', this)" id="nav-users" class="sidebar-item w-full flex items-center justify-between px-6 py-3 text-gray-600 hover:bg-gray-50 hover:text-indigo-600 transition group">
+                    <div class="flex items-center">
+                        <i class="fa fa-user-circle w-6 text-center"></i>
+                        <span class="ml-2 font-medium">用户与售后</span>
+                    </div>
+                    <i class="fa fa-chevron-right text-xs transition-transform duration-200"></i>
+                </button>
+                <div id="menu-users" class="hidden bg-gray-50">
+                    <a href="#" onclick="showSection('users'); switchInnerTab('users-container', 'tab-users')" class="block pl-14 pr-6 py-2 text-sm text-gray-500 hover:text-indigo-600 hover:bg-gray-100 transition">用户列表</a>
+                    <a href="#" onclick="showSection('users'); switchInnerTab('users-container', 'tab-tickets')" class="block pl-14 pr-6 py-2 text-sm text-gray-500 hover:text-indigo-600 hover:bg-gray-100 transition">售后工单</a>
+                </div>
+            </div>
+
+            <!-- Reports -->
+            <div>
+                <button onclick="toggleMenu('menu-reports', this)" id="nav-reports" class="sidebar-item w-full flex items-center justify-between px-6 py-3 text-gray-600 hover:bg-gray-50 hover:text-indigo-600 transition group">
+                    <div class="flex items-center">
+                        <i class="fa fa-bar-chart w-6 text-center"></i>
+                        <span class="ml-2 font-medium">数据报表</span>
+                    </div>
+                    <i class="fa fa-chevron-right text-xs transition-transform duration-200"></i>
+                </button>
+                <div id="menu-reports" class="hidden bg-gray-50">
+                    <a href="#" onclick="showSection('reports')" class="block pl-14 pr-6 py-2 text-sm text-gray-500 hover:text-indigo-600 hover:bg-gray-100 transition">销售报表</a>
+                    <a href="#" onclick="showSection('reports')" class="block pl-14 pr-6 py-2 text-sm text-gray-500 hover:text-indigo-600 hover:bg-gray-100 transition">社区排行</a>
+                    <a href="#" onclick="showSection('reports')" class="block pl-14 pr-6 py-2 text-sm text-gray-500 hover:text-indigo-600 hover:bg-gray-100 transition">发货统计</a>
+                </div>
+            </div>
+
+            <!-- Settings -->
+            <div>
+                <button onclick="toggleMenu('menu-settings', this)" id="nav-settings" class="sidebar-item w-full flex items-center justify-between px-6 py-3 text-gray-600 hover:bg-gray-50 hover:text-indigo-600 transition group">
+                    <div class="flex items-center">
+                        <i class="fa fa-cog w-6 text-center"></i>
+                        <span class="ml-2 font-medium">系统设置</span>
+                    </div>
+                    <i class="fa fa-chevron-right text-xs transition-transform duration-200"></i>
+                </button>
+                <div id="menu-settings" class="hidden bg-gray-50">
+                    <a href="#" onclick="showSection('settings')" class="block pl-14 pr-6 py-2 text-sm text-gray-500 hover:text-indigo-600 hover:bg-gray-100 transition">账号管理</a>
+                    <a href="#" onclick="showSection('settings')" class="block pl-14 pr-6 py-2 text-sm text-gray-500 hover:text-indigo-600 hover:bg-gray-100 transition">权限配置</a>
+                </div>
+            </div>
+        </nav>
+        
+        <div class="p-4 border-t border-gray-200">
+            <div class="flex items-center">
+                <img src="https://ui-avatars.com/api/?name=Admin&background=random" alt="Admin" class="h-8 w-8 rounded-full">
+                <div class="ml-3">
+                    <p class="text-sm font-medium text-gray-700">运营管理员</p>
+                    <p class="text-xs text-gray-500">admin@farmfresh.com</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col overflow-hidden">
+        <!-- Top Bar -->
+        <header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-6 shadow-sm z-10">
+            <h2 id="page-title" class="text-xl font-bold text-gray-800">仪表盘首页</h2>
+            <div class="flex items-center space-x-4">
+                <div class="relative">
+                    <input type="text" placeholder="全局搜索..." class="pl-10 pr-4 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent w-64">
+                    <i class="fa fa-search absolute left-3 top-2.5 text-gray-400"></i>
+                </div>
+                <button class="p-2 text-gray-400 hover:text-gray-600 relative" title="通知">
+                    <i class="fa fa-bell"></i>
+                    <span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <div class="flex-1 overflow-auto bg-gray-50 p-6" id="main-container">
+            
+            <!-- 1. Dashboard -->
+            <section id="dashboard" class="space-y-6">
+                <!-- Stats Cards Row 1 -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-xl shadow-sm p-6 border-l-4 border-indigo-500">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-sm font-medium text-gray-500">今日订单数</p>
+                                <h3 class="text-2xl font-bold text-gray-800 mt-1">1,284</h3>
+                                <p class="text-xs text-green-500 mt-2"><i class="fa fa-arrow-up"></i> 12.5% 较昨日</p>
+                            </div>
+                            <div class="p-3 bg-indigo-50 rounded-lg text-indigo-600">
+                                <i class="fa fa-shopping-cart text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between text-xs text-gray-500">
+                            <span>本周: 8,432</span>
+                            <span>总计: 45,231</span>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm p-6 border-l-4 border-green-500">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-sm font-medium text-gray-500">今日销售额</p>
+                                <h3 class="text-2xl font-bold text-gray-800 mt-1">¥45,280</h3>
+                                <p class="text-xs text-green-500 mt-2"><i class="fa fa-arrow-up"></i> 8.2% 较昨日</p>
+                            </div>
+                            <div class="p-3 bg-green-50 rounded-lg text-green-600">
+                                <i class="fa fa-yen text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between text-xs text-gray-500">
+                            <span>本周: ¥284,320</span>
+                            <span>总计: ¥1,245,231</span>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm p-6 border-l-4 border-orange-500">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-sm font-medium text-gray-500">待处理售后</p>
+                                <h3 class="text-2xl font-bold text-gray-800 mt-1">12</h3>
+                                <p class="text-xs text-red-500 mt-2"><i class="fa fa-exclamation-circle"></i> 需要关注</p>
+                            </div>
+                            <div class="p-3 bg-orange-50 rounded-lg text-orange-600">
+                                <i class="fa fa-life-ring text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between text-xs text-gray-500">
+                            <span>昨日新增: 5</span>
+                            <span>处理中: 8</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Cards Row 2 (New) -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-xl shadow-sm p-6 border-l-4 border-blue-500">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-sm font-medium text-gray-500">累计用户数</p>
+                                <h3 class="text-2xl font-bold text-gray-800 mt-1">12,580</h3>
+                                <p class="text-xs text-blue-500 mt-2"><i class="fa fa-user-plus"></i> 本月新增 450</p>
+                            </div>
+                            <div class="p-3 bg-blue-50 rounded-lg text-blue-600">
+                                <i class="fa fa-users text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between text-xs text-gray-500">
+                            <span>活跃用户: 8,432</span>
+                            <span>复购率: 65%</span>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm p-6 border-l-4 border-purple-500">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-sm font-medium text-gray-500">活跃团长</p>
+                                <h3 class="text-2xl font-bold text-gray-800 mt-1">185</h3>
+                                <p class="text-xs text-purple-500 mt-2"><i class="fa fa-trophy"></i> 占比 85%</p>
+                            </div>
+                            <div class="p-3 bg-purple-50 rounded-lg text-purple-600">
+                                <i class="fa fa-star text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between text-xs text-gray-500">
+                            <span>总团长: 218</span>
+                            <span>待审核: 3</span>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm p-6 border-l-4 border-teal-500">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-sm font-medium text-gray-500">待发货批次</p>
+                                <h3 class="text-2xl font-bold text-gray-800 mt-1">8</h3>
+                                <p class="text-xs text-teal-500 mt-2"><i class="fa fa-clock-o"></i> 需尽快处理</p>
+                            </div>
+                            <div class="p-3 bg-teal-50 rounded-lg text-teal-600">
+                                <i class="fa fa-truck text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between text-xs text-gray-500">
+                            <span>今日已发: 12</span>
+                            <span>运输中: 25</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts & Tables -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Main Chart -->
+                    <div class="lg:col-span-2 bg-white rounded-xl shadow-sm p-6">
+                        <h3 class="text-lg font-bold text-gray-800 mb-4">近7日销售趋势</h3>
+                        <canvas id="salesChart" height="200"></canvas>
+                    </div>
+                    <!-- Rankings -->
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <h3 class="text-lg font-bold text-gray-800 mb-4">热门社区排行</h3>
+                        <div class="space-y-4 h-[300px] overflow-y-auto pr-2 table-container">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <span class="w-6 h-6 rounded-full bg-yellow-100 text-yellow-600 flex items-center justify-center text-xs font-bold mr-3">1</span>
+                                    <span class="text-sm font-medium text-gray-700">阳光小区</span>
+                                </div>
+                                <span class="text-sm font-bold text-gray-800">¥12,450</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <span class="w-6 h-6 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center text-xs font-bold mr-3">2</span>
+                                    <span class="text-sm font-medium text-gray-700">幸福家园</span>
+                                </div>
+                                <span class="text-sm font-bold text-gray-800">¥10,230</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <span class="w-6 h-6 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center text-xs font-bold mr-3">3</span>
+                                    <span class="text-sm font-medium text-gray-700">绿地国际</span>
+                                </div>
+                                <span class="text-sm font-bold text-gray-800">¥9,840</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <span class="w-6 h-6 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center text-xs font-bold mr-3">4</span>
+                                    <span class="text-sm font-medium text-gray-700">锦绣花园</span>
+                                </div>
+                                <span class="text-sm font-bold text-gray-800">¥8,520</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <span class="w-6 h-6 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center text-xs font-bold mr-3">5</span>
+                                    <span class="text-sm font-medium text-gray-700">万科城</span>
+                                </div>
+                                <span class="text-sm font-bold text-gray-800">¥7,930</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <span class="w-6 h-6 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center text-xs font-bold mr-3">6</span>
+                                    <span class="text-sm font-medium text-gray-700">滨江一号</span>
+                                </div>
+                                <span class="text-sm font-bold text-gray-800">¥6,540</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <span class="w-6 h-6 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center text-xs font-bold mr-3">7</span>
+                                    <span class="text-sm font-medium text-gray-700">龙湖天街</span>
+                                </div>
+                                <span class="text-sm font-bold text-gray-800">¥5,820</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <span class="w-6 h-6 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center text-xs font-bold mr-3">8</span>
+                                    <span class="text-sm font-medium text-gray-700">碧桂园</span>
+                                </div>
+                                <span class="text-sm font-bold text-gray-800">¥5,100</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <span class="w-6 h-6 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center text-xs font-bold mr-3">9</span>
+                                    <span class="text-sm font-medium text-gray-700">保利国际</span>
+                                </div>
+                                <span class="text-sm font-bold text-gray-800">¥4,680</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <span class="w-6 h-6 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center text-xs font-bold mr-3">10</span>
+                                    <span class="text-sm font-medium text-gray-700">华润置地</span>
+                                </div>
+                                <span class="text-sm font-bold text-gray-800">¥4,250</span>
+                            </div>
+                        </div>
+                        
+                        <h3 class="text-lg font-bold text-gray-800 mt-8 mb-4">品类销售占比</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between text-sm text-gray-500">
+                                <span>水果</span>
+                                <div class="w-32 bg-gray-200 rounded-full h-2">
+                                    <div class="bg-indigo-500 h-2 rounded-full" style="width: 35%"></div>
+                                </div>
+                                <span>35%</span>
+                            </div>
+                            <div class="flex items-center justify-between text-sm text-gray-500">
+                                <span>蔬菜</span>
+                                <div class="w-32 bg-gray-200 rounded-full h-2">
+                                    <div class="bg-green-500 h-2 rounded-full" style="width: 25%"></div>
+                                </div>
+                                <span>25%</span>
+                            </div>
+                            <div class="flex items-center justify-between text-sm text-gray-500">
+                                <span>肉禽</span>
+                                <div class="w-32 bg-gray-200 rounded-full h-2">
+                                    <div class="bg-orange-500 h-2 rounded-full" style="width: 15%"></div>
+                                </div>
+                                <span>15%</span>
+                            </div>
+                            <div class="flex items-center justify-between text-sm text-gray-500">
+                                <span>海鲜水产</span>
+                                <div class="w-32 bg-gray-200 rounded-full h-2">
+                                    <div class="bg-blue-500 h-2 rounded-full" style="width: 10%"></div>
+                                </div>
+                                <span>10%</span>
+                            </div>
+                            <div class="flex items-center justify-between text-sm text-gray-500">
+                                <span>粮油调味</span>
+                                <div class="w-32 bg-gray-200 rounded-full h-2">
+                                    <div class="bg-yellow-500 h-2 rounded-full" style="width: 8%"></div>
+                                </div>
+                                <span>8%</span>
+                            </div>
+                            <div class="flex items-center justify-between text-sm text-gray-500">
+                                <span>乳品烘焙</span>
+                                <div class="w-32 bg-gray-200 rounded-full h-2">
+                                    <div class="bg-pink-500 h-2 rounded-full" style="width: 5%"></div>
+                                </div>
+                                <span>5%</span>
+                            </div>
+                            <div class="flex items-center justify-between text-sm text-gray-500">
+                                <span>休闲零食</span>
+                                <div class="w-32 bg-gray-200 rounded-full h-2">
+                                    <div class="bg-purple-500 h-2 rounded-full" style="width: 2%"></div>
+                                </div>
+                                <span>2%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Products -->
+            <section id="products" class="hidden space-y-6">
+                <!-- Tabs -->
+                <div class="flex border-b border-gray-200" id="products-container" role="tablist">
+                    <button class="px-6 py-2 text-indigo-600 border-b-2 border-indigo-600 font-medium transition" role="tab" data-target="tab-products" onclick="switchInnerTab('products', 'tab-products')">商品管理</button>
+                    <button class="px-6 py-2 text-gray-500 hover:text-indigo-600 transition" role="tab" data-target="tab-categories" onclick="switchInnerTab('products', 'tab-categories')">品类管理</button>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <!-- Product List -->
+                    <div id="tab-products" role="tabpanel">
+                        <!-- Filters -->
+                        <div class="flex flex-wrap gap-4 mb-6">
+                            <select aria-label="选择商品分类" class="border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <option>全部分类</option>
+                                <option>新鲜水果</option>
+                                <option>时令蔬菜</option>
+                                <option>肉禽蛋品</option>
+                            </select>
+                            <select aria-label="选择产地" class="border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <option>全部产地</option>
+                                <option>山东烟台</option>
+                                <option>云南大理</option>
+                                <option>海南三亚</option>
+                            </select>
+                            <select aria-label="选择状态" class="border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <option>全部状态</option>
+                                <option>已上架</option>
+                                <option>已下架</option>
+                                <option>库存预警</option>
+                            </select>
+                            <button class="ml-auto bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-indigo-700 transition">
+                                <i class="fa fa-plus mr-1"></i> 新增商品
+                            </button>
+                        </div>
+
+                        <!-- Table -->
+                        <div class="overflow-x-auto table-container">
+                            <table class="w-full text-left text-sm text-gray-600">
+                                <thead class="bg-gray-50 text-gray-800 font-medium">
+                                    <tr>
+                                        <th class="px-4 py-3 rounded-tl-lg">商品ID</th>
+                                        <th class="px-4 py-3">商品名称</th>
+                                        <th class="px-4 py-3">所属品类</th>
+                                        <th class="px-4 py-3">产地</th>
+                                        <th class="px-4 py-3">价格/规格</th>
+                                        <th class="px-4 py-3">状态</th>
+                                        <th class="px-4 py-3">上架时间</th>
+                                        <th class="px-4 py-3 rounded-tr-lg text-right">操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-100">
+                                    <tr class="hover:bg-gray-50 transition">
+                                        <td class="px-4 py-3">#P1001</td>
+                                        <td class="px-4 py-3 flex items-center">
+                                            <img src="https://images.unsplash.com/photo-1583663848850-46af132dc08e?w=100" class="w-8 h-8 rounded object-cover mr-2" alt="云南高山草莓">
+                                            云南高山草莓
+                                        </td>
+                                        <td class="px-4 py-3">新鲜水果</td>
+                                        <td class="px-4 py-3">云南大理</td>
+                                        <td class="px-4 py-3">¥29.9 / 500g</td>
+                                        <td class="px-4 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs">已上架</span></td>
+                                        <td class="px-4 py-3">2023-12-01</td>
+                                        <td class="px-4 py-3 text-right">
+                                            <button class="text-indigo-600 hover:text-indigo-800 mr-2" onclick="openModal('product-edit')">编辑</button>
+                                            <button class="text-red-500 hover:text-red-700">下架</button>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition">
+                                        <td class="px-4 py-3">#P1002</td>
+                                        <td class="px-4 py-3 flex items-center">
+                                            <img src="https://images.unsplash.com/photo-1506976785307-8732e854ad03?w=100" class="w-8 h-8 rounded object-cover mr-2" alt="农家散养土鸡蛋">
+                                            农家散养土鸡蛋
+                                        </td>
+                                        <td class="px-4 py-3">肉禽蛋品</td>
+                                        <td class="px-4 py-3">安徽六安</td>
+                                        <td class="px-4 py-3">¥19.9 / 10枚</td>
+                                        <td class="px-4 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs">已上架</span></td>
+                                        <td class="px-4 py-3">2023-11-20</td>
+                                        <td class="px-4 py-3 text-right">
+                                            <button class="text-indigo-600 hover:text-indigo-800 mr-2" onclick="openModal('product-edit')">编辑</button>
+                                            <button class="text-red-500 hover:text-red-700">下架</button>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition">
+                                        <td class="px-4 py-3">#P1003</td>
+                                        <td class="px-4 py-3 flex items-center">
+                                            <img src="https://images.unsplash.com/photo-1619546813926-a78fa6372cd2?w=100" class="w-8 h-8 rounded object-cover mr-2" alt="烟台红富士">
+                                            烟台红富士
+                                        </td>
+                                        <td class="px-4 py-3">新鲜水果</td>
+                                        <td class="px-4 py-3">山东烟台</td>
+                                        <td class="px-4 py-3">¥9.9 / 500g</td>
+                                        <td class="px-4 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs">已上架</span></td>
+                                        <td class="px-4 py-3">2023-12-05</td>
+                                        <td class="px-4 py-3 text-right">
+                                            <button class="text-indigo-600 hover:text-indigo-800 mr-2" onclick="openModal('product-edit')">编辑</button>
+                                            <button class="text-red-500 hover:text-red-700">下架</button>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition">
+                                        <td class="px-4 py-3">#P1004</td>
+                                        <td class="px-4 py-3 flex items-center">
+                                            <img src="https://images.unsplash.com/photo-1553279768-865429fa0078?w=100" class="w-8 h-8 rounded object-cover mr-2" alt="海南贵妃芒">
+                                            海南贵妃芒
+                                        </td>
+                                        <td class="px-4 py-3">新鲜水果</td>
+                                        <td class="px-4 py-3">海南三亚</td>
+                                        <td class="px-4 py-3">¥15.9 / 500g</td>
+                                        <td class="px-4 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs">已上架</span></td>
+                                        <td class="px-4 py-3">2023-12-06</td>
+                                        <td class="px-4 py-3 text-right">
+                                            <button class="text-indigo-600 hover:text-indigo-800 mr-2" onclick="openModal('product-edit')">编辑</button>
+                                            <button class="text-red-500 hover:text-red-700">下架</button>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition">
+                                        <td class="px-4 py-3">#P1005</td>
+                                        <td class="px-4 py-3 flex items-center">
+                                            <img src="https://images.unsplash.com/photo-1596450524497-293674681363?w=100" class="w-8 h-8 rounded object-cover mr-2" alt="广东菜心">
+                                            广东菜心
+                                        </td>
+                                        <td class="px-4 py-3">时令蔬菜</td>
+                                        <td class="px-4 py-3">广东广州</td>
+                                        <td class="px-4 py-3">¥3.9 / 500g</td>
+                                        <td class="px-4 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs">已上架</span></td>
+                                        <td class="px-4 py-3">2023-12-07</td>
+                                        <td class="px-4 py-3 text-right">
+                                            <button class="text-indigo-600 hover:text-indigo-800 mr-2" onclick="openModal('product-edit')">编辑</button>
+                                            <button class="text-red-500 hover:text-red-700">下架</button>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition">
+                                        <td class="px-4 py-3">#P1006</td>
+                                        <td class="px-4 py-3 flex items-center">
+                                            <img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=100" class="w-8 h-8 rounded object-cover mr-2" alt="有机西红柿">
+                                            有机西红柿
+                                        </td>
+                                        <td class="px-4 py-3">时令蔬菜</td>
+                                        <td class="px-4 py-3">山东寿光</td>
+                                        <td class="px-4 py-3">¥5.9 / 500g</td>
+                                        <td class="px-4 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs">已上架</span></td>
+                                        <td class="px-4 py-3">2023-12-07</td>
+                                        <td class="px-4 py-3 text-right">
+                                            <button class="text-indigo-600 hover:text-indigo-800 mr-2" onclick="openModal('product-edit')">编辑</button>
+                                            <button class="text-red-500 hover:text-red-700">下架</button>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition">
+                                        <td class="px-4 py-3">#P1007</td>
+                                        <td class="px-4 py-3 flex items-center">
+                                            <img src="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=100" class="w-8 h-8 rounded object-cover mr-2" alt="新鲜五花肉">
+                                            新鲜五花肉
+                                        </td>
+                                        <td class="px-4 py-3">肉禽蛋品</td>
+                                        <td class="px-4 py-3">安徽宿州</td>
+                                        <td class="px-4 py-3">¥35.9 / 500g</td>
+                                        <td class="px-4 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs">已上架</span></td>
+                                        <td class="px-4 py-3">2023-12-07</td>
+                                        <td class="px-4 py-3 text-right">
+                                            <button class="text-indigo-600 hover:text-indigo-800 mr-2" onclick="openModal('product-edit')">编辑</button>
+                                            <button class="text-red-500 hover:text-red-700">下架</button>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition">
+                                        <td class="px-4 py-3">#P1008</td>
+                                        <td class="px-4 py-3 flex items-center">
+                                            <img src="https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?w=100" class="w-8 h-8 rounded object-cover mr-2" alt="深海大对虾">
+                                            深海大对虾
+                                        </td>
+                                        <td class="px-4 py-3">海鲜水产</td>
+                                        <td class="px-4 py-3">福建厦门</td>
+                                        <td class="px-4 py-3">¥59.9 / 500g</td>
+                                        <td class="px-4 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs">已上架</span></td>
+                                        <td class="px-4 py-3">2023-12-08</td>
+                                        <td class="px-4 py-3 text-right">
+                                            <button class="text-indigo-600 hover:text-indigo-800 mr-2" onclick="openModal('product-edit')">编辑</button>
+                                            <button class="text-red-500 hover:text-red-700">下架</button>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition">
+                                        <td class="px-4 py-3">#P1009</td>
+                                        <td class="px-4 py-3 flex items-center">
+                                            <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=100" class="w-8 h-8 rounded object-cover mr-2" alt="东北五常大米">
+                                            东北五常大米
+                                        </td>
+                                        <td class="px-4 py-3">粮油调味</td>
+                                        <td class="px-4 py-3">黑龙江哈尔滨</td>
+                                        <td class="px-4 py-3">¥69.9 / 5kg</td>
+                                        <td class="px-4 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs">已上架</span></td>
+                                        <td class="px-4 py-3">2023-12-08</td>
+                                        <td class="px-4 py-3 text-right">
+                                            <button class="text-indigo-600 hover:text-indigo-800 mr-2" onclick="openModal('product-edit')">编辑</button>
+                                            <button class="text-red-500 hover:text-red-700">下架</button>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition">
+                                        <td class="px-4 py-3">#P1010</td>
+                                        <td class="px-4 py-3 flex items-center">
+                                            <img src="https://images.unsplash.com/photo-1474979266404-7caddbed77a8?w=100" class="w-8 h-8 rounded object-cover mr-2" alt="金龙鱼调和油">
+                                            金龙鱼调和油
+                                        </td>
+                                        <td class="px-4 py-3">粮油调味</td>
+                                        <td class="px-4 py-3">上海</td>
+                                        <td class="px-4 py-3">¥79.9 / 5L</td>
+                                        <td class="px-4 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs">已上架</span></td>
+                                        <td class="px-4 py-3">2023-12-08</td>
+                                        <td class="px-4 py-3 text-right">
+                                            <button class="text-indigo-600 hover:text-indigo-800 mr-2" onclick="openModal('product-edit')">编辑</button>
+                                            <button class="text-red-500 hover:text-red-700">下架</button>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition">
+                                        <td class="px-4 py-3">#P1011</td>
+                                        <td class="px-4 py-3 flex items-center">
+                                            <img src="https://images.unsplash.com/photo-1563636619-e9143da7973b?w=100" class="w-8 h-8 rounded object-cover mr-2" alt="伊利纯牛奶">
+                                            伊利纯牛奶
+                                        </td>
+                                        <td class="px-4 py-3">乳品烘焙</td>
+                                        <td class="px-4 py-3">内蒙古呼和浩特</td>
+                                        <td class="px-4 py-3">¥49.9 / 箱</td>
+                                        <td class="px-4 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs">已上架</span></td>
+                                        <td class="px-4 py-3">2023-12-09</td>
+                                        <td class="px-4 py-3 text-right">
+                                            <button class="text-indigo-600 hover:text-indigo-800 mr-2" onclick="openModal('product-edit')">编辑</button>
+                                            <button class="text-red-500 hover:text-red-700">下架</button>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition">
+                                        <td class="px-4 py-3">#P1012</td>
+                                        <td class="px-4 py-3 flex items-center">
+                                            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=100" class="w-8 h-8 rounded object-cover mr-2" alt="全麦切片面包">
+                                            全麦切片面包
+                                        </td>
+                                        <td class="px-4 py-3">乳品烘焙</td>
+                                        <td class="px-4 py-3">上海</td>
+                                        <td class="px-4 py-3">¥12.9 / 袋</td>
+                                        <td class="px-4 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs">已上架</span></td>
+                                        <td class="px-4 py-3">2023-12-09</td>
+                                        <td class="px-4 py-3 text-right">
+                                            <button class="text-indigo-600 hover:text-indigo-800 mr-2" onclick="openModal('product-edit')">编辑</button>
+                                            <button class="text-red-500 hover:text-red-700">下架</button>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition">
+                                        <td class="px-4 py-3">#P1013</td>
+                                        <td class="px-4 py-3 flex items-center">
+                                            <img src="https://images.unsplash.com/photo-1536591375315-196000ea3678?w=100" class="w-8 h-8 rounded object-cover mr-2" alt="每日坚果">
+                                            每日坚果
+                                        </td>
+                                        <td class="px-4 py-3">休闲零食</td>
+                                        <td class="px-4 py-3">浙江杭州</td>
+                                        <td class="px-4 py-3">¥89.9 / 盒</td>
+                                        <td class="px-4 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs">已上架</span></td>
+                                        <td class="px-4 py-3">2023-12-10</td>
+                                        <td class="px-4 py-3 text-right">
+                                            <button class="text-indigo-600 hover:text-indigo-800 mr-2" onclick="openModal('product-edit')">编辑</button>
+                                            <button class="text-red-500 hover:text-red-700">下架</button>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition">
+                                        <td class="px-4 py-3">#P1014</td>
+                                        <td class="px-4 py-3 flex items-center">
+                                            <img src="https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=100" class="w-8 h-8 rounded object-cover mr-2" alt="乐事薯片">
+                                            乐事薯片
+                                        </td>
+                                        <td class="px-4 py-3">休闲零食</td>
+                                        <td class="px-4 py-3">上海</td>
+                                        <td class="px-4 py-3">¥6.9 / 袋</td>
+                                        <td class="px-4 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs">已上架</span></td>
+                                        <td class="px-4 py-3">2023-12-10</td>
+                                        <td class="px-4 py-3 text-right">
+                                            <button class="text-indigo-600 hover:text-indigo-800 mr-2" onclick="openModal('product-edit')">编辑</button>
+                                            <button class="text-red-500 hover:text-red-700">下架</button>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition">
+                                        <td class="px-4 py-3">#P1015</td>
+                                        <td class="px-4 py-3 flex items-center">
+                                            <img src="https://images.unsplash.com/photo-1528821128474-27f963b0bd50?w=100" class="w-8 h-8 rounded object-cover mr-2" alt="智利车厘子">
+                                            智利车厘子
+                                        </td>
+                                        <td class="px-4 py-3">新鲜水果</td>
+                                        <td class="px-4 py-3">智利</td>
+                                        <td class="px-4 py-3">¥299.9 / 5kg</td>
+                                        <td class="px-4 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs">已上架</span></td>
+                                        <td class="px-4 py-3">2023-12-11</td>
+                                        <td class="px-4 py-3 text-right">
+                                            <button class="text-indigo-600 hover:text-indigo-800 mr-2" onclick="openModal('product-edit')">编辑</button>
+                                            <button class="text-red-500 hover:text-red-700">下架</button>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition">
+                                        <td class="px-4 py-3">#P1016</td>
+                                        <td class="px-4 py-3 flex items-center">
+                                            <img src="https://images.unsplash.com/photo-1591365320389-53019b5924fa?w=100" class="w-8 h-8 rounded object-cover mr-2" alt="泰国金枕榴莲">
+                                            泰国金枕榴莲
+                                        </td>
+                                        <td class="px-4 py-3">新鲜水果</td>
+                                        <td class="px-4 py-3">泰国</td>
+                                        <td class="px-4 py-3">¥199.9 / 个</td>
+                                        <td class="px-4 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs">已上架</span></td>
+                                        <td class="px-4 py-3">2023-12-11</td>
+                                        <td class="px-4 py-3 text-right">
+                                            <button class="text-indigo-600 hover:text-indigo-800 mr-2" onclick="openModal('product-edit')">编辑</button>
+                                            <button class="text-red-500 hover:text-red-700">下架</button>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition">
+                                        <td class="px-4 py-3">#P1017</td>
+                                        <td class="px-4 py-3 flex items-center">
+                                            <img src="https://images.unsplash.com/photo-1615485925763-867862f8021a?w=100" class="w-8 h-8 rounded object-cover mr-2" alt="洪湖莲藕">
+                                            洪湖莲藕
+                                        </td>
+                                        <td class="px-4 py-3">时令蔬菜</td>
+                                        <td class="px-4 py-3">湖北荆州</td>
+                                        <td class="px-4 py-3">¥8.9 / 500g</td>
+                                        <td class="px-4 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs">已上架</span></td>
+                                        <td class="px-4 py-3">2023-12-11</td>
+                                        <td class="px-4 py-3 text-right">
+                                            <button class="text-indigo-600 hover:text-indigo-800 mr-2" onclick="openModal('product-edit')">编辑</button>
+                                            <button class="text-red-500 hover:text-red-700">下架</button>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition">
+                                        <td class="px-4 py-3">#P1018</td>
+                                        <td class="px-4 py-3 flex items-center">
+                                            <img src="https://images.unsplash.com/photo-1519708227418-854302173516?w=100" class="w-8 h-8 rounded object-cover mr-2" alt="鲜活草鱼">
+                                            鲜活草鱼
+                                        </td>
+                                        <td class="px-4 py-3">海鲜水产</td>
+                                        <td class="px-4 py-3">湖北武汉</td>
+                                        <td class="px-4 py-3">¥18.9 / 500g</td>
+                                        <td class="px-4 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs">已上架</span></td>
+                                        <td class="px-4 py-3">2023-12-11</td>
+                                        <td class="px-4 py-3 text-right">
+                                            <button class="text-indigo-600 hover:text-indigo-800 mr-2" onclick="openModal('product-edit')">编辑</button>
+                                            <button class="text-red-500 hover:text-red-700">下架</button>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition">
+                                        <td class="px-4 py-3">#P1019</td>
+                                        <td class="px-4 py-3 flex items-center">
+                                            <img src="https://images.unsplash.com/photo-1548810757-9d7a224a0462?w=100" class="w-8 h-8 rounded object-cover mr-2" alt="散养走地鸡">
+                                            散养走地鸡
+                                        </td>
+                                        <td class="px-4 py-3">肉禽蛋品</td>
+                                        <td class="px-4 py-3">安徽黄山</td>
+                                        <td class="px-4 py-3">¥59.9 / 只</td>
+                                        <td class="px-4 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs">已上架</span></td>
+                                        <td class="px-4 py-3">2023-12-11</td>
+                                        <td class="px-4 py-3 text-right">
+                                            <button class="text-indigo-600 hover:text-indigo-800 mr-2" onclick="openModal('product-edit')">编辑</button>
+                                            <button class="text-red-500 hover:text-red-700">下架</button>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition">
+                                        <td class="px-4 py-3">#P1020</td>
+                                        <td class="px-4 py-3 flex items-center">
+                                            <img src="https://images.unsplash.com/photo-1558235282-3d854486d34b?w=100" class="w-8 h-8 rounded object-cover mr-2" alt="阳澄湖大闸蟹 ">
+                                            阳澄湖大闸蟹
+                                        </td>
+                                        <td class="px-4 py-3">海鲜水产</td>
+                                        <td class="px-4 py-3">江苏苏州</td>
+                                        <td class="px-4 py-3">¥399.9 / 盒</td>
+                                        <td class="px-4 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs">已上架</span></td>
+                                        <td class="px-4 py-3">2023-12-11</td>
+                                        <td class="px-4 py-3 text-right">
+                                            <button class="text-indigo-600 hover:text-indigo-800 mr-2" onclick="openModal('product-edit')">编辑</button>
+                                            <button class="text-red-500 hover:text-red-700">下架</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- Pagination -->
+                        <div class="flex items-center justify-between mt-4 pt-4 border-t border-gray-100">
+                            <span class="text-xs text-gray-500">显示 1 到 20 条，共 20 条</span>
+                            <div class="flex space-x-1">
+                                <button class="px-2 py-1 border border-gray-200 rounded hover:bg-gray-50 disabled:opacity-50" disabled title="上一页"><i class="fa fa-angle-left"></i></button>
+                                <button class="px-2 py-1 bg-indigo-50 text-indigo-600 border border-indigo-200 rounded font-medium">1</button>
+                                <button class="px-2 py-1 border border-gray-200 rounded hover:bg-gray-50 disabled:opacity-50" disabled>2</button>
+                                <button class="px-2 py-1 border border-gray-200 rounded hover:bg-gray-50 disabled:opacity-50" disabled>3</button>
+                                <button class="px-2 py-1 border border-gray-200 rounded hover:bg-gray-50 disabled:opacity-50" disabled title="下一页"><i class="fa fa-angle-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category List -->
+                    <div id="tab-categories" role="tabpanel" class="hidden">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-bold text-gray-800">品类列表</h3>
+                            <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-indigo-700 transition">
+                                <i class="fa fa-plus mr-1"></i> 新增品类
+                            </button>
+                        </div>
+                        <div class="overflow-x-auto table-container">
+                            <table class="w-full text-left text-sm text-gray-600">
+                                <thead class="bg-gray-50 text-gray-800 font-medium">
+                                    <tr>
+                                        <th class="px-4 py-3 rounded-tl-lg">品类ID</th>
+                                        <th class="px-4 py-3">品类名称</th>
+                                        <th class="px-4 py-3">排序</th>
+                                        <th class="px-4 py-3">状态</th>
+                                        <th class="px-4 py-3">创建时间</th>
+                                        <th class="px-4 py-3 rounded-tr-lg text-right">操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-100">
+                                    <tr class="hover:bg-gray-50 transition">
+                                        <td class="px-4 py-3">#CAT001</td>
+                                        <td class="px-4 py-3 font-medium text-gray-800">新鲜水果</td>
+                                        <td class="px-4 py-3">1</td>
+                                        <td class="px-4 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs">启用</span></td>
+                                        <td class="px-4 py-3">2023-01-01</td>
+                                        <td class="px-4 py-3 text-right">
+                                            <button class="text-indigo-600 hover:text-indigo-800 mr-2">编辑</button>
+                                            <button class="text-red-500 hover:text-red-700">删除</button>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition">
+                                        <td class="px-4 py-3">#CAT002</td>
+                                        <td class="px-4 py-3 font-medium text-gray-800">时令蔬菜</td>
+                                        <td class="px-4 py-3">2</td>
+                                        <td class="px-4 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs">启用</span></td>
+                                        <td class="px-4 py-3">2023-01-01</td>
+                                        <td class="px-4 py-3 text-right">
+                                            <button class="text-indigo-600 hover:text-indigo-800 mr-2">编辑</button>
+                                            <button class="text-red-500 hover:text-red-700">删除</button>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition">
+                                        <td class="px-4 py-3">#CAT003</td>
+                                        <td class="px-4 py-3 font-medium text-gray-800">肉禽蛋品</td>
+                                        <td class="px-4 py-3">3</td>
+                                        <td class="px-4 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs">启用</span></td>
+                                        <td class="px-4 py-3">2023-01-01</td>
+                                        <td class="px-4 py-3 text-right">
+                                            <button class="text-indigo-600 hover:text-indigo-800 mr-2">编辑</button>
+                                            <button class="text-red-500 hover:text-red-700">删除</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Origins -->
+            <section id="origins" class="hidden space-y-6">
+                 <div class="bg-white rounded-xl shadow-sm p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="font-bold text-gray-800">供应商列表</h3>
+                        <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-indigo-700 transition">
+                            <i class="fa fa-plus mr-1"></i> 新增供应商
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto table-container">
+                        <table class="w-full text-left text-sm text-gray-600">
+                            <thead class="bg-gray-50 text-gray-800 font-medium">
+                                <tr>
+                                    <th class="px-4 py-3 rounded-tl-lg">编号</th>
+                                    <th class="px-4 py-3">产地/供应商名称</th>
+                                    <th class="px-4 py-3">类型</th>
+                                    <th class="px-4 py-3">主要品类</th>
+                                    <th class="px-4 py-3">联系人</th>
+                                    <th class="px-4 py-3">联系方式</th>
+                                    <th class="px-4 py-3">履约率</th>
+                                    <th class="px-4 py-3">状态</th>
+                                    <th class="px-4 py-3 rounded-tr-lg text-right">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                <tr class="hover:bg-gray-50 transition">
+                                    <td class="px-4 py-3">#S001</td>
+                                    <td class="px-4 py-3 font-medium text-gray-800">烟台红富士果园</td>
+                                    <td class="px-4 py-3">果园基地</td>
+                                    <td class="px-4 py-3">苹果, 梨</td>
+                                    <td class="px-4 py-3">张建国</td>
+                                    <td class="px-4 py-3">138****1234</td>
+                                    <td class="px-4 py-3 text-green-600 font-medium">98%</td>
+                                    <td class="px-4 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs">合作中</span></td>
+                                    <td class="px-4 py-3 text-right">
+                                        <button class="text-indigo-600 hover:text-indigo-800" onclick="openModal('origin-detail')">详情</button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition">
+                                    <td class="px-4 py-3">#S002</td>
+                                    <td class="px-4 py-3 font-medium text-gray-800">安徽生态养殖场</td>
+                                    <td class="px-4 py-3">养殖场</td>
+                                    <td class="px-4 py-3">鸡蛋, 土鸡</td>
+                                    <td class="px-4 py-3">李秀英</td>
+                                    <td class="px-4 py-3">139****5678</td>
+                                    <td class="px-4 py-3 text-green-600 font-medium">95%</td>
+                                    <td class="px-4 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs">合作中</span></td>
+                                    <td class="px-4 py-3 text-right">
+                                        <button class="text-indigo-600 hover:text-indigo-800" onclick="openModal('origin-detail')">详情</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. Communities -->
+            <section id="communities" class="hidden space-y-6">
+                <!-- Tabs -->
+                <div class="flex border-b border-gray-200" id="communities-container" role="tablist">
+                    <button class="px-6 py-2 text-indigo-600 border-b-2 border-indigo-600 font-medium transition" role="tab" data-target="tab-communities" onclick="switchInnerTab('communities', 'tab-communities')">社区管理</button>
+                    <button class="px-6 py-2 text-gray-500 hover:text-indigo-600 transition" role="tab" data-target="tab-pickup" onclick="switchInnerTab('communities', 'tab-pickup')">自提点管理</button>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <!-- Community List -->
+                    <div id="tab-communities" role="tabpanel">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-bold text-gray-800">社区列表</h3>
+                            <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-indigo-700 transition">
+                                <i class="fa fa-plus mr-1"></i> 新增社区
+                            </button>
+                        </div>
+                        <div class="overflow-x-auto table-container">
+                            <table class="w-full text-left text-sm text-gray-600">
+                                <thead class="bg-gray-50 text-gray-800 font-medium">
+                                    <tr>
+                                        <th class="px-4 py-3 rounded-tl-lg">社区ID</th>
+                                        <th class="px-4 py-3">社区名称</th>
+                                        <th class="px-4 py-3">所在城市</th>
+                                        <th class="px-4 py-3">自提点数</th>
+                                        <th class="px-4 py-3">团长数</th>
+                                        <th class="px-4 py-3">状态</th>
+                                        <th class="px-4 py-3 rounded-tr-lg text-right">操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-100">
+                                    <tr class="hover:bg-gray-50 transition">
+                                        <td class="px-4 py-3">#C101</td>
+                                        <td class="px-4 py-3 font-medium text-gray-800">阳光小区</td>
+                                        <td class="px-4 py-3">北京市</td>
+                                        <td class="px-4 py-3">2</td>
+                                        <td class="px-4 py-3">3</td>
+                                        <td class="px-4 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs">活跃</span></td>
+                                        <td class="px-4 py-3 text-right">
+                                            <button class="text-indigo-600 hover:text-indigo-800">管理</button>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition">
+                                        <td class="px-4 py-3">#C102</td>
+                                        <td class="px-4 py-3 font-medium text-gray-800">幸福家园</td>
+                                        <td class="px-4 py-3">北京市</td>
+                                        <td class="px-4 py-3">1</td>
+                                        <td class="px-4 py-3">1</td>
+                                        <td class="px-4 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs">活跃</span></td>
+                                        <td class="px-4 py-3 text-right">
+                                            <button class="text-indigo-600 hover:text-indigo-800">管理</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Pickup Points List -->
+                    <div id="tab-pickup" role="tabpanel" class="hidden">
+                         <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-bold text-gray-800">自提点列表</h3>
+                            <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-indigo-700 transition">
+                                <i class="fa fa-plus mr-1"></i> 新增自提点
+                            </button>
+                        </div>
+                        <div class="overflow-x-auto table-container">
+                            <table class="w-full text-left text-sm text-gray-600">
+                                <thead class="bg-gray-50 text-gray-800 font-medium">
+                                    <tr>
+                                        <th class="px-4 py-3 rounded-tl-lg">编号</th>
+                                        <th class="px-4 py-3">自提点名称</th>
+                                        <th class="px-4 py-3">所属社区</th>
+                                        <th class="px-4 py-3">地址</th>
+                                        <th class="px-4 py-3">自提时间</th>
+                                        <th class="px-4 py-3">状态</th>
+                                        <th class="px-4 py-3 rounded-tr-lg text-right">操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-100">
+                                    <tr class="hover:bg-gray-50 transition">
+                                        <td class="px-4 py-3">#P001</td>
+                                        <td class="px-4 py-3 font-medium text-gray-800">阳光小区自提点</td>
+                                        <td class="px-4 py-3">阳光小区</td>
+                                        <td class="px-4 py-3">3号楼1单元101</td>
+                                        <td class="px-4 py-3">16:00-20:00</td>
+                                        <td class="px-4 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs">营业中</span></td>
+                                        <td class="px-4 py-3 text-right">
+                                            <button class="text-indigo-600 hover:text-indigo-800" onclick="openModal('pickup-edit')">编辑</button>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition">
+                                        <td class="px-4 py-3">#P002</td>
+                                        <td class="px-4 py-3 font-medium text-gray-800">幸福家园超市</td>
+                                        <td class="px-4 py-3">幸福家园</td>
+                                        <td class="px-4 py-3">北门旁超市</td>
+                                        <td class="px-4 py-3">09:00-21:00</td>
+                                        <td class="px-4 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs">营业中</span></td>
+                                        <td class="px-4 py-3 text-right">
+                                            <button class="text-indigo-600 hover:text-indigo-800" onclick="openModal('pickup-edit')">编辑</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. Leaders -->
+            <section id="leaders" class="hidden space-y-6">
+                <!-- Tabs -->
+                <div class="flex border-b border-gray-200" id="leaders-container" role="tablist">
+                    <button class="px-6 py-2 text-indigo-600 border-b-2 border-indigo-600 font-medium transition" role="tab" data-target="tab-leaders-list" onclick="switchInnerTab('leaders', 'tab-leaders-list')">团长列表</button>
+                    <button class="px-6 py-2 text-gray-500 hover:text-indigo-600 transition" role="tab" data-target="tab-commissions" onclick="switchInnerTab('leaders', 'tab-commissions')">佣金结算</button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+                    <div class="bg-white p-4 rounded-xl shadow-sm">
+                        <p class="text-xs text-gray-500">团长总数</p>
+                        <h4 class="text-xl font-bold text-gray-800 mt-1">128</h4>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm">
+                        <p class="text-xs text-gray-500">本月新增</p>
+                        <h4 class="text-xl font-bold text-gray-800 mt-1">12</h4>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm">
+                        <p class="text-xs text-gray-500">本月待结佣金</p>
+                        <h4 class="text-xl font-bold text-orange-600 mt-1">¥45,200</h4>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <!-- Leader List -->
+                    <div id="tab-leaders-list" role="tabpanel">
+                         <div class="overflow-x-auto table-container">
+                            <table class="w-full text-left text-sm text-gray-600">
+                                <thead class="bg-gray-50 text-gray-800 font-medium">
+                                    <tr>
+                                        <th class="px-4 py-3 rounded-tl-lg">团长ID</th>
+                                        <th class="px-4 py-3">姓名/昵称</th>
+                                        <th class="px-4 py-3">所属社区</th>
+                                        <th class="px-4 py-3">联系电话</th>
+                                        <th class="px-4 py-3">本月销售额</th>
+                                        <th class="px-4 py-3">本月佣金</th>
+                                        <th class="px-4 py-3">状态</th>
+                                        <th class="px-4 py-3 rounded-tr-lg text-right">操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-100">
+                                    <tr class="hover:bg-gray-50 transition">
+                                        <td class="px-4 py-3">#L001</td>
+                                        <td class="px-4 py-3 flex items-center">
+                                            <img src="https://ui-avatars.com/api/?name=Wang&background=random" class="w-6 h-6 rounded-full mr-2" alt="团长头像">
+                                            王阿姨
+                                        </td>
+                                        <td class="px-4 py-3">阳光小区</td>
+                                        <td class="px-4 py-3">138****0001</td>
+                                        <td class="px-4 py-3">¥12,450</td>
+                                        <td class="px-4 py-3 text-orange-600 font-medium">¥1,245</td>
+                                        <td class="px-4 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs">正常</span></td>
+                                        <td class="px-4 py-3 text-right">
+                                            <button class="text-indigo-600 hover:text-indigo-800" onclick="openModal('leader-detail')">详情</button>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition">
+                                        <td class="px-4 py-3">#L002</td>
+                                        <td class="px-4 py-3 flex items-center">
+                                            <img src="https://ui-avatars.com/api/?name=Li&background=random" class="w-6 h-6 rounded-full mr-2" alt="团长头像">
+                                            李大哥
+                                        </td>
+                                        <td class="px-4 py-3">幸福家园</td>
+                                        <td class="px-4 py-3">139****0002</td>
+                                        <td class="px-4 py-3">¥8,230</td>
+                                        <td class="px-4 py-3 text-orange-600 font-medium">¥823</td>
+                                        <td class="px-4 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs">正常</span></td>
+                                        <td class="px-4 py-3 text-right">
+                                            <button class="text-indigo-600 hover:text-indigo-800" onclick="openModal('leader-detail')">详情</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Commissions List -->
+                    <div id="tab-commissions" role="tabpanel" class="hidden">
+                         <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-bold text-gray-800">佣金结算</h3>
+                            <div class="flex space-x-2">
+                                <select aria-label="选择结算周期" class="border border-gray-300 rounded-lg px-3 py-1 text-sm outline-none">
+                                <option>2023-11月</option>
+                                <option>2023-10月</option>
+                            </select>
+                                <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-indigo-700 transition">
+                                    批量结算
+                                </button>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto table-container">
+                            <table class="w-full text-left text-sm text-gray-600">
+                                <thead class="bg-gray-50 text-gray-800 font-medium">
+                                    <tr>
+                                        <th class="px-4 py-3 rounded-tl-lg">结算周期</th>
+                                        <th class="px-4 py-3">团长</th>
+                                        <th class="px-4 py-3">周期销售额</th>
+                                        <th class="px-4 py-3">佣金比例</th>
+                                        <th class="px-4 py-3">应结金额</th>
+                                        <th class="px-4 py-3">状态</th>
+                                        <th class="px-4 py-3 rounded-tr-lg text-right">操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-100">
+                                    <tr class="hover:bg-gray-50 transition">
+                                        <td class="px-4 py-3">2023-11</td>
+                                        <td class="px-4 py-3">王阿姨</td>
+                                        <td class="px-4 py-3">¥12,450</td>
+                                        <td class="px-4 py-3">10%</td>
+                                        <td class="px-4 py-3 font-bold text-orange-600">¥1,245</td>
+                                        <td class="px-4 py-3"><span class="bg-orange-100 text-orange-700 px-2 py-1 rounded text-xs">待结算</span></td>
+                                        <td class="px-4 py-3 text-right">
+                                            <button class="text-indigo-600 hover:text-indigo-800">结算</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. Orders -->
+            <section id="orders" class="hidden space-y-6">
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <div class="flex flex-wrap gap-4 mb-6">
+                        <div class="relative">
+                        <input type="text" placeholder="搜索订单号/手机号" aria-label="搜索订单" class="pl-8 pr-4 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <i class="fa fa-search absolute left-2.5 top-2.5 text-gray-400"></i>
+                    </div>
+                    <select aria-label="选择订单状态" class="border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option>所有状态</option>
+                        <option>待处理</option>
+                        <option>待自提</option>
+                        <option>已完成</option>
+                        <option>售后中</option>
+                    </select>
+                    <input type="date" aria-label="选择日期" class="border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+
+                    <div class="overflow-x-auto table-container">
+                        <table class="w-full text-left text-sm text-gray-600">
+                            <thead class="bg-gray-50 text-gray-800 font-medium">
+                                <tr>
+                                    <th class="px-4 py-3 rounded-tl-lg">订单编号</th>
+                                    <th class="px-4 py-3">用户手机</th>
+                                    <th class="px-4 py-3">所属社区</th>
+                                    <th class="px-4 py-3">金额</th>
+                                    <th class="px-4 py-3">状态</th>
+                                    <th class="px-4 py-3">下单时间</th>
+                                    <th class="px-4 py-3 rounded-tr-lg text-right">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                <tr class="hover:bg-gray-50 transition">
+                                    <td class="px-4 py-3">202312110001</td>
+                                    <td class="px-4 py-3">186****1234</td>
+                                    <td class="px-4 py-3">阳光小区</td>
+                                    <td class="px-4 py-3 font-bold">¥58.8</td>
+                                    <td class="px-4 py-3"><span class="bg-orange-100 text-orange-700 px-2 py-1 rounded text-xs">待自提</span></td>
+                                    <td class="px-4 py-3">2023-12-11 08:30</td>
+                                    <td class="px-4 py-3 text-right">
+                                        <button class="text-indigo-600 hover:text-indigo-800" onclick="openModal('order-detail')">查看</button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition">
+                                    <td class="px-4 py-3">202312110002</td>
+                                    <td class="px-4 py-3">135****5678</td>
+                                    <td class="px-4 py-3">幸福家园</td>
+                                    <td class="px-4 py-3 font-bold">¥32.5</td>
+                                    <td class="px-4 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs">已完成</span></td>
+                                    <td class="px-4 py-3">2023-12-10 18:20</td>
+                                    <td class="px-4 py-3 text-right">
+                                        <button class="text-indigo-600 hover:text-indigo-800" onclick="openModal('order-detail')">查看</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. Supply Chain -->
+            <section id="supply-chain" class="hidden space-y-6">
+                <!-- Timeline Placeholder -->
+                <div class="bg-white rounded-xl shadow-sm p-6 mb-6">
+                    <h3 class="font-bold text-gray-800 mb-4">今日批次概览</h3>
+                    <div class="flex items-center justify-between px-4">
+                        <div class="text-center">
+                            <div class="w-10 h-10 rounded-full bg-green-500 text-white flex items-center justify-center mx-auto mb-2"><i class="fa fa-leaf"></i></div>
+                            <p class="text-xs font-bold text-gray-700">产地采摘</p>
+                            <p class="text-[10px] text-gray-400">06:00 已完成</p>
+                        </div>
+                        <div class="flex-1 h-1 bg-green-500 mx-2"></div>
+                        <div class="text-center">
+                            <div class="w-10 h-10 rounded-full bg-green-500 text-white flex items-center justify-center mx-auto mb-2"><i class="fa fa-cubes"></i></div>
+                            <p class="text-xs font-bold text-gray-700">分拣装车</p>
+                            <p class="text-[10px] text-gray-400">09:00 已完成</p>
+                        </div>
+                        <div class="flex-1 h-1 bg-green-500 mx-2"></div>
+                        <div class="text-center">
+                            <div class="w-10 h-10 rounded-full bg-indigo-500 text-white flex items-center justify-center mx-auto mb-2 animate-pulse"><i class="fa fa-truck"></i></div>
+                            <p class="text-xs font-bold text-indigo-700">运输中</p>
+                            <p class="text-[10px] text-gray-400">预计 16:00 到达</p>
+                        </div>
+                        <div class="flex-1 h-1 bg-gray-200 mx-2"></div>
+                        <div class="text-center">
+                            <div class="w-10 h-10 rounded-full bg-gray-200 text-gray-400 flex items-center justify-center mx-auto mb-2"><i class="fa fa-check"></i></div>
+                            <p class="text-xs font-bold text-gray-400">到达自提点</p>
+                            <p class="text-[10px] text-gray-400">待开始</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <div class="overflow-x-auto table-container">
+                        <table class="w-full text-left text-sm text-gray-600">
+                            <thead class="bg-gray-50 text-gray-800 font-medium">
+                                <tr>
+                                    <th class="px-4 py-3 rounded-tl-lg">批次编号</th>
+                                    <th class="px-4 py-3">日期</th>
+                                    <th class="px-4 py-3">关联产地</th>
+                                    <th class="px-4 py-3">覆盖社区</th>
+                                    <th class="px-4 py-3">计划发货</th>
+                                    <th class="px-4 py-3">预计到达</th>
+                                    <th class="px-4 py-3">状态</th>
+                                    <th class="px-4 py-3 rounded-tr-lg text-right">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                <tr class="hover:bg-gray-50 transition">
+                                    <td class="px-4 py-3">B20231211A</td>
+                                    <td class="px-4 py-3">2023-12-11</td>
+                                    <td class="px-4 py-3">烟台红富士果园</td>
+                                    <td class="px-4 py-3">12个</td>
+                                    <td class="px-4 py-3">12-10 18:00</td>
+                                    <td class="px-4 py-3">12-11 16:00</td>
+                                    <td class="px-4 py-3"><span class="bg-indigo-100 text-indigo-700 px-2 py-1 rounded text-xs">运输中</span></td>
+                                    <td class="px-4 py-3 text-right">
+                                        <button class="text-indigo-600 hover:text-indigo-800" onclick="openModal('batch-detail')">详情</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8. Content -->
+            <section id="content" class="hidden space-y-6">
+                 <div id="content-tabs" class="flex border-b border-gray-200" role="tablist">
+                    <button class="px-6 py-2 text-indigo-600 border-b-2 border-indigo-600 font-medium transition" role="tab" data-target="tab-content-list" onclick="switchInnerTab('content-tabs', 'tab-content-list')">内容管理</button>
+                    <button class="px-6 py-2 text-gray-500 hover:text-indigo-600 transition" role="tab" data-target="tab-live-list" onclick="switchInnerTab('content-tabs', 'tab-live-list')">直播排期</button>
+                </div>
+                
+                <div id="tab-content-list" role="tabpanel" class="bg-white rounded-xl shadow-sm p-6">
+                    <div class="overflow-x-auto table-container">
+                        <table class="w-full text-left text-sm text-gray-600">
+                            <thead class="bg-gray-50 text-gray-800 font-medium">
+                                <tr>
+                                    <th class="px-4 py-3 rounded-tl-lg">ID</th>
+                                    <th class="px-4 py-3">标题</th>
+                                    <th class="px-4 py-3">关联产地</th>
+                                    <th class="px-4 py-3">类型</th>
+                                    <th class="px-4 py-3">发布时间</th>
+                                    <th class="px-4 py-3">状态</th>
+                                    <th class="px-4 py-3 rounded-tr-lg text-right">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                <tr class="hover:bg-gray-50 transition">
+                                    <td class="px-4 py-3">101</td>
+                                    <td class="px-4 py-3">探访烟台苹果基地，见证脆甜奇迹</td>
+                                    <td class="px-4 py-3">烟台红富士果园</td>
+                                    <td class="px-4 py-3">溯源报告</td>
+                                    <td class="px-4 py-3">2023-12-01</td>
+                                    <td class="px-4 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs">已发布</span></td>
+                                    <td class="px-4 py-3 text-right">
+                                        <button class="text-indigo-600 hover:text-indigo-800">编辑</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="tab-live-list" role="tabpanel" class="bg-white rounded-xl shadow-sm p-6 hidden">
+                    <div class="overflow-x-auto table-container">
+                        <table class="w-full text-left text-sm text-gray-600">
+                            <thead class="bg-gray-50 text-gray-800 font-medium">
+                                <tr>
+                                    <th class="px-4 py-3 rounded-tl-lg">直播编号</th>
+                                    <th class="px-4 py-3">直播标题</th>
+                                    <th class="px-4 py-3">产地</th>
+                                    <th class="px-4 py-3">开播时间</th>
+                                    <th class="px-4 py-3">持续时长</th>
+                                    <th class="px-4 py-3">主播</th>
+                                    <th class="px-4 py-3">状态</th>
+                                    <th class="px-4 py-3 rounded-tr-lg text-right">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                <tr class="hover:bg-gray-50 transition">
+                                    <td class="px-4 py-3">L20231212</td>
+                                    <td class="px-4 py-3">烟台苹果产地直发</td>
+                                    <td class="px-4 py-3">烟台红富士果园</td>
+                                    <td class="px-4 py-3">12-12 10:00</td>
+                                    <td class="px-4 py-3">2小时</td>
+                                    <td class="px-4 py-3">小李</td>
+                                    <td class="px-4 py-3"><span class="bg-blue-100 text-blue-700 px-2 py-1 rounded text-xs">预告中</span></td>
+                                    <td class="px-4 py-3 text-right">
+                                        <button class="text-indigo-600 hover:text-indigo-800" onclick="openModal('live-detail')">详情</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 9. Users -->
+            <section id="users" class="hidden space-y-6">
+                 <div id="user-tabs" class="flex border-b border-gray-200" role="tablist">
+                    <button class="px-6 py-2 text-indigo-600 border-b-2 border-indigo-600 font-medium transition" role="tab" data-target="tab-user-list" onclick="switchInnerTab('user-tabs', 'tab-user-list')">用户管理</button>
+                    <button class="px-6 py-2 text-gray-500 hover:text-indigo-600 transition" role="tab" data-target="tab-ticket-list" onclick="switchInnerTab('user-tabs', 'tab-ticket-list')">售后工单</button>
+                </div>
+                
+                <div id="tab-user-list" role="tabpanel" class="bg-white rounded-xl shadow-sm p-6">
+                    <div class="overflow-x-auto table-container">
+                        <table class="w-full text-left text-sm text-gray-600">
+                            <thead class="bg-gray-50 text-gray-800 font-medium">
+                                <tr>
+                                    <th class="px-4 py-3 rounded-tl-lg">用户ID</th>
+                                    <th class="px-4 py-3">手机号</th>
+                                    <th class="px-4 py-3">所属社区</th>
+                                    <th class="px-4 py-3">累计订单</th>
+                                    <th class="px-4 py-3">累计消费</th>
+                                    <th class="px-4 py-3">最近下单</th>
+                                    <th class="px-4 py-3 rounded-tr-lg text-right">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                <tr class="hover:bg-gray-50 transition">
+                                    <td class="px-4 py-3">U8821</td>
+                                    <td class="px-4 py-3">186****1234</td>
+                                    <td class="px-4 py-3">阳光小区</td>
+                                    <td class="px-4 py-3">15</td>
+                                    <td class="px-4 py-3">¥1,250</td>
+                                    <td class="px-4 py-3">2023-12-11</td>
+                                    <td class="px-4 py-3 text-right">
+                                        <button class="text-indigo-600 hover:text-indigo-800">详情</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="tab-ticket-list" role="tabpanel" class="bg-white rounded-xl shadow-sm p-6 hidden">
+                    <div class="overflow-x-auto table-container">
+                        <table class="w-full text-left text-sm text-gray-600">
+                            <thead class="bg-gray-50 text-gray-800 font-medium">
+                                <tr>
+                                    <th class="px-4 py-3 rounded-tl-lg">工单编号</th>
+                                    <th class="px-4 py-3">关联订单</th>
+                                    <th class="px-4 py-3">用户</th>
+                                    <th class="px-4 py-3">问题类型</th>
+                                    <th class="px-4 py-3">状态</th>
+                                    <th class="px-4 py-3">创建时间</th>
+                                    <th class="px-4 py-3">处理人</th>
+                                    <th class="px-4 py-3 rounded-tr-lg text-right">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                <tr class="hover:bg-gray-50 transition">
+                                    <td class="px-4 py-3">TK2023121101</td>
+                                    <td class="px-4 py-3">202312110001</td>
+                                    <td class="px-4 py-3">王女士</td>
+                                    <td class="px-4 py-3">商品破损</td>
+                                    <td class="px-4 py-3"><span class="bg-orange-100 text-orange-700 px-2 py-1 rounded text-xs">处理中</span></td>
+                                    <td class="px-4 py-3">12-11 09:30</td>
+                                    <td class="px-4 py-3">客服-小美</td>
+                                    <td class="px-4 py-3 text-right">
+                                        <button class="text-indigo-600 hover:text-indigo-800" onclick="openModal('ticket-detail')">处理</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 10. Reports -->
+            <section id="reports" class="hidden space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <h3 class="font-bold text-gray-800 mb-4">月度销售趋势</h3>
+                        <div class="h-64 flex items-center justify-center bg-gray-50 rounded text-gray-400">
+                            [图表占位：月度销售额折线图]
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <h3 class="font-bold text-gray-800 mb-4">团长业绩TOP10</h3>
+                         <div class="h-64 flex items-center justify-center bg-gray-50 rounded text-gray-400">
+                            [图表占位：团长销售额柱状图]
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <h3 class="font-bold text-gray-800 mb-4">社区订单/销售额排行</h3>
+                         <div class="h-64 flex items-center justify-center bg-gray-50 rounded text-gray-400">
+                            [表格占位：社区销售排行数据]
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <h3 class="font-bold text-gray-800 mb-4">产地发货与损耗统计</h3>
+                         <div class="h-64 flex items-center justify-center bg-gray-50 rounded text-gray-400">
+                            [图表占位：产地发货量/损耗率对比]
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 11. Settings -->
+            <section id="settings" class="hidden space-y-6">
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <h3 class="font-bold text-gray-800 mb-6">运营账号管理</h3>
+                    <div class="overflow-x-auto table-container">
+                        <table class="w-full text-left text-sm text-gray-600">
+                            <thead class="bg-gray-50 text-gray-800 font-medium">
+                                <tr>
+                                    <th class="px-4 py-3 rounded-tl-lg">账号名</th>
+                                    <th class="px-4 py-3">角色</th>
+                                    <th class="px-4 py-3">创建时间</th>
+                                    <th class="px-4 py-3">状态</th>
+                                    <th class="px-4 py-3 rounded-tr-lg text-right">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                <tr class="hover:bg-gray-50 transition">
+                                    <td class="px-4 py-3">admin</td>
+                                    <td class="px-4 py-3"><span class="bg-purple-100 text-purple-700 px-2 py-1 rounded text-xs">超级管理员</span></td>
+                                    <td class="px-4 py-3">2023-01-01</td>
+                                    <td class="px-4 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs">正常</span></td>
+                                    <td class="px-4 py-3 text-right">
+                                        <button class="text-indigo-600 hover:text-indigo-800">编辑</button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition">
+                                    <td class="px-4 py-3">operator_1</td>
+                                    <td class="px-4 py-3"><span class="bg-blue-100 text-blue-700 px-2 py-1 rounded text-xs">内容运营</span></td>
+                                    <td class="px-4 py-3">2023-05-15</td>
+                                    <td class="px-4 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs">正常</span></td>
+                                    <td class="px-4 py-3 text-right">
+                                        <button class="text-indigo-600 hover:text-indigo-800">编辑</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <h3 class="font-bold text-gray-800 mb-6">角色与权限配置</h3>
+                    <div class="overflow-x-auto table-container">
+                        <table class="w-full text-left text-sm text-gray-600">
+                            <thead class="bg-gray-50 text-gray-800 font-medium">
+                                <tr>
+                                    <th class="px-4 py-3 rounded-tl-lg">角色名称</th>
+                                    <th class="px-4 py-3">拥有权限</th>
+                                    <th class="px-4 py-3">账号数量</th>
+                                    <th class="px-4 py-3 rounded-tr-lg text-right">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                <tr class="hover:bg-gray-50 transition">
+                                    <td class="px-4 py-3 font-medium text-gray-800">超级管理员</td>
+                                    <td class="px-4 py-3">所有菜单及操作权限</td>
+                                    <td class="px-4 py-3">2</td>
+                                    <td class="px-4 py-3 text-right">
+                                        <button class="text-indigo-600 hover:text-indigo-800">配置</button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition">
+                                    <td class="px-4 py-3 font-medium text-gray-800">客服专员</td>
+                                    <td class="px-4 py-3">订单管理, 用户管理, 售后处理</td>
+                                    <td class="px-4 py-3">5</td>
+                                    <td class="px-4 py-3 text-right">
+                                        <button class="text-indigo-600 hover:text-indigo-800">配置</button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition">
+                                    <td class="px-4 py-3 font-medium text-gray-800">供应链运营</td>
+                                    <td class="px-4 py-3">产地管理, 批次管理, 商品管理</td>
+                                    <td class="px-4 py-3">3</td>
+                                    <td class="px-4 py-3 text-right">
+                                        <button class="text-indigo-600 hover:text-indigo-800">配置</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+        <!-- Modal Container -->
+        <div id="modal-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center">
+            <div class="bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto m-4 animate-fade-in-up">
+                <div class="flex justify-between items-center p-6 border-b border-gray-100">
+                    <h3 id="modal-title" class="text-lg font-bold text-gray-800">详情</h3>
+                    <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600 transition" title="关闭">
+                        <i class="fa fa-times text-xl"></i>
+                    </button>
+                </div>
+                <div id="modal-content" class="p-6">
+                    <!-- Dynamic Content will be injected here -->
+                </div>
+                <div class="p-6 border-t border-gray-100 flex justify-end space-x-3 bg-gray-50 rounded-b-xl">
+                    <button onclick="closeModal()" class="px-4 py-2 border border-gray-300 rounded-lg text-gray-600 hover:bg-gray-100 transition">取消</button>
+                    <button onclick="closeModal()" class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition shadow-sm">确认保存</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hidden Templates for Modals -->
+        <div id="templates" class="hidden">
+            <!-- Product Edit Template -->
+            <div id="tpl-product-edit">
+                <div class="space-y-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">商品名称</label>
+                            <input type="text" value="云南高山草莓" aria-label="商品名称" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">所属品类</label>
+                            <select aria-label="选择所属品类" class="w-full border border-gray-300 rounded-lg px-3 py-2 outline-none">
+                                <option>新鲜水果</option>
+                                <option>时令蔬菜</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">产地</label>
+                            <select aria-label="选择产地" class="w-full border border-gray-300 rounded-lg px-3 py-2 outline-none">
+                                <option>云南大理</option>
+                                <option>山东烟台</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">规格</label>
+                            <input type="text" value="500g/盒" aria-label="规格" class="w-full border border-gray-300 rounded-lg px-3 py-2 outline-none">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">销售价格</label>
+                            <input type="text" value="29.9" aria-label="销售价格" class="w-full border border-gray-300 rounded-lg px-3 py-2 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">活动价格</label>
+                            <input type="text" value="25.9" aria-label="活动价格" class="w-full border border-gray-300 rounded-lg px-3 py-2 outline-none">
+                        </div>
+                        <div class="flex items-center pt-6">
+                            <input type="checkbox" checked aria-label="参与团购" class="w-4 h-4 text-indigo-600 rounded border-gray-300 focus:ring-indigo-500">
+                            <label class="ml-2 text-sm text-gray-700">参与团购</label>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">商品描述</label>
+                        <textarea aria-label="商品描述" class="w-full border border-gray-300 rounded-lg px-3 py-2 h-24 outline-none">精选高山草莓，口感香甜...</textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Origin Detail Template -->
+            <div id="tpl-origin-detail">
+                <div class="space-y-4">
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-gray-800 mb-2">基本信息</h4>
+                        <p class="text-sm text-gray-600 mb-1"><strong>产地简介：</strong> 位于云南大理苍山脚下，日照充足，水源纯净。</p>
+                        <p class="text-sm text-gray-600 mb-1"><strong>联系人：</strong> 张三 (13800138000)</p>
+                        <p class="text-sm text-gray-600"><strong>合作状态：</strong> <span class="text-green-600">合作中</span></p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-gray-800 mb-2">资质文件</h4>
+                        <div class="flex space-x-2">
+                            <div class="w-24 h-16 bg-gray-200 rounded flex items-center justify-center text-xs text-gray-500">营业执照</div>
+                            <div class="w-24 h-16 bg-gray-200 rounded flex items-center justify-center text-xs text-gray-500">有机认证</div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-indigo-50 p-3 rounded-lg text-center">
+                            <p class="text-xs text-gray-500">历史合作批次</p>
+                            <p class="text-xl font-bold text-indigo-600">156</p>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded-lg text-center">
+                            <p class="text-xs text-gray-500">平均履约率</p>
+                            <p class="text-xl font-bold text-green-600">99.5%</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Order Detail Template -->
+            <div id="tpl-order-detail">
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center bg-gray-50 p-3 rounded-lg">
+                        <div>
+                            <p class="text-xs text-gray-500">订单编号</p>
+                            <p class="font-bold text-gray-800">202312110001</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-xs text-gray-500">状态</p>
+                            <span class="bg-orange-100 text-orange-700 px-2 py-1 rounded text-xs">待自提</span>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-gray-800 mb-2 text-sm">商品列表</h4>
+                        <div class="border border-gray-100 rounded-lg overflow-hidden">
+                            <div class="flex items-center p-2 border-b border-gray-100">
+                                <img src="https://images.unsplash.com/photo-1583663848850-46af132dc08e?w=50" class="w-10 h-10 rounded object-cover mr-3" alt="商品图片">
+                                <div class="flex-1">
+                                    <p class="text-sm font-medium">云南高山草莓</p>
+                                    <p class="text-xs text-gray-500">500g/盒</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-sm">x2</p>
+                                    <p class="text-sm font-bold">¥59.8</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 text-sm">
+                        <div>
+                            <p class="text-gray-500">用户信息</p>
+                            <p class="font-medium">王女士 186****1234</p>
+                        </div>
+                        <div>
+                            <p class="text-gray-500">自提点</p>
+                            <p class="font-medium">阳光小区自提点</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-gray-800 mb-2 text-sm">订单日志</h4>
+                        <ul class="text-xs text-gray-500 space-y-1 pl-4 border-l-2 border-gray-200">
+                            <li class="relative"><span class="absolute -left-[21px] w-3 h-3 bg-gray-200 rounded-full border-2 border-white"></span> 2023-12-11 08:30:00 订单创建</li>
+                            <li class="relative"><span class="absolute -left-[21px] w-3 h-3 bg-gray-200 rounded-full border-2 border-white"></span> 2023-12-11 08:35:00 支付成功</li>
+                            <li class="relative"><span class="absolute -left-[21px] w-3 h-3 bg-indigo-500 rounded-full border-2 border-white"></span> 2023-12-11 16:00:00 到达自提点</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pickup Edit Template -->
+            <div id="tpl-pickup-edit">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">自提点名称</label>
+                        <input type="text" aria-label="自提点名称" value="阳光小区自提点" class="w-full border border-gray-300 rounded-lg px-3 py-2 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">自提时间</label>
+                        <input type="text" aria-label="自提时间" value="16:00 - 20:00" class="w-full border border-gray-300 rounded-lg px-3 py-2 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">自提说明</label>
+                        <textarea aria-label="自提说明" class="w-full border border-gray-300 rounded-lg px-3 py-2 h-24 outline-none">请携带取货码前往3号楼1单元101领取。</textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">最大日处理量</label>
+                        <input type="number" aria-label="最大日处理量" value="200" class="w-full border border-gray-300 rounded-lg px-3 py-2 outline-none">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leader Detail Template -->
+            <div id="tpl-leader-detail">
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-4 bg-gray-50 p-4 rounded-lg">
+                        <img src="https://ui-avatars.com/api/?name=Wang&background=random" class="w-12 h-12 rounded-full" alt="团长头像">
+                        <div>
+                            <h4 class="font-bold text-gray-800">王阿姨</h4>
+                            <p class="text-sm text-gray-500">阳光小区 | 138****0001</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-4 text-center">
+                        <div class="bg-indigo-50 p-3 rounded-lg">
+                            <p class="text-xs text-gray-500">活跃用户</p>
+                            <p class="text-lg font-bold text-indigo-600">358</p>
+                        </div>
+                        <div class="bg-orange-50 p-3 rounded-lg">
+                            <p class="text-xs text-gray-500">本月销售</p>
+                            <p class="text-lg font-bold text-orange-600">¥12,450</p>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded-lg">
+                            <p class="text-xs text-gray-500">评分</p>
+                            <p class="text-lg font-bold text-green-600">4.9</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-gray-800 mb-2 text-sm">最近几期销售数据</h4>
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-600">12-10 期</span>
+                                <span class="font-bold">¥1,200</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-600">12-09 期</span>
+                                <span class="font-bold">¥1,050</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-600">12-08 期</span>
+                                <span class="font-bold">¥980</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Batch Detail Template -->
+            <div id="tpl-batch-detail">
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center mb-2">
+                         <h4 class="font-bold text-gray-800">批次 B20231211A</h4>
+                         <span class="bg-indigo-100 text-indigo-700 px-2 py-1 rounded text-xs">运输中</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-4 text-sm bg-gray-50 p-3 rounded-lg">
+                        <div>
+                            <p class="text-gray-500">关联产地</p>
+                            <p class="font-medium">烟台红富士果园</p>
+                        </div>
+                         <div>
+                            <p class="text-gray-500">总订单数</p>
+                            <p class="font-medium">450 单</p>
+                        </div>
+                        <div>
+                            <p class="text-gray-500">总箱数</p>
+                            <p class="font-medium">500 箱</p>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold text-gray-800 mb-2 text-sm">品类需求汇总</h4>
+                        <div class="space-y-2 text-sm bg-indigo-50 p-3 rounded-lg mb-4">
+                             <div class="flex justify-between">
+                                <span>红富士 5kg礼盒</span>
+                                <span class="font-medium">300 箱</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>红富士 2.5kg家庭装</span>
+                                <span class="font-medium">200 箱</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold text-gray-800 mb-2 text-sm">社区分发详情</h4>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between border-b border-gray-100 pb-1">
+                                <span>阳光小区</span>
+                                <span class="font-medium">120 箱</span>
+                            </div>
+                            <div class="flex justify-between border-b border-gray-100 pb-1">
+                                <span>幸福家园</span>
+                                <span class="font-medium">80 箱</span>
+                            </div>
+                             <div class="flex justify-between border-b border-gray-100 pb-1">
+                                <span>绿地国际</span>
+                                <span class="font-medium">60 箱</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Detail Template -->
+            <div id="tpl-live-detail">
+                <div class="space-y-4">
+                     <div class="flex items-center space-x-3 mb-2">
+                        <div class="w-16 h-10 bg-gray-200 rounded flex items-center justify-center text-xs text-gray-500">直播封面</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">烟台苹果产地直发</h4>
+                            <p class="text-xs text-gray-500">主播：小李 | 12-12 10:00 开播</p>
+                        </div>
+                     </div>
+                     <div class="grid grid-cols-3 gap-2 text-center text-sm">
+                         <div class="bg-gray-50 p-2 rounded">
+                             <p class="text-gray-500 text-xs">预约人数</p>
+                             <p class="font-bold">1,250</p>
+                         </div>
+                         <div class="bg-gray-50 p-2 rounded">
+                             <p class="text-gray-500 text-xs">预计时长</p>
+                             <p class="font-bold">2小时</p>
+                         </div>
+                         <div class="bg-gray-50 p-2 rounded">
+                             <p class="text-gray-500 text-xs">带货商品</p>
+                             <p class="font-bold">5款</p>
+                         </div>
+                     </div>
+                     <div>
+                         <h4 class="font-bold text-gray-800 mb-2 text-sm">带货商品列表</h4>
+                         <ul class="text-sm text-gray-600 list-disc pl-5 space-y-1">
+                             <li>烟台红富士 5kg礼盒装</li>
+                             <li>烟台红富士 2.5kg家庭装</li>
+                             <li>烟台苹果脆片</li>
+                         </ul>
+                     </div>
+                </div>
+            </div>
+
+            <!-- Ticket Detail Template -->
+            <div id="tpl-ticket-detail">
+                <div class="space-y-4">
+                     <div class="flex justify-between items-start bg-gray-50 p-3 rounded-lg">
+                        <div>
+                            <p class="text-xs text-gray-500">工单编号 #TK2023121101</p>
+                            <h4 class="font-bold text-gray-800 mt-1">收到商品有破损</h4>
+                        </div>
+                        <span class="bg-orange-100 text-orange-700 px-2 py-1 rounded text-xs">处理中</span>
+                     </div>
+                     <div class="text-sm space-y-2">
+                         <p><span class="text-gray-500">关联订单：</span> 202312110001</p>
+                         <p><span class="text-gray-500">用户：</span> 王女士 (186****1234)</p>
+                         <p><span class="text-gray-500">创建时间：</span> 2023-12-11 09:30</p>
+                     </div>
+                     <div class="border-t border-gray-100 pt-3">
+                         <h4 class="font-bold text-gray-800 mb-2 text-sm">处理记录</h4>
+                         <div class="space-y-3">
+                             <div class="flex text-sm">
+                                 <div class="w-20 text-gray-400 text-xs pt-1">09:30</div>
+                                 <div class="flex-1">
+                                     <p class="font-medium text-gray-800">用户提交工单</p>
+                                     <p class="text-gray-600 text-xs">描述：收到苹果箱子破了一个角，里面有两个坏果。</p>
+                                 </div>
+                             </div>
+                             <div class="flex text-sm">
+                                 <div class="w-20 text-gray-400 text-xs pt-1">09:45</div>
+                                 <div class="flex-1">
+                                     <p class="font-medium text-gray-800">客服-小美</p>
+                                     <p class="text-gray-600 text-xs">已联系用户，确认赔付5元优惠券。</p>
+                                 </div>
+                             </div>
+                         </div>
+                     </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // Toggle Sidebar Menu
+        function toggleMenu(menuId, button) {
+            const menu = document.getElementById(menuId);
+            const icon = button.querySelector('.fa-chevron-right');
+            
+            // Close other menus (optional, but good for keeping it clean)
+            // const allMenus = document.querySelectorAll('[id^="menu-"]');
+            // allMenus.forEach(m => {
+            //     if (m.id !== menuId && !m.classList.contains('hidden')) {
+            //         m.classList.add('hidden');
+            //         // Reset icon rotation for others if I could find their buttons easily
+            //     }
+            // });
+
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                if (icon) icon.classList.add('rotate-90');
+            } else {
+                menu.classList.add('hidden');
+                if (icon) icon.classList.remove('rotate-90');
+            }
+        }
+
+        // Modal Logic
+        function openModal(type) {
+            const modal = document.getElementById('modal-overlay');
+            const content = document.getElementById('modal-content');
+            const title = document.getElementById('modal-title');
+            
+            // Clear previous content
+            content.innerHTML = '';
+            
+            // Get template content
+            let templateId = '';
+            let modalTitle = '详情';
+            
+            switch(type) {
+                case 'product-edit':
+                    templateId = 'tpl-product-edit';
+                    modalTitle = '编辑商品';
+                    break;
+                case 'origin-detail':
+                    templateId = 'tpl-origin-detail';
+                    modalTitle = '供应商详情';
+                    break;
+                case 'pickup-edit':
+                    templateId = 'tpl-pickup-edit';
+                    modalTitle = '编辑自提点';
+                    break;
+                case 'leader-detail':
+                    templateId = 'tpl-leader-detail';
+                    modalTitle = '团长详情';
+                    break;
+                case 'order-detail':
+                    templateId = 'tpl-order-detail';
+                    modalTitle = '订单详情';
+                    break;
+                case 'batch-detail':
+                    templateId = 'tpl-batch-detail';
+                    modalTitle = '批次详情';
+                    break;
+                case 'live-detail':
+                    templateId = 'tpl-live-detail';
+                    modalTitle = '直播详情';
+                    break;
+                case 'ticket-detail':
+                    templateId = 'tpl-ticket-detail';
+                    modalTitle = '工单详情';
+                    break;
+                default:
+                    content.innerHTML = '<p class="text-gray-500 text-center py-8">暂无详细信息</p>';
+                    modal.classList.remove('hidden');
+                    return;
+            }
+            
+            const template = document.getElementById(templateId);
+            if (template) {
+                content.innerHTML = template.innerHTML;
+                title.textContent = modalTitle;
+            }
+            
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modal-overlay').classList.add('hidden');
+        }
+
+        // Tab Switching Logic
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                section.classList.add('hidden');
+            });
+
+            // Show target section
+            document.getElementById(sectionId).classList.remove('hidden');
+
+            // Update sidebar active state
+            const navItems = document.querySelectorAll('.sidebar-item');
+            navItems.forEach(item => {
+                item.classList.remove('active', 'bg-gray-50', 'text-indigo-600', 'border-right');
+                item.classList.add('text-gray-600');
+            });
+
+            const activeNav = document.getElementById('nav-' + sectionId);
+            if (activeNav) {
+                activeNav.classList.add('active');
+                activeNav.classList.remove('text-gray-600');
+            }
+            
+            // Update Page Title
+            const titles = {
+                'dashboard': '仪表盘首页',
+                'products': '商品与品类管理',
+                'origins': '产地与供应商管理',
+                'communities': '社区与自提点管理',
+                'leaders': '团长管理与佣金结算',
+                'orders': '订单管理',
+                'supply-chain': '供应链与批次管理',
+                'content': '内容与直播管理',
+                'users': '用户与售后工单',
+                'reports': '数据报表概览',
+                'settings': '系统设置'
+            };
+            document.getElementById('page-title').textContent = titles[sectionId];
+        }
+
+        // Inner Tab Switching
+        function switchInnerTab(containerId, tabId) {
+            // Find container
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            // Update Tab Styles and Collect Target IDs
+            const tabs = container.querySelectorAll('[role="tab"]');
+            const targetIds = [];
+            
+            tabs.forEach(tab => {
+                const target = tab.dataset.target;
+                if (target) targetIds.push(target);
+                
+                if (target === tabId) {
+                    tab.classList.add('text-indigo-600', 'border-b-2', 'border-indigo-600');
+                    tab.classList.remove('text-gray-500');
+                } else {
+                    tab.classList.remove('text-indigo-600', 'border-b-2', 'border-indigo-600');
+                    tab.classList.add('text-gray-500');
+                }
+            });
+
+            // Show/Hide Content
+            targetIds.forEach(id => {
+                const content = document.getElementById(id);
+                if (content) {
+                    if (id === tabId) {
+                        content.classList.remove('hidden');
+                    } else {
+                        content.classList.add('hidden');
+                    }
+                }
+            });
+        }
+
+        // Initialize Chart.js
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctx = document.getElementById('salesChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['12-05', '12-06', '12-07', '12-08', '12-09', '12-10', '12-11'],
+                    datasets: [{
+                        label: '日销售额 (元)',
+                        data: [32000, 35000, 30000, 42000, 48000, 52000, 45280],
+                        borderColor: '#4f46e5',
+                        backgroundColor: 'rgba(79, 70, 229, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

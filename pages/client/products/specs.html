@@ -34,33 +34,22 @@
     <main class="flex-1 overflow-y-auto p-4 pb-24">
         <!-- 商品简述 -->
         <div class="bg-white rounded-lg p-4 flex mb-4 shadow-sm">
-            <img src="https://p11-doubao-search-sign.byteimg.com/labis/image/f46a31d94aad051840dceffc6dba1a30~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=4NZj4gkEbh95C1lFJHmAuvqpIRQ%3D" alt="商品图" class="w-20 h-20 object-cover rounded-md border border-neutral-100">
+            <img id="product-image" src="" alt="商品图" class="w-20 h-20 object-cover rounded-md border border-neutral-100">
             <div class="ml-3 flex-1">
-                <h2 class="text-sm font-bold line-clamp-2">云南高山冰糖橙 新鲜采摘 无农药种植</h2>
+                <h2 id="product-title" class="text-sm font-bold line-clamp-2">加载中...</h2>
                 <div class="mt-2">
-                    <span class="text-secondary font-bold text-lg" id="price-display">¥19.9</span>
-                    <span class="text-neutral-400 text-xs ml-1">库存: 999+</span>
+                    <span class="text-secondary font-bold text-lg" id="price-display">¥0.00</span>
+                    <span class="text-neutral-400 text-xs ml-1">库存: 充足</span>
                 </div>
-                <div class="text-xs text-neutral-500 mt-1" id="selected-spec-text">已选: 5斤家庭装</div>
+                <div class="text-xs text-neutral-500 mt-1" id="selected-spec-text">已选: ...</div>
             </div>
         </div>
 
         <!-- 规格选择 -->
         <div class="bg-white rounded-lg p-4 shadow-sm mb-4">
             <h3 class="text-sm font-bold mb-3">规格</h3>
-            <div class="flex flex-wrap gap-3">
-                <button class="spec-btn px-4 py-2 rounded-full text-sm border border-primary bg-green-50 text-primary" data-price="19.9" onclick="selectSpec(this, '5斤家庭装')">
-                    5斤家庭装
-                </button>
-                <button class="spec-btn px-4 py-2 rounded-full text-sm border border-neutral-200 text-neutral-600" data-price="38.8" onclick="selectSpec(this, '10斤家庭装')">
-                    10斤家庭装
-                </button>
-                <button class="spec-btn px-4 py-2 rounded-full text-sm border border-neutral-200 text-neutral-600" data-price="45.9" onclick="selectSpec(this, '5斤精品礼盒')">
-                    5斤精品礼盒
-                </button>
-                <button class="spec-btn px-4 py-2 rounded-full text-sm border border-neutral-200 text-neutral-600" data-price="88.0" onclick="selectSpec(this, '10斤至尊礼盒')">
-                    10斤至尊礼盒
-                </button>
+            <div id="specs-container" class="flex flex-wrap gap-3">
+                <!-- Specs will be injected here -->
             </div>
         </div>
 
@@ -88,22 +77,76 @@
     </div>
 
     <script>
-        let currentSpec = '5斤家庭装';
-        let currentPrice = 19.9;
-        
+        let currentSpec = '';
+        let currentPrice = 0;
+        let basePrice = 0;
+        let productData = {};
+
+        function initPage() {
+            const urlParams = new URLSearchParams(window.location.search);
+            productData = {
+                id: urlParams.get('id') || '0',
+                name: urlParams.get('name') || '商品名称',
+                price: parseFloat(urlParams.get('price')) || 0,
+                image: urlParams.get('image') || '',
+                unit: urlParams.get('unit') || '默认规格'
+            };
+
+            // Update Basic Info
+            document.getElementById('product-title').textContent = productData.name;
+            const img = document.getElementById('product-image');
+            if (productData.image) img.src = productData.image;
+            
+            basePrice = productData.price;
+            currentPrice = basePrice;
+            currentSpec = productData.unit;
+            
+            renderSpecs();
+            updateDisplay();
+        }
+
+        function renderSpecs() {
+            const container = document.getElementById('specs-container');
+            container.innerHTML = '';
+
+            // Default Spec (from unit)
+            const btn1 = createSpecBtn(productData.unit, basePrice, true);
+            container.appendChild(btn1);
+
+            // Mock "Gift Box" (2x unit)
+            const spec2Name = "礼盒装 (" + productData.unit + " x 2)";
+            const price2 = (basePrice * 2 * 0.95).toFixed(1); // 5% discount
+            const btn2 = createSpecBtn(spec2Name, price2, false);
+            container.appendChild(btn2);
+        }
+
+        function createSpecBtn(name, price, isSelected) {
+            const btn = document.createElement('button');
+            btn.className = isSelected 
+                ? 'spec-btn px-4 py-2 rounded-full text-sm border border-primary bg-green-50 text-primary'
+                : 'spec-btn px-4 py-2 rounded-full text-sm border border-neutral-200 text-neutral-600';
+            btn.textContent = name;
+            btn.setAttribute('data-price', price);
+            btn.onclick = function() { selectSpec(this, name); };
+            return btn;
+        }
+
         function selectSpec(btn, specName) {
-            // 更新按钮样式
+            // Update styles
             document.querySelectorAll('.spec-btn').forEach(b => {
                 b.className = 'spec-btn px-4 py-2 rounded-full text-sm border border-neutral-200 text-neutral-600';
             });
             btn.className = 'spec-btn px-4 py-2 rounded-full text-sm border border-primary bg-green-50 text-primary';
             
-            // 更新数据
+            // Update data
             currentSpec = specName;
             currentPrice = parseFloat(btn.getAttribute('data-price'));
             
-            // 更新显示
-            document.getElementById('price-display').textContent = '¥' + currentPrice;
+            updateDisplay();
+        }
+
+        function updateDisplay() {
+            document.getElementById('price-display').textContent = '¥' + currentPrice.toFixed(2);
             document.getElementById('selected-spec-text').textContent = '已选: ' + currentSpec;
         }
         
@@ -124,9 +167,20 @@
         
         function buyNow() {
             const quantity = document.getElementById('quantity-input').value;
-            alert(`正在购买：${currentSpec} x ${quantity}，总价 ¥${(currentPrice * quantity).toFixed(2)}`);
-            // window.location.href = '../orders/confirm.html';
+            // Build params for checkout
+            const params = new URLSearchParams({
+                id: productData.id,
+                name: productData.name,
+                price: currentPrice, // Use selected price
+                image: productData.image,
+                spec: currentSpec,
+                quantity: quantity
+            });
+            window.location.href = '../orders/checkout.html?' + params.toString();
         }
+
+        // Initialize
+        window.onload = initPage;
     </script>
 </body>
 </html>

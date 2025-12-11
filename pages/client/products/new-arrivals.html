@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>时令上新 - 农鲜直供</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#22c55e',
+                        secondary: '#f97316',
+                        neutral: {
+                            100: '#f3f4f6',
+                            200: '#e5e7eb',
+                            300: '#d1d5db',
+                            400: '#9ca3af',
+                            500: '#6b7280',
+                            600: '#4b5563',
+                            700: '#374151',
+                            800: '#1f2937',
+                            900: '#111827',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+            .card-shadow {
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            }
+            .transition-all {
+                transition: all 0.3s ease;
+            }
+        }
+        
+        /* 自定义样式 */
+        .category-item {
+            transition: background-color 0.3s ease;
+        }
+        .category-item.active {
+            background-color: rgba(34, 197, 94, 0.1);
+            color: #22c55e;
+            border-left: 3px solid #22c55e;
+        }
+        .product-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .product-card:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.1);
+        }
+        .filter-item {
+            transition: all 0.3s ease;
+        }
+        .filter-item.active {
+            background-color: #22c55e;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-neutral-100 font-sans">
+    <!-- 顶部导航栏 -->
+    <header class="bg-gradient-to-r from-[#22c55e] to-[#16a34a] sticky top-0 z-50 shadow-sm">
+        <div class="container mx-auto px-4 py-3 flex items-center">
+            <div class="relative flex-1">
+                <input type="text" placeholder="搜索商品" class="w-full bg-neutral-100 rounded-full py-1 px-4 text-sm focus:outline-none focus:ring-2 focus:ring-primary">
+                <i class="fa fa-search absolute right-3 top-1/2 transform -translate-y-1/2 text-neutral-400"></i>
+            </div>
+            <a href="../cart/index.html" class="text-white ml-4">
+                <i class="fa fa-shopping-cart text-lg"></i>
+                <span class="absolute -mt-1 -mr-1 bg-secondary text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">3</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="flex h-[calc(100vh-56px-50px)] overflow-hidden">
+        <!-- 左侧分类导航 -->
+        <div class="w-24 bg-white overflow-y-auto flex-shrink-0">
+            <ul class="py-2">
+                <li>
+                    <a href="#" class="category-item active flex flex-col items-center py-4 px-2 text-sm">
+                        <i class="fa fa-th-large text-lg mb-1"></i>
+                        <span>全部商品</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="category-item flex flex-col items-center py-4 px-2 text-sm text-neutral-600">
+                        <i class="fa fa-leaf text-lg mb-1"></i>
+                        <span>新鲜蔬菜</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="category-item flex flex-col items-center py-4 px-2 text-sm text-neutral-600">
+                        <i class="fa fa-apple text-lg mb-1"></i>
+                        <span>时令水果</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="category-item flex flex-col items-center py-4 px-2 text-sm text-neutral-600">
+                        <i class="fa fa-cutlery text-lg mb-1"></i>
+                        <span>肉禽蛋</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="category-item flex flex-col items-center py-4 px-2 text-sm text-neutral-600">
+                        <i class="fa fa-coffee text-lg mb-1"></i>
+                        <span>休闲零食</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="category-item flex flex-col items-center py-4 px-2 text-sm text-neutral-600">
+                        <i class="fa fa-glass text-lg mb-1"></i>
+                        <span>饮品冲调</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="category-item flex flex-col items-center py-4 px-2 text-sm text-neutral-600">
+                        <i class="fa fa-heart text-lg mb-1"></i>
+                        <span>有机食品</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="category-item flex flex-col items-center py-4 px-2 text-sm text-neutral-600">
+                        <i class="fa fa-gift text-lg mb-1"></i>
+                        <span>礼盒装</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- 右侧商品列表 -->
+        <div class="flex-1 overflow-y-auto">
+            <div class="bg-green-500 text-white p-3 font-bold text-center">时令上新 - 尝鲜季</div>
+            <!-- 筛选栏 -->
+            <div class="bg-white p-3 sticky top-0 z-10 shadow-sm">
+                <div class="flex space-x-2 overflow-x-auto pb-1 -mx-1 px-1">
+                    <button class="filter-item active whitespace-nowrap px-3 py-1 rounded-full text-xs">综合排序</button>
+                    <button class="filter-item whitespace-nowrap px-3 py-1 rounded-full text-xs bg-neutral-100 text-neutral-600">销量优先</button>
+                    <button class="filter-item whitespace-nowrap px-3 py-1 rounded-full text-xs bg-neutral-100 text-neutral-600">价格从低到高</button>
+                    <button class="filter-item whitespace-nowrap px-3 py-1 rounded-full text-xs bg-neutral-100 text-neutral-600">价格从高到低</button>
+                    <button class="filter-item whitespace-nowrap px-3 py-1 rounded-full text-xs bg-neutral-100 text-neutral-600">最新上架</button>
+                </div>
+            </div>
+            
+            <!-- 商品列表 -->
+            <div class="p-3">
+                <div class="grid grid-cols-2 gap-3">
+                    <!-- 商品卡片 1 -->
+                    <a href="detail.html?id=1&name=云南高山冰糖橙%20新鲜采摘%20无农药种植&price=19.9&originalPrice=29.9&sales=234&image=https%3A%2F%2Fp11-doubao-search-sign.byteimg.com%2Flabis%2Fimage%2Ff46a31d94aad051840dceffc6dba1a30~tplv-be4g95zd3a-image.jpeg%3Frk3s%3D542c0f93%26x-expires%3D1780821242%26x-signature%3D4NZj4gkEbh95C1lFJHmAuvqpIRQ%253D" class="product-card block bg-white rounded-lg overflow-hidden shadow-md">
+                        <div class="relative">
+                            <img src="https://p11-doubao-search-sign.byteimg.com/labis/image/f46a31d94aad051840dceffc6dba1a30~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=4NZj4gkEbh95C1lFJHmAuvqpIRQ%3D" alt="云南冰糖橙" class="w-full h-32 object-cover">
+                            <div class="absolute top-2 left-2 bg-green-500 text-white text-xs px-1 rounded">
+                                有机认证
+                            </div>
+                        </div>
+                        <div class="p-3">
+                            <h3 class="text-sm font-medium line-clamp-2 h-10">云南高山冰糖橙 新鲜采摘 无农药种植</h3>
+                            <div class="flex items-center mt-1">
+                                <div class="flex text-yellow-400 text-xs">
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star-half-o"></i>
+                                </div>
+                                <span class="text-xs text-neutral-500 ml-1">4.8 (234)</span>
+                            </div>
+                            <div class="flex justify-between items-center mt-2">
+                                <div>
+                                    <span class="text-secondary font-bold">¥19.9</span>
+                                    <span class="text-xs text-neutral-400 line-through ml-1">¥29.9</span>
+                                </div>
+                                <button class="bg-primary text-white rounded-full w-6 h-6 flex items-center justify-center text-xs">
+                                    <i class="fa fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </a>
+                    
+                    <!-- 商品卡片 2 -->
+                    <a href="detail.html?id=2&name=有机蔬菜组合%20当季新鲜%205种蔬菜混装&price=29.9&originalPrice=39.9&sales=156&image=https%3A%2F%2Fp26-doubao-search-sign.byteimg.com%2Ftos-cn-i-be4g95zd3a%2F1981200991263391762~tplv-be4g95zd3a-image.jpeg%3Frk3s%3D542c0f93%26x-expires%3D1780824683%26x-signature%3Ds2bjqXfBaHWBrV4e%252BqOQH3SQ5HU%253D" class="product-card block bg-white rounded-lg overflow-hidden shadow-md">
+                        <div class="relative">
+                            <img src="https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1981200991263391762~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=s2bjqXfBaHWBrV4e%2BqOQH3SQ5HU%3D" alt="有机蔬菜组合" class="w-full h-32 object-cover">
+                            <div class="absolute top-2 left-2 bg-green-500 text-white text-xs px-1 rounded">
+                                有机认证
+                            </div>
+                        </div>
+                        <div class="p-3">
+                            <h3 class="text-sm font-medium line-clamp-2 h-10">有机蔬菜组合 当季新鲜 5种蔬菜混装</h3>
+                            <div class="flex items-center mt-1">
+                                <div class="flex text-yellow-400 text-xs">
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                </div>
+                                <span class="text-xs text-neutral-500 ml-1">5.0 (156)</span>
+                            </div>
+                            <div class="flex justify-between items-center mt-2">
+                                <div>
+                                    <span class="text-secondary font-bold">¥29.9</span>
+                                    <span class="text-xs text-neutral-400 line-through ml-1">¥39.9</span>
+                                </div>
+                                <button class="bg-primary text-white rounded-full w-6 h-6 flex items-center justify-center text-xs">
+                                    <i class="fa fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </a>
+                    
+                    <!-- 商品卡片 3 -->
+                    <a href="detail.html?id=3&name=新鲜水果拼盘%20精选6种时令水果%20产地直发&price=39.9&originalPrice=49.9&sales=98&image=https%3A%2F%2Fp11-doubao-search-sign.byteimg.com%2Ftos-cn-i-be4g95zd3a%2F1475452314242646027~tplv-be4g95zd3a-image.jpeg%3Frk3s%3D542c0f93%26x-expires%3D1780824683%26x-signature%3DHlU61CiVZFh57u8F5jg16qV5CVk%253D" class="product-card block bg-white rounded-lg overflow-hidden shadow-md">
+                        <div class="relative">
+                            <img src="https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1475452314242646027~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=HlU61CiVZFh57u8F5jg16qV5CVk%3D" alt="新鲜水果拼盘" class="w-full h-32 object-cover">
+                            <div class="absolute top-2 left-2 bg-red-500 text-white text-xs px-1 rounded">
+                                热卖
+                            </div>
+                        </div>
+                        <div class="p-3">
+                            <h3 class="text-sm font-medium line-clamp-2 h-10">新鲜水果拼盘 精选6种时令水果 产地直发</h3>
+                            <div class="flex items-center mt-1">
+                                <div class="flex text-yellow-400 text-xs">
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star-o"></i>
+                                </div>
+                                <span class="text-xs text-neutral-500 ml-1">4.2 (98)</span>
+                            </div>
+                            <div class="flex justify-between items-center mt-2">
+                                <div>
+                                    <span class="text-secondary font-bold">¥39.9</span>
+                                    <span class="text-xs text-neutral-400 line-through ml-1">¥49.9</span>
+                                </div>
+                                <button class="bg-primary text-white rounded-full w-6 h-6 flex items-center justify-center text-xs">
+                                    <i class="fa fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </a>
+                    
+                    <!-- 商品卡片 4 -->
+                    <a href="detail.html?id=4&name=云南小黄姜%20高山种植%20姜香浓郁%20辛辣味足&price=15.9&originalPrice=22.9&sales=178&image=https://p3-doubao-search-sign.byteimg.com/ecom-shop-material/jpeg_m_87310ed0390234b948229a7a877e9d62_sx_712558_www1080-1440~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=BbKFM55rbSVliwcGTYzFe%2FL21PU%3D" class="product-card block bg-white rounded-lg overflow-hidden shadow-md">
+                        <div class="relative">
+                            <img src="https://p3-doubao-search-sign.byteimg.com/ecom-shop-material/jpeg_m_87310ed0390234b948229a7a877e9d62_sx_712558_www1080-1440~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=BbKFM55rbSVliwcGTYzFe%2FL21PU%3D" alt="云南小黄姜" class="w-full h-32 object-cover">
+                            <div class="absolute top-2 left-2 bg-green-500 text-white text-xs px-1 rounded">
+                                有机认证
+                            </div>
+                        </div>
+                        <div class="p-3">
+                            <h3 class="text-sm font-medium line-clamp-2 h-10">云南小黄姜 高山种植 姜香浓郁 辛辣味足</h3>
+                            <div class="flex items-center mt-1">
+                                <div class="flex text-yellow-400 text-xs">
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star-half-o"></i>
+                                </div>
+                                <span class="text-xs text-neutral-500 ml-1">4.7 (178)</span>
+                            </div>
+                            <div class="flex justify-between items-center mt-2">
+                                <div>
+                                    <span class="text-secondary font-bold">¥15.9</span>
+                                    <span class="text-xs text-neutral-400 line-through ml-1">¥22.9</span>
+                                </div>
+                                <button class="bg-primary text-white rounded-full w-6 h-6 flex items-center justify-center text-xs">
+                                    <i class="fa fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </a>
+                    
+                    <!-- 商品卡片 5 -->
+                    <a href="detail.html?id=5&name=江西赣南脐橙%20新鲜采摘%20酸甜多汁&price=25.9&originalPrice=35.9&sales=124&image=https%3A%2F%2Fp11-doubao-search-sign.byteimg.com%2Ftos-cn-i-be4g95zd3a%2F906965855946801160~tplv-be4g95zd3a-image.jpeg%3Frk3s%3D542c0f93%26x-expires%3D1780824683%26x-signature%3DsH5X1OFfHK5%252Bisr268hf2ffcC88%253D" class="product-card block bg-white rounded-lg overflow-hidden shadow-md">
+                        <div class="relative">
+                            <img src="https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/906965855946801160~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=sH5X1OFfHK5%2Bisr268hf2ffcC88%3D" alt="江西赣南脐橙" class="w-full h-32 object-cover">
+                            <div class="absolute top-2 left-2 bg-orange-500 text-white text-xs px-1 rounded">
+                                特惠
+                            </div>
+                        </div>
+                        <div class="p-3">
+                            <h3 class="text-sm font-medium line-clamp-2 h-10">江西赣南脐橙 新鲜采摘 酸甜多汁</h3>
+                            <div class="flex items-center mt-1">
+                                <div class="flex text-yellow-400 text-xs">
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star-o"></i>
+                                </div>
+                                <span class="text-xs text-neutral-500 ml-1">4.3 (124)</span>
+                            </div>
+                            <div class="flex justify-between items-center mt-2">
+                                <div>
+                                    <span class="text-secondary font-bold">¥25.9</span>
+                                    <span class="text-xs text-neutral-400 line-through ml-1">¥35.9</span>
+                                </div>
+                                <button class="bg-primary text-white rounded-full w-6 h-6 flex items-center justify-center text-xs">
+                                    <i class="fa fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </a>
+                    
+                    <!-- 商品卡片 6 -->
+                    <a href="detail.html?id=6&name=海南芒果%20自然成熟%20不催熟不打蜡&price=32.9&originalPrice=42.9&sales=89&image=https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1812778203962408968~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=7x3oTGgSo471O4%2FFbEObqi3Da5U%3D" class="product-card block bg-white rounded-lg overflow-hidden shadow-md">
+                        <div class="relative">
+                            <img src="https://p26-doubao-search-sign.byteimg.com/labis/5a18ba113511fe79c2d60e6152423726~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=tqRksAhoZTac2Xb7OvW%2BOoELWMk%3D" alt="海南芒果" class="w-full h-32 object-cover">
+                            <div class="absolute top-2 left-2 bg-purple-500 text-white text-xs px-1 rounded">
+                                新品
+                            </div>
+                        </div>
+                        <div class="p-3">
+                            <h3 class="text-sm font-medium line-clamp-2 h-10">海南芒果 自然成熟 不催熟不打蜡</h3>
+                            <div class="flex items-center mt-1">
+                                <div class="flex text-yellow-400 text-xs">
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star-half-o"></i>
+                                </div>
+                                <span class="text-xs text-neutral-500 ml-1">4.6 (89)</span>
+                            </div>
+                            <div class="flex justify-between items-center mt-2">
+                                <div>
+                                    <span class="text-secondary font-bold">¥32.9</span>
+                                    <span class="text-xs text-neutral-400 line-through ml-1">¥42.9</span>
+                                </div>
+                                <button class="bg-primary text-white rounded-full w-6 h-6 flex items-center justify-center text-xs">
+                                    <i class="fa fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                
+                <!-- 加载更多 -->
+                <div class="text-center mt-4 py-3">
+                    <button class="text-primary text-sm flex items-center justify-center mx-auto">
+                        加载更多
+                        <i class="fa fa-angle-down ml-1"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 底部导航栏 -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-neutral-200 z-50">
+        <div class="container mx-auto">
+            <div class="flex justify-around">
+            <a href="../../../index.html" class="flex flex-col items-center py-2 text-neutral-500">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                <span class="text-xs mt-1">首页</span>
+            </a>
+            <a href="#" class="flex flex-col items-center py-2 text-primary">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                <span class="text-xs mt-1">分类</span>
+            </a>
+            <a href="../cart/index.html" class="flex flex-col items-center py-2 text-neutral-500">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                <span class="text-xs mt-1">购物车</span>
+            </a>
+            <a href="../user/index.html" class="flex flex-col items-center py-2 text-neutral-500">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                <span class="text-xs mt-1">我的</span>
+            </a>
+        </div>
+        </div>
+    </nav>
+
+    <script>
+        // 商品数据
+        const productData = {
+            '全部商品': [
+                { id: 1, name: '云南高山冰糖橙 新鲜采摘 无农药种植', price: 19.9, originalPrice: 29.9, image: 'https://p11-doubao-search-sign.byteimg.com/labis/image/f46a31d94aad051840dceffc6dba1a30~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=4NZj4gkEbh95C1lFJHmAuvqpIRQ%3D', tag: '有机认证', rating: 4.8, reviews: 234 },
+                { id: 2, name: '有机蔬菜组合 当季新鲜 5种蔬菜混装', price: 29.9, originalPrice: 39.9, image: 'https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1981200991263391762~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=s2bjqXfBaHWBrV4e%2BqOQH3SQ5HU%3D', tag: '有机认证', rating: 5.0, reviews: 156 },
+                { id: 3, name: '新鲜水果拼盘 精选6种时令水果 产地直发', price: 39.9, originalPrice: 49.9, image: 'https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1475452314242646027~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=HlU61CiVZFh57u8F5jg16qV5CVk%3D', tag: '热卖', rating: 4.2, reviews: 98 },
+                { id: 4, name: '云南小黄姜 高山种植 姜香浓郁 辛辣味足', price: 15.9, originalPrice: 22.9, image: 'https://p3-doubao-search-sign.byteimg.com/ecom-shop-material/jpeg_m_87310ed0390234b948229a7a877e9d62_sx_712558_www1080-1440~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=BbKFM55rbSVliwcGTYzFe%2FL21PU%3D', tag: '有机认证', rating: 4.7, reviews: 178 },
+                { id: 5, name: '江西赣南脐橙 新鲜采摘 酸甜多汁', price: 25.9, originalPrice: 35.9, image: 'https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/906965855946801160~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=sH5X1OFfHK5%2Bisr268hf2ffcC88%3D', tag: '特惠', rating: 4.3, reviews: 124 },
+                { id: 6, name: '海南芒果 自然成熟 不催熟不打蜡', price: 32.9, originalPrice: 42.9, image: 'https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1812778203962408968~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=7x3oTGgSo471O4%2FFbEObqi3Da5U%3D', tag: '新品', rating: 4.6, reviews: 89 },
+                { id: 7, name: '有机生菜 新鲜采摘 即食沙拉', price: 12.9, originalPrice: 16.9, image: 'https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1981926772013924353~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=7V%2FIMQJeJmIF0ovmJu8n88twDpw%3D', tag: '有机认证', rating: 4.9, reviews: 167 },
+                { id: 8, name: '土鸡蛋 农家散养 营养丰富', price: 28.9, originalPrice: 35.9, image: 'https://p26-doubao-search-sign.byteimg.com/ecom-shop-material/FrpZQEkH_m_5de9d9b701b11668b856718ffd05cb2d_sx_236336_www800-800~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=tNmm%2FtCgCNdLVq3b8gymkfFLYnw%3D', tag: '土鸡蛋', rating: 4.9, reviews: 234 },
+                { id: 9, name: '法国进口黄油曲奇 酥脆可口', price: 39.9, originalPrice: 49.9, image: 'https://p3-doubao-search-sign.byteimg.com/labis/045a04b61d3248bed5b65aa413c56fa0~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=QGEUJxjwQavrpHzvnV95rgI9eOo%3D', tag: '进口', rating: 4.8, reviews: 176 },
+                { id: 10, name: '手冲咖啡粉 现磨现煮 香气浓郁', price: 59.9, originalPrice: 79.9, image: 'https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/931900589229867018~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=5lpn%2Fg7Ihmgi29VkIY7%2BdvkPzpY%3D', tag: '咖啡', rating: 4.9, reviews: 213 },
+                { id: 11, name: '有机大豆 非转基因 营养丰富', price: 29.9, originalPrice: 39.9, image: 'https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1959075785177956367~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=ruba2MLzV9pCMtfe6bDpAk3H%2F2Q%3D', tag: '有机认证', rating: 4.8, reviews: 176 },
+                { id: 12, name: '有机食品礼盒 精选10种有机产品', price: 199.9, originalPrice: 299.9, image: 'https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/959380915391692855~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=w0CHVkAXyL2M1vXrCVhqeAGjbcE%3D', tag: '礼盒装', rating: 4.9, reviews: 178 }
+            ],
+            '新鲜蔬菜': [
+                { id: 13, name: '有机生菜 新鲜采摘 即食沙拉', price: 12.9, originalPrice: 16.9, image: 'https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1981926772013924353~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=7V%2FIMQJeJmIF0ovmJu8n88twDpw%3D', tag: '有机认证', rating: 4.9, reviews: 167 },
+                { id: 14, name: '有机胡萝卜 生态种植 富含维生素', price: 9.9, originalPrice: 12.9, image: 'https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1979965458077057045~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=1Y2PiX0tX2MGZiafKTC%2FD%2BsVzNI%3D', tag: '有机认证', rating: 4.7, reviews: 145 },
+                { id: 15, name: '新鲜西兰花 绿色健康 营养丰富', price: 15.9, originalPrice: 19.9, image: 'https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/2341605363753549826~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=YLBpORD1ca568g%2Fk5HnB9VojQQc%3D', tag: '热卖', rating: 4.5, reviews: 132 },
+                { id: 16, name: '有机菠菜 补铁圣品 新鲜采摘', price: 11.9, originalPrice: 15.9, image: 'https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1981200991263391762~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=s2bjqXfBaHWBrV4e%2BqOQH3SQ5HU%3D', tag: '有机认证', rating: 4.8, reviews: 156 },
+                { id: 17, name: '新鲜西红柿 自然成熟 酸甜可口', price: 13.9, originalPrice: 18.9, image: 'https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1979965458077057045~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=1Y2PiX0tX2MGZiafKTC%2FD%2BsVzNI%3D', tag: '新鲜', rating: 4.6, reviews: 143 },
+                { id: 18, name: '有机黄瓜 清脆爽口 无农药残留', price: 10.9, originalPrice: 14.9, image: 'https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/2341605363753549826~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=YLBpORD1ca568g%2Fk5HnB9VojQQc%3D', tag: '有机认证', rating: 4.7, reviews: 167 },
+                { id: 19, name: '有机茄子 生态种植 口感软糯', price: 14.9, originalPrice: 19.9, image: 'https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1981926772013924353~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=7V%2FIMQJeJmIF0ovmJu8n88twDpw%3D', tag: '有机认证', rating: 4.5, reviews: 123 },
+                { id: 20, name: '新鲜土豆 沙糯口感 产地直发', price: 8.9, originalPrice: 12.9, image: 'https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1979965458077057045~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=1Y2PiX0tX2MGZiafKTC%2FD%2BsVzNI%3D', tag: '特惠', rating: 4.6, reviews: 189 }
+            ],
+            '时令水果': [
+                { id: 21, name: '新疆香梨 脆甜多汁 自然成熟', price: 29.9, originalPrice: 39.9, image: 'https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1010712646526697490~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=KVqocB7PKPbyRmede8iykH54QAk%3D', tag: '特惠', rating: 4.8, reviews: 203 },
+                { id: 22, name: '四川丑橘 丑萌丑萌 甜到心里', price: 25.9, originalPrice: 32.9, image: 'https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/906965855946801160~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=sH5X1OFfHK5%2Bisr268hf2ffcC88%3D', tag: '新品', rating: 4.6, reviews: 156 },
+                { id: 23, name: '福建蜜柚 果肉饱满 清甜可口', price: 39.9, originalPrice: 49.9, image: 'https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1812778203962408968~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=7x3oTGgSo471O4%2FFbEObqi3Da5U%3D', tag: '有机认证', rating: 4.7, reviews: 189 },
+                { id: 24, name: '海南芒果 自然成熟 不催熟不打蜡', price: 32.9, originalPrice: 42.9, image: 'https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1812778203962408968~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=7x3oTGgSo471O4%2FFbEObqi3Da5U%3D', tag: '新品', rating: 4.6, reviews: 89 },
+                { id: 25, name: '江西赣南脐橙 新鲜采摘 酸甜多汁', price: 25.9, originalPrice: 35.9, image: 'https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/906965855946801160~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=sH5X1OFfHK5%2Bisr268hf2ffcC88%3D', tag: '特惠', rating: 4.3, reviews: 124 },
+                { id: 26, name: '云南高山冰糖橙 新鲜采摘 无农药种植', price: 19.9, originalPrice: 29.9, image: 'https://p11-doubao-search-sign.byteimg.com/labis/image/f46a31d94aad051840dceffc6dba1a30~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=4NZj4gkEbh95C1lFJHmAuvqpIRQ%3D', tag: '有机认证', rating: 4.8, reviews: 234 },
+                { id: 27, name: '新鲜水果拼盘 精选6种时令水果 产地直发', price: 39.9, originalPrice: 49.9, image: 'https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1475452314242646027~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=HlU61CiVZFh57u8F5jg16qV5CVk%3D', tag: '热卖', rating: 4.2, reviews: 98 },
+                { id: 28, name: '新疆阿克苏苹果 冰糖心 脆甜可口', price: 29.9, originalPrice: 39.9, image: 'https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1475452314242646027~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=HlU61CiVZFh57u8F5jg16qV5CVk%3D', tag: '有机认证', rating: 4.9, reviews: 213 }
+            ],
+            '肉禽蛋': [
+                { id: 29, name: '土鸡蛋 农家散养 营养丰富', price: 28.9, originalPrice: 35.9, image: 'https://p26-doubao-search-sign.byteimg.com/ecom-shop-material/FrpZQEkH_m_5de9d9b701b11668b856718ffd05cb2d_sx_236336_www800-800~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=tNmm%2FtCgCNdLVq3b8gymkfFLYnw%3D', tag: '土鸡蛋', rating: 4.9, reviews: 234 },
+                { id: 30, name: '新鲜鸽子蛋 营养滋补 孕妇首选', price: 45.9, originalPrice: 59.9, image: 'https://p26-doubao-search-sign.byteimg.com/labis/2e6ecbc2bb5a11d734a90a7d9f736049~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=UlrYlogMqyLotRFtOPJpEzPLh6I%3D', tag: '新鲜', rating: 4.8, reviews: 156 },
+                { id: 31, name: '农家土鸡蛋 新鲜直达 无抗生素', price: 32.9, originalPrice: 42.9, image: 'https://p26-doubao-search-sign.byteimg.com/labis/ef9617459a6c8a763c59a298eec72c08~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=bI7XO%2FhPGAO0xMH4T0LPDeGo4Js%3D', tag: '有机认证', rating: 4.7, reviews: 189 },
+                { id: 32, name: '新鲜鸡胸肉 低脂高蛋白 健身必备', price: 35.9, originalPrice: 45.9, image: 'https://p26-doubao-search-sign.byteimg.com/labis/ef9617459a6c8a763c59a298eec72c08~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=bI7XO%2FhPGAO0xMH4T0LPDeGo4Js%3D', tag: '新鲜', rating: 4.6, reviews: 178 },
+                { id: 33, name: '有机猪肉 生态养殖 无抗生素', price: 59.9, originalPrice: 79.9, image: 'https://p26-doubao-search-sign.byteimg.com/labis/2e6ecbc2bb5a11d734a90a7d9f736049~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=UlrYlogMqyLotRFtOPJpEzPLh6I%3D', tag: '有机认证', rating: 4.8, reviews: 145 },
+                { id: 34, name: '新鲜牛肉 现宰现卖 肉质鲜嫩', price: 89.9, originalPrice: 109.9, image: 'https://p26-doubao-search-sign.byteimg.com/ecom-shop-material/FrpZQEkH_m_5de9d9b701b11668b856718ffd05cb2d_sx_236336_www800-800~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=tNmm%2FtCgCNdLVq3b8gymkfFLYnw%3D', tag: '新鲜', rating: 4.9, reviews: 203 },
+                { id: 35, name: '农家散养土鸡 肉质紧实 味道鲜美', price: 79.9, originalPrice: 99.9, image: 'https://p26-doubao-search-sign.byteimg.com/labis/ef9617459a6c8a763c59a298eec72c08~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=bI7XO%2FhPGAO0xMH4T0LPDeGo4Js%3D', tag: '土鸡肉', rating: 4.8, reviews: 167 },
+                { id: 36, name: '新鲜鸭蛋 农家散养 营养丰富', price: 25.9, originalPrice: 32.9, image: 'https://p26-doubao-search-sign.byteimg.com/labis/2e6ecbc2bb5a11d734a90a7d9f736049~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=UlrYlogMqyLotRFtOPJpEzPLh6I%3D', tag: '鸭蛋', rating: 4.7, reviews: 156 }
+            ],
+            '休闲零食': [
+                { id: 37, name: '法国进口黄油曲奇 酥脆可口', price: 39.9, originalPrice: 49.9, image: 'https://p3-doubao-search-sign.byteimg.com/labis/045a04b61d3248bed5b65aa413c56fa0~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=QGEUJxjwQavrpHzvnV95rgI9eOo%3D', tag: '进口', rating: 4.8, reviews: 176 },
+                { id: 38, name: '原味腰果 坚果炒货 休闲零食', price: 29.9, originalPrice: 39.9, image: 'https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1020646089727279178~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=vsbsoW2j9n5uCFtWf5NzzAfkDJk%3D', tag: '坚果', rating: 4.7, reviews: 198 },
+                { id: 39, name: '泰国进口脆脆角 烧烤味膨化食品', price: 15.9, originalPrice: 22.9, image: 'https://p3-doubao-search-sign.byteimg.com/labis/278bc5d69d5ea9f987848813025ed669~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=MMGl5F22LSsNPuO045AncwfXWZ8%3D', tag: '膨化', rating: 4.5, reviews: 167 },
+                { id: 40, name: '水果干组合 天然晾晒 保留原味', price: 39.9, originalPrice: 49.9, image: 'https://p3-doubao-search-sign.byteimg.com/labis/278bc5d69d5ea9f987848813025ed669~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=MMGl5F22LSsNPuO045AncwfXWZ8%3D', tag: '健康零食', rating: 4.5, reviews: 167 },
+                { id: 41, name: '蜂蜜 天然成熟蜜 无添加', price: 45.9, originalPrice: 59.9, image: 'https://p3-doubao-search-sign.byteimg.com/labis/045a04b61d3248bed5b65aa413c56fa0~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=QGEUJxjwQavrpHzvnV95rgI9eOo%3D', tag: '有机认证', rating: 4.9, reviews: 213 },
+                { id: 42, name: '混合坚果 什锦果仁 营养健康', price: 35.9, originalPrice: 45.9, image: 'https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1020646089727279178~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=vsbsoW2j9n5uCFtWf5NzzAfkDJk%3D', tag: '坚果', rating: 4.8, reviews: 189 },
+                { id: 43, name: '果滋脆果酱夹心饼干 混合水果味', price: 25.9, originalPrice: 32.9, image: 'https://p3-doubao-search-sign.byteimg.com/ecom-shop-material/GdbssBcR_m_39c8fcde68fb2dd22ba81238c5b37e30_sx_228198_www800-800~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=kWFijuk79q4b4gpIiWxeleRGKUM%3D', tag: '饼干', rating: 4.6, reviews: 145 },
+                { id: 44, name: '瓜子 原味/焦糖味 休闲必备', price: 19.9, originalPrice: 25.9, image: 'https://p3-doubao-search-sign.byteimg.com/labis/278bc5d69d5ea9f987848813025ed669~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=MMGl5F22LSsNPuO045AncwfXWZ8%3D', tag: '炒货', rating: 4.7, reviews: 203 }
+            ],
+            '饮品冲调': [
+                { id: 45, name: '手冲咖啡粉 现磨现煮 香气浓郁', price: 59.9, originalPrice: 79.9, image: 'https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/931900589229867018~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=5lpn%2Fg7Ihmgi29VkIY7%2BdvkPzpY%3D', tag: '咖啡', rating: 4.9, reviews: 213 },
+                { id: 46, name: '水果茶 果味茶包 清香怡人', price: 35.9, originalPrice: 45.9, image: 'https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1625575225305202717~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=WwgpVn2CrTiRxjL4yyeUecQhuVc%3D', tag: '茶包', rating: 4.6, reviews: 143 },
+                { id: 47, name: '梨膏糖饮品 润喉清肺 天然健康', price: 25.9, originalPrice: 32.9, image: 'https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1143355512993480742~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=Q4Z5ZnNXTddSOjZy9jl2v00gUqg%3D', tag: '健康饮品', rating: 4.7, reviews: 189 },
+                { id: 48, name: '有机绿茶 明前新茶 清香怡人', price: 59.9, originalPrice: 79.9, image: 'https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/931900589229867018~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=5lpn%2Fg7Ihmgi29VkIY7%2BdvkPzpY%3D', tag: '有机认证', rating: 4.8, reviews: 176 },
+                { id: 49, name: '豆浆粉 非转基因大豆 营养早餐', price: 25.9, originalPrice: 32.9, image: 'https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1143355512993480742~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=Q4Z5ZnNXTddSOjZy9jl2v00gUqg%3D', tag: '健康饮品', rating: 4.7, reviews: 189 },
+                { id: 50, name: '蜂蜜柚子茶 果味茶 润喉止咳', price: 39.9, originalPrice: 49.9, image: 'https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1625575225305202717~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=WwgpVn2CrTiRxjL4yyeUecQhuVc%3D', tag: '果茶', rating: 4.6, reviews: 167 },
+                { id: 51, name: '黑芝麻糊 营养早餐 乌黑秀发', price: 29.9, originalPrice: 39.9, image: 'https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1143355512993480742~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=Q4Z5ZnNXTddSOjZy9jl2v00gUqg%3D', tag: '早餐', rating: 4.8, reviews: 198 },
+                { id: 52, name: '果汁粉 冲调饮品 多种口味', price: 25.9, originalPrice: 35.9, image: 'https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1626370318299693065~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=kU4GxblFXhG9QhstR0ei7ywayDI%3D', tag: '饮品', rating: 4.5, reviews: 156 }
+            ],
+            '有机食品': [
+                { id: 53, name: '有机大豆 非转基因 营养丰富', price: 29.9, originalPrice: 39.9, image: 'https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1959075785177956367~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=ruba2MLzV9pCMtfe6bDpAk3H%2F2Q%3D', tag: '有机认证', rating: 4.8, reviews: 176 },
+                { id: 54, name: '有机水果 新鲜采摘 无农药', price: 49.9, originalPrice: 69.9, image: 'https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/918400106864574465~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=I1YqOGpv8S7vkS8yHiumv5Bed9A%3D', tag: '有机认证', rating: 4.9, reviews: 234 },
+                { id: 55, name: '有机苹果 红富士 脆甜多汁', price: 35.9, originalPrice: 49.9, image: 'https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1579616747309629448~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=Ccak1fZSVKDuAB4n8oIVg%2FWKZhE%3D', tag: '有机认证', rating: 4.7, reviews: 187 },
+                { id: 56, name: '有机大米 生态种植 口感香糯', price: 49.9, originalPrice: 69.9, image: 'https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1959075785177956367~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=ruba2MLzV9pCMtfe6bDpAk3H%2F2Q%3D', tag: '有机认证', rating: 4.9, reviews: 234 },
+                { id: 57, name: '有机燕麦 全谷物 营养早餐', price: 39.9, originalPrice: 49.9, image: 'https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/918400106864574465~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=I1YqOGpv8S7vkS8yHiumv5Bed9A%3D', tag: '有机认证', rating: 4.7, reviews: 187 },
+                { id: 58, name: '有机奶粉 无添加 营养丰富', price: 89.9, originalPrice: 109.9, image: 'https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1579616747309629448~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=Ccak1fZSVKDuAB4n8oIVg%2FWKZhE%3D', tag: '有机认证', rating: 4.8, reviews: 156 },
+                { id: 59, name: '有机蔬菜 当季新鲜 无农药', price: 39.9, originalPrice: 49.9, image: 'https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/918400106864574465~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=I1YqOGpv8S7vkS8yHiumv5Bed9A%3D', tag: '有机认证', rating: 4.9, reviews: 203 },
+                { id: 60, name: '有机核桃 补脑益智 营养健康', price: 45.9, originalPrice: 59.9, image: 'https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1959075785177956367~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=ruba2MLzV9pCMtfe6bDpAk3H%2F2Q%3D', tag: '有机认证', rating: 4.8, reviews: 176 }
+            ],
+            '礼盒装': [
+                { id: 61, name: '有机食品礼盒 精选10种有机产品', price: 199.9, originalPrice: 299.9, image: 'https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/959380915391692855~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=w0CHVkAXyL2M1vXrCVhqeAGjbcE%3D', tag: '礼盒装', rating: 4.9, reviews: 178 },
+                { id: 62, name: '坚果礼盒 精选8种坚果 营养健康', price: 129.9, originalPrice: 169.9, image: 'https://p3-doubao-search-sign.byteimg.com/ecom-shop-material/GdbssBcR_m_39c8fcde68fb2dd22ba81238c5b37e30_sx_228198_www800-800~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=kWFijuk79q4b4gpIiWxeleRGKUM%3D', tag: '礼盒装', rating: 4.8, reviews: 145 },
+                { id: 63, name: '水果礼盒 精选6种时令水果', price: 159.9, originalPrice: 199.9, image: 'https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1626370318299693065~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=kU4GxblFXhG9QhstR0ei7ywayDI%3D', tag: '礼盒装', rating: 4.7, reviews: 167 },
+                { id: 64, name: '春节礼盒 精选10种农产品 送礼佳品', price: 199.9, originalPrice: 299.9, image: 'https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/959380915391692855~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=w0CHVkAXyL2M1vXrCVhqeAGjbcE%3D', tag: '礼盒装', rating: 4.9, reviews: 178 },
+                { id: 65, name: '茶叶礼盒 精选多种名茶 送礼自用两相宜', price: 169.9, originalPrice: 219.9, image: 'https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1626370318299693065~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=kU4GxblFXhG9QhstR0ei7ywayDI%3D', tag: '礼盒装', rating: 4.8, reviews: 156 },
+                { id: 66, name: '海鲜礼盒 精选多种海鲜 新鲜直达', price: 299.9, originalPrice: 399.9, image: 'https://p3-doubao-search-sign.byteimg.com/ecom-shop-material/GdbssBcR_m_39c8fcde68fb2dd22ba81238c5b37e30_sx_228198_www800-800~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=kWFijuk79q4b4gpIiWxeleRGKUM%3D', tag: '礼盒装', rating: 4.9, reviews: 189 },
+                { id: 67, name: '肉禽蛋礼盒 农家散养 营养丰富', price: 189.9, originalPrice: 239.9, image: 'https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/959380915391692855~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=w0CHVkAXyL2M1vXrCVhqeAGjbcE%3D', tag: '礼盒装', rating: 4.8, reviews: 167 },
+                { id: 68, name: '休闲零食礼盒 精选12种零食 美味可口', price: 139.9, originalPrice: 179.9, image: 'https://p3-doubao-search-sign.byteimg.com/ecom-shop-material/GdbssBcR_m_39c8fcde68fb2dd22ba81238c5b37e30_sx_228198_www800-800~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=kWFijuk79q4b4gpIiWxeleRGKUM%3D', tag: '礼盒装', rating: 4.7, reviews: 198 }
+            ]
+        };
+
+        // 当前选中的分类和筛选条件
+        let currentCategory = '全部商品';
+        let currentFilter = '综合排序';
+        
+        // 获取DOM元素
+        const categoryItems = document.querySelectorAll('.category-item');
+        const filterItems = document.querySelectorAll('.filter-item');
+        const productList = document.querySelector('.grid.grid-cols-2');
+        const loadMoreBtn = document.querySelector('.text-center button');
+        
+        // 渲染商品列表
+        function renderProducts(products) {
+            // 清空商品列表
+            productList.innerHTML = '';
+            
+            // 如果没有商品，显示空状态
+            if (products.length === 0) {
+                productList.innerHTML = `
+                    <div class="col-span-2 flex flex-col items-center justify-center py-10">
+                        <i class="fa fa-search text-neutral-300 text-5xl mb-4"></i>
+                        <p class="text-neutral-500 text-sm">暂无相关商品</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // 渲染商品卡片
+            products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card bg-white rounded-lg overflow-hidden shadow-md';
+                productCard.innerHTML = `
+                    <div class="relative">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-32 object-cover">
+                        <div class="absolute top-2 left-2 bg-${getTagColor(product.tag)}-500 text-white text-xs px-1 rounded">
+                            ${product.tag}
+                        </div>
+                    </div>
+                    <div class="p-3">
+                        <h3 class="text-sm font-medium line-clamp-2 h-10">${product.name}</h3>
+                        <div class="flex items-center mt-1">
+                            <div class="flex text-yellow-400 text-xs">
+                                ${renderStars(product.rating)}
+                            </div>
+                            <span class="text-xs text-neutral-500 ml-1">${product.rating} (${product.reviews})</span>
+                        </div>
+                        <div class="flex justify-between items-center mt-2">
+                            <div>
+                                <span class="text-secondary font-bold">¥${product.price}</span>
+                                <span class="text-xs text-neutral-400 line-through ml-1">¥${product.originalPrice}</span>
+                            </div>
+                            <button class="bg-primary text-white rounded-full w-6 h-6 flex items-center justify-center text-xs">
+                                <i class="fa fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                // 添加点击事件
+                productCard.addEventListener('click', function() {
+                    window.location.href = 'detail.html';
+                });
+                
+                // 添加到商品列表
+                productList.appendChild(productCard);
+            });
+            
+            // 为新添加的购物车按钮添加点击事件
+            document.querySelectorAll('.product-card .bg-primary').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    alert('已添加到购物车');
+                });
+            });
+        }
+        
+        // 获取标签颜色
+        function getTagColor(tag) {
+            switch(tag) {
+                case '有机认证': return 'green';
+                case '热卖': return 'red';
+                case '特惠': return 'orange';
+                case '新品': return 'purple';
+                case '礼盒装': return 'blue';
+                case '土鸡蛋': return 'yellow';
+                case '新鲜': return 'green';
+                case '健康零食': return 'pink';
+                case '健康饮品': return 'cyan';
+                default: return 'green';
+            }
+        }
+        
+        // 渲染星级评分
+        function renderStars(rating) {
+            let stars = '';
+            const fullStars = Math.floor(rating);
+            const halfStar = rating % 1 >= 0.5;
+            const emptyStars = 5 - fullStars - (halfStar ? 1 : 0);
+            
+            for (let i = 0; i < fullStars; i++) {
+                stars += '<i class="fa fa-star"></i>';
+            }
+            
+            if (halfStar) {
+                stars += '<i class="fa fa-star-half-o"></i>';
+            }
+            
+            for (let i = 0; i < emptyStars; i++) {
+                stars += '<i class="fa fa-star-o"></i>';
+            }
+            
+            return stars;
+        }
+        
+        // 根据筛选条件排序商品
+        function sortProducts(products, filter) {
+            const sortedProducts = [...products];
+            
+            switch(filter) {
+                case '销量优先':
+                    return sortedProducts.sort((a, b) => b.reviews - a.reviews);
+                case '价格从低到高':
+                    return sortedProducts.sort((a, b) => a.price - b.price);
+                case '价格从高到低':
+                    return sortedProducts.sort((a, b) => b.price - a.price);
+                case '最新上架':
+                    return sortedProducts.sort((a, b) => b.id - a.id);
+                default:
+                    return sortedProducts;
+            }
+        }
+        
+        // 加载商品
+        function loadProducts(category, filter) {
+            // 显示加载动画
+            productList.style.opacity = '0.5';
+            loadMoreBtn.innerHTML = '<i class="fa fa-spinner fa-spin mr-1"></i> 加载中...';
+            loadMoreBtn.disabled = true;
+            
+            // 模拟加载延迟
+            setTimeout(() => {
+                // 获取对应分类的商品
+                const products = productData[category] || [];
+                
+                // 根据筛选条件排序
+                const sortedProducts = sortProducts(products, filter);
+                
+                // 渲染商品列表
+                renderProducts(sortedProducts);
+                
+                // 恢复商品列表透明度
+                productList.style.opacity = '1';
+                
+                // 恢复加载更多按钮
+                loadMoreBtn.innerHTML = '加载更多 <i class="fa fa-angle-down ml-1"></i>';
+                loadMoreBtn.disabled = false;
+            }, 500);
+        }
+        
+        // 分类项点击事件
+        categoryItems.forEach((item, index) => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // 移除所有分类项的激活状态
+                categoryItems.forEach(cat => {
+                    cat.classList.remove('active');
+                    cat.classList.add('text-neutral-600');
+                });
+                
+                // 激活当前分类项
+                this.classList.add('active');
+                this.classList.remove('text-neutral-600');
+                
+                // 获取分类名称
+                const categoryName = this.querySelector('span').textContent;
+                
+                // 更新当前分类
+                currentCategory = categoryName;
+                
+                // 加载对应分类的商品
+                loadProducts(currentCategory, currentFilter);
+                
+                // 滚动到顶部
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // 筛选按钮点击事件
+        filterItems.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // 移除所有筛选按钮的激活状态
+                filterItems.forEach(filter => {
+                    filter.classList.remove('active');
+                    filter.classList.add('bg-neutral-100', 'text-neutral-600');
+                });
+                
+                // 激活当前筛选按钮
+                this.classList.add('active');
+                this.classList.remove('bg-neutral-100', 'text-neutral-600');
+                
+                // 获取筛选条件
+                const filterName = this.textContent.trim();
+                
+                // 更新当前筛选条件
+                currentFilter = filterName;
+                
+                // 加载对应筛选条件的商品
+                loadProducts(currentCategory, currentFilter);
+            });
+        });
+        
+        // 加载更多按钮点击事件
+        loadMoreBtn.addEventListener('click', function() {
+            // 模拟加载更多商品
+            this.innerHTML = '<i class="fa fa-spinner fa-spin mr-1"></i> 加载中...';
+            
+            setTimeout(() => {
+                this.innerHTML = '加载更多 <i class="fa fa-angle-down ml-1"></i>';
+                alert('已加载全部商品');
+            }, 1000);
+        });
+        
+        // 侧边栏滑动联动
+        const categoryList = document.querySelector('.w-24.bg-white.overflow-y-auto');
+        let isScrolling = false;
+        
+        categoryList.addEventListener('scroll', function() {
+            if (isScrolling) return;
+            
+            isScrolling = true;
+            
+            // 防抖
+            setTimeout(() => {
+                // 获取所有分类项的位置
+                const categoryPositions = Array.from(categoryItems).map(item => {
+                    return {
+                        element: item,
+                        top: item.offsetTop,
+                        bottom: item.offsetTop + item.offsetHeight
+                    };
+                });
+                
+                // 获取侧边栏的滚动位置
+                const scrollTop = categoryList.scrollTop;
+                const viewportHeight = categoryList.clientHeight;
+                const center = scrollTop + viewportHeight / 2;
+                
+                // 找到在视口中心的分类项
+                const activeCategory = categoryPositions.find(pos => {
+                    return center >= pos.top && center <= pos.bottom;
+                });
+                
+                // 如果找到，激活对应分类
+                if (activeCategory) {
+                    // 移除所有分类项的激活状态
+                    categoryItems.forEach(cat => {
+                        cat.classList.remove('active');
+                        cat.classList.add('text-neutral-600');
+                    });
+                    
+                    // 激活当前分类项
+                    activeCategory.element.classList.add('active');
+                    activeCategory.element.classList.remove('text-neutral-600');
+                    
+                    // 获取分类名称
+                    const categoryName = activeCategory.element.querySelector('span').textContent;
+                    
+                    // 如果分类发生变化，加载对应分类的商品
+                    if (categoryName !== currentCategory) {
+                        currentCategory = categoryName;
+                        loadProducts(currentCategory, currentFilter);
+                        
+                        // 滚动到顶部
+                        window.scrollTo({
+                            top: 0,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+                
+                isScrolling = false;
+            }, 100);
+        });
+        
+        // 初始化加载商品
+        loadProducts(currentCategory, currentFilter);
+    </script>
+</body>
+</html>
