@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -39,7 +39,7 @@
             </button>
             <h1 class="text-lg font-bold text-neutral-800" data-i18n="title_checkout">确认订单</h1>
             <div class="w-10 flex justify-end">
-                 <button onclick="toggleLanguage()" class="h-6 px-2 flex items-center justify-center rounded-full bg-neutral-200 text-neutral-600 font-bold text-xs" id="lang-toggle" title="Toggle Language">
+                 <button onclick="toggleLanguage()" class="h-6 px-2 flex items-center justify-center rounded-full bg-neutral-200 text-neutral-600 font-bold text-xs" id="lang-toggle" title="Toggle Language" data-i18n-title="title_toggle_lang">
                     EN
                 </button>
             </div>
@@ -88,7 +88,7 @@
                 <div class="flex justify-between items-center">
                     <span class="text-sm font-bold text-neutral-800 shrink-0 mr-4" data-i18n="label_phone">取货电话</span>
                     <div class="flex-1 flex items-center justify-between bg-neutral-50 rounded-lg px-3 py-1">
-                         <input type="tel" placeholder="请填写手机号" data-i18n-placeholder="placeholder_phone" class="w-full text-sm text-neutral-800 placeholder-neutral-400 outline-none bg-transparent h-8 font-medium" title="Phone Number">
+                         <input type="tel" placeholder="请填写手机号" data-i18n-placeholder="placeholder_phone" class="w-full text-sm text-neutral-800 placeholder-neutral-400 outline-none bg-transparent h-8 font-medium" title="Phone Number" data-i18n-title="title_phone">
                          <i class="fa fa-pencil-square-o text-neutral-400 ml-2 text-base"></i>
                     </div>
                 </div>
@@ -106,7 +106,7 @@
         <section class="bg-white rounded-2xl p-5 shadow-sm">
             <div class="flex gap-4">
                 <div class="w-24 h-24 rounded-xl bg-neutral-100 shrink-0 overflow-hidden border border-neutral-100">
-                    <img id="product-image" src="" alt="商品图片" class="w-full h-full object-cover">
+                    <img id="product-image" src="" alt="商品图片" data-i18n-alt="alt_product_image" class="w-full h-full object-cover">
                 </div>
                 <div class="flex-1 flex flex-col justify-between py-1">
                     <div>
@@ -137,11 +137,11 @@
             <div class="flex justify-between items-center">
                 <span class="text-base font-bold text-neutral-800" data-i18n="label_quantity">购买数量</span>
                 <div class="flex items-center gap-1">
-                    <button class="w-8 h-8 rounded-full bg-neutral-100 text-neutral-600 flex items-center justify-center hover:bg-neutral-200 transition-colors" onclick="updateQuantity(-1)" aria-label="减少数量" title="Decrease Quantity">
+                    <button class="w-8 h-8 rounded-full bg-neutral-100 text-neutral-600 flex items-center justify-center hover:bg-neutral-200 transition-colors" onclick="updateQuantity(-1)" aria-label="减少数量" title="Decrease Quantity" data-i18n-aria-label="aria_decrease_qty" data-i18n-title="title_decrease_qty">
                         <i class="fa fa-minus text-xs"></i>
                     </button>
-                    <input type="number" id="quantity-input" value="1" readonly class="w-12 text-center text-base bg-transparent border-none focus:ring-0 p-0 font-bold text-neutral-800" aria-label="购买数量" title="Quantity">
-                    <button class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center hover:bg-green-600 transition-colors shadow-sm" onclick="updateQuantity(1)" aria-label="增加数量" title="Increase Quantity">
+                    <input type="number" id="quantity-input" value="1" readonly class="w-12 text-center text-base bg-transparent border-none focus:ring-0 p-0 font-bold text-neutral-800" aria-label="购买数量" title="Quantity" data-i18n-aria-label="aria_quantity" data-i18n-title="title_quantity">
+                    <button class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center hover:bg-green-600 transition-colors shadow-sm" onclick="updateQuantity(1)" aria-label="增加数量" title="Increase Quantity" data-i18n-aria-label="aria_increase_qty" data-i18n-title="title_increase_qty">
                         <i class="fa fa-plus text-xs"></i>
                     </button>
                 </div>
@@ -186,7 +186,7 @@
                     <span class="text-xs text-neutral-500 font-medium" data-i18n="label_total_colon">合计:</span>
                     <span class="text-secondary font-bold text-2xl" id="footer-total-price">¥0.00</span>
                 </div>
-                <button class="bg-primary text-white px-8 py-3 rounded-full font-bold shadow-lg shadow-green-200 hover:bg-green-600 transition-all w-2/3 text-lg" onclick="submitOrder()" data-i18n="btn_submit_order" title="Submit Order">
+                <button class="bg-primary text-white px-8 py-3 rounded-full font-bold shadow-lg shadow-green-200 hover:bg-green-600 transition-all w-2/3 text-lg" onclick="submitOrder()" data-i18n="btn_submit_order" title="Submit Order" data-i18n-title="title_submit_order">
                     提交订单
                 </button>
             </div>
@@ -360,7 +360,7 @@
         }
 
         function toggleLanguage() {
-            const currentLang = localStorage.getItem('language') || 'zh';
+            const currentLang = localStorage.getItem('language') || 'en';
             const newLang = currentLang === 'zh' ? 'en' : 'zh';
             localStorage.setItem('language', newLang);
             updateContent(newLang);

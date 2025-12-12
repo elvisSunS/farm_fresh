@@ -256,8 +256,8 @@
                 { id: 16, name: 'Organic Spinach Iron Supplement Freshly Picked', price: 11.9, originalPrice: 15.9, image: 'https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1981200991263391762~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=s2bjqXfBaHWBrV4e%2BqOQH3SQ5HU%3D', tag: 'Organic', rating: 4.8, reviews: 156 },
                 { id: 17, name: 'Fresh Tomatoes Naturally Ripened Sweet & Sour', price: 13.9, originalPrice: 18.9, image: 'https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1979965458077057045~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=1Y2PiX0tX2MGZiafKTC%2FD%2BsVzNI%3D', tag: 'Fresh', rating: 4.6, reviews: 143 },
                 { id: 18, name: 'Organic Cucumbers Crisp & Refreshing No Pesticides', price: 10.9, originalPrice: 14.9, image: 'https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/2341605363753549826~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=YLBpORD1ca568g%2Fk5HnB9VojQQc%3D', tag: 'Organic', rating: 4.7, reviews: 167 },
-                { id: 19, name: '有机茄子 生态种植 口感软糯', price: 14.9, originalPrice: 19.9, image: 'https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1981926772013924353~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=7V%2FIMQJeJmIF0ovmJu8n88twDpw%3D', tag: '有机认证', rating: 4.5, reviews: 123 },
-                { id: 20, name: '新鲜土豆 沙糯口感 产地直发', price: 8.9, originalPrice: 12.9, image: 'https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1979965458077057045~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=1Y2PiX0tX2MGZiafKTC%2FD%2BsVzNI%3D', tag: '特惠', rating: 4.6, reviews: 189 }
+                { id: 19, name: 'Organic Eggplant Eco-grown Soft & Tender', price: 14.9, originalPrice: 19.9, image: 'https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1981926772013924353~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=7V%2FIMQJeJmIF0ovmJu8n88twDpw%3D', tag: 'Organic', rating: 4.5, reviews: 123 },
+                { id: 20, name: 'Fresh Potatoes Sandy & Waxy Direct from Origin', price: 8.9, originalPrice: 12.9, image: 'https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1979965458077057045~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=1Y2PiX0tX2MGZiafKTC%2FD%2BsVzNI%3D', tag: 'Special', rating: 4.6, reviews: 189 }
             ],
             'fruits': [
                 { id: 21, name: 'Xinjiang Fragrant Pears Crisp & Sweet Naturally Ripened', price: 29.9, originalPrice: 39.9, image: 'https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1010712646526697490~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780824683&x-signature=KVqocB7PKPbyRmede8iykH54QAk%3D', tag: 'Special', rating: 4.8, reviews: 203 },
@@ -346,7 +346,8 @@
                 nav_category: "Category",
                 nav_cart: "Cart",
                 nav_user: "Me",
-                btn_add_to_cart: "Add to cart"
+                btn_add_to_cart: "Add to cart",
+                msg_loading: "Loading..."
             },
             zh: {
                 placeholder_search: "搜索商品",
@@ -371,7 +372,8 @@
                 nav_category: "分类",
                 nav_cart: "购物车",
                 nav_user: "我的",
-                btn_add_to_cart: "添加到购物车"
+                btn_add_to_cart: "添加到购物车",
+                msg_loading: "加载中..."
             }
         };
 
@@ -391,6 +393,14 @@
                 const key = element.getAttribute('data-i18n-placeholder');
                 if (translations[lang][key]) {
                     element.placeholder = translations[lang][key];
+                }
+            });
+            
+            // Update titles
+            document.querySelectorAll('[data-i18n-title]').forEach(element => {
+                const key = element.getAttribute('data-i18n-title');
+                if (translations[lang][key]) {
+                    element.title = translations[lang][key];
                 }
             });
             
@@ -553,7 +563,7 @@
 
             // Show loading
             productList.style.opacity = '0.5';
-            loadMoreBtn.innerHTML = `<i class="fa fa-spinner fa-spin mr-1"></i> ${currentLang === 'en' ? 'Loading...' : '加载中...'}`;
+            loadMoreBtn.innerHTML = `<i class="fa fa-spinner fa-spin mr-1"></i> ${t.msg_loading}`;
             loadMoreBtn.disabled = true;
             
             // Simulate delay
@@ -637,7 +647,7 @@
             const currentLang = localStorage.getItem('language') || 'en';
             const t = translations[currentLang];
             
-            this.innerHTML = `<i class="fa fa-spinner fa-spin mr-1"></i> ${currentLang === 'en' ? 'Loading...' : '加载中...'}`;
+            this.innerHTML = `<i class="fa fa-spinner fa-spin mr-1"></i> ${t.msg_loading}`;
             
             setTimeout(() => {
                 this.innerHTML = `${t.btn_load_more} <i class="fa fa-angle-down ml-1"></i>`;
