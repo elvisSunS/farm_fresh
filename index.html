@@ -41,6 +41,19 @@
     </style>
 </head>
 <body class="bg-green-50 min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
+    <!-- Language Switcher -->
+    <div class="absolute top-4 right-4 z-50">
+        <div class="relative group">
+            <button class="bg-white/80 backdrop-blur-sm px-3 py-1.5 rounded-full shadow-sm hover:shadow-md transition-all text-sm font-medium text-neutral-600 flex items-center gap-2">
+                <i class="fa fa-globe"></i> <span id="current-lang-label">EN</span>
+            </button>
+            <div class="absolute right-0 mt-2 w-32 bg-white rounded-lg shadow-xl py-1 hidden group-hover:block border border-gray-100 transform origin-top-right transition-all">
+                <button onclick="setLanguage('en')" class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-primary transition-colors">English</button>
+                <button onclick="setLanguage('zh')" class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-primary transition-colors">中文</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Background Decoration -->
     <div class="absolute inset-0 bg-pattern z-0 pointer-events-none"></div>
     <div class="absolute top-[-10%] right-[-5%] w-64 h-64 bg-green-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob"></div>
@@ -50,10 +63,10 @@
     <div class="max-w-4xl w-full z-10">
         <div class="text-center mb-12">
             <h1 class="text-4xl md:text-5xl font-bold text-neutral-800 mb-4 tracking-tight">
-                <span class="text-primary">农鲜特供</span>
-                <span class="text-neutral-700">生态平台</span>
+                <span class="text-primary" data-i18n="main_title_1">农鲜特供</span>
+                <span class="text-neutral-700" data-i18n="main_title_2">生态平台</span>
             </h1>
-            <p class="text-neutral-500 text-lg">连接田间与餐桌，共享新鲜生活</p>
+            <p class="text-neutral-500 text-lg" data-i18n="subtitle">连接田间与餐桌，共享新鲜生活</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -63,10 +76,10 @@
                 <div class="w-16 h-16 rounded-2xl bg-green-100 text-green-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-sm">
                     <i class="fa fa-shopping-basket text-3xl"></i>
                 </div>
-                <h2 class="text-xl font-bold text-neutral-800 mb-2 relative">商城首页</h2>
-                <p class="text-neutral-500 text-sm relative px-4">优质农产品直供，新鲜到家，畅享绿色生活</p>
+                <h2 class="text-xl font-bold text-neutral-800 mb-2 relative" data-i18n="card_mall_title">商城首页</h2>
+                <p class="text-neutral-500 text-sm relative px-4" data-i18n="card_mall_desc">优质农产品直供，新鲜到家，畅享绿色生活</p>
                 <div class="mt-6 flex items-center text-primary font-medium text-sm opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all">
-                    进入商城 <i class="fa fa-arrow-right ml-2"></i>
+                    <span data-i18n="card_mall_btn">进入商城</span> <i class="fa fa-arrow-right ml-2"></i>
                 </div>
             </a>
 
@@ -76,10 +89,10 @@
                 <div class="w-16 h-16 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-sm">
                     <i class="fa fa-users text-3xl"></i>
                 </div>
-                <h2 class="text-xl font-bold text-neutral-800 mb-2 relative">团长端</h2>
-                <p class="text-neutral-500 text-sm relative px-4">社区团购管理，订单配送，轻松管理社群</p>
+                <h2 class="text-xl font-bold text-neutral-800 mb-2 relative" data-i18n="card_leader_title">团长端</h2>
+                <p class="text-neutral-500 text-sm relative px-4" data-i18n="card_leader_desc">社区团购管理，订单配送，轻松管理社群</p>
                 <div class="mt-6 flex items-center text-secondary font-medium text-sm opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all">
-                    进入工作台 <i class="fa fa-arrow-right ml-2"></i>
+                    <span data-i18n="card_leader_btn">进入工作台</span> <i class="fa fa-arrow-right ml-2"></i>
                 </div>
             </a>
 
@@ -89,16 +102,16 @@
                 <div class="w-16 h-16 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-sm">
                     <i class="fa fa-rocket text-3xl"></i>
                 </div>
-                <h2 class="text-xl font-bold text-neutral-800 mb-2 relative">平台运营端</h2>
-                <p class="text-neutral-500 text-sm relative px-4">活动策划，内容运营，订单处理中心</p>
+                <h2 class="text-xl font-bold text-neutral-800 mb-2 relative" data-i18n="card_op_title">平台运营端</h2>
+                <p class="text-neutral-500 text-sm relative px-4" data-i18n="card_op_desc">活动策划，内容运营，订单处理中心</p>
                 <div class="mt-6 flex items-center text-indigo-600 font-medium text-sm opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all">
-                    进入运营 <i class="fa fa-arrow-right ml-2"></i>
+                    <span data-i18n="card_op_btn">进入运营</span> <i class="fa fa-arrow-right ml-2"></i>
                 </div>
             </a>
         </div>
 
         <footer class="mt-16 text-center text-neutral-400 text-sm">
-            <p>&copy; 2025 Farm Fresh. All rights reserved.</p>
+            <p data-i18n="footer_copyright">&copy; 2025 Farm Fresh. All rights reserved.</p>
         </footer>
     </div>
 
@@ -119,5 +132,61 @@
             animation-delay: 4s;
         }
     </style>
+    <script>
+        const translations = {
+            en: {
+                main_title_1: "Farm Fresh",
+                main_title_2: "Ecosystem",
+                subtitle: "Connecting Fields to Tables, Sharing Fresh Life",
+                card_mall_title: "Mall Home",
+                card_mall_desc: "Quality produce direct supply, fresh to home, enjoy green life",
+                card_mall_btn: "Enter Mall",
+                card_leader_title: "Leader Portal",
+                card_leader_desc: "Community group buying management, order delivery, easy community management",
+                card_leader_btn: "Enter Workbench",
+                card_op_title: "Operation Portal",
+                card_op_desc: "Event planning, content operation, order processing center",
+                card_op_btn: "Enter Operation",
+                footer_copyright: "© 2025 Farm Fresh. All rights reserved."
+            },
+            zh: {
+                main_title_1: "农鲜特供",
+                main_title_2: "生态平台",
+                subtitle: "连接田间与餐桌，共享新鲜生活",
+                card_mall_title: "商城首页",
+                card_mall_desc: "优质农产品直供，新鲜到家，畅享绿色生活",
+                card_mall_btn: "进入商城",
+                card_leader_title: "团长端",
+                card_leader_desc: "社区团购管理，订单配送，轻松管理社群",
+                card_leader_btn: "进入工作台",
+                card_op_title: "平台运营端",
+                card_op_desc: "活动策划，内容运营，订单处理中心",
+                card_op_btn: "进入运营",
+                footer_copyright: "© 2025 农鲜特供. 保留所有权利."
+            }
+        };
+
+        function setLanguage(lang) {
+            const elements = document.querySelectorAll('[data-i18n]');
+            elements.forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+            document.getElementById('current-lang-label').textContent = lang === 'en' ? 'EN' : '中文';
+            document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+            document.title = lang === 'en' ? 'Farm Fresh - Role Selection' : '农鲜特供 - 角色选择';
+            
+            // Save preference
+            localStorage.setItem('preferred_language', lang);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('preferred_language') || 'en';
+            setLanguage(savedLang);
+        });
+    </script>
 </body>
 </html>

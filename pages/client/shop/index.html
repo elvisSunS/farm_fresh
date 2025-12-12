@@ -26,10 +26,11 @@
             <button onclick="window.history.back()" class="text-white mr-4" title="返回">
                 <i class="fa fa-arrow-left text-lg"></i>
             </button>
-            <h1 class="text-lg font-bold flex-1 text-center text-white">新平县高山果园</h1>
+            <h1 class="text-lg font-bold flex-1 text-center text-white" data-i18n="shop_name">新平县高山果园</h1>
             <div class="flex items-center space-x-4 text-white">
-                <button title="分享"><i class="fa fa-share-alt text-lg"></i></button>
-                <button title="更多"><i class="fa fa-ellipsis-h text-lg"></i></button>
+                <button onclick="toggleLanguage()" class="font-bold text-sm bg-white/20 px-2 py-0.5 rounded" id="lang-toggle" title="Switch Language">EN</button>
+                <button title="分享" data-i18n-title="btn_share"><i class="fa fa-share-alt text-lg"></i></button>
+                <button title="更多" data-i18n-title="btn_more"><i class="fa fa-ellipsis-h text-lg"></i></button>
             </div>
         </div>
     </header>
@@ -40,43 +41,43 @@
             <div class="flex items-center">
                 <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1824127835362557967~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821261&x-signature=SDYaLgRKEb077qTJXSSllPZG5oY%3D" alt="店铺头像" class="w-16 h-16 rounded-full border-2 border-primary">
                 <div class="ml-3 flex-1">
-                    <h2 class="text-lg font-bold">新平县高山果园</h2>
+                    <h2 class="text-lg font-bold" data-i18n="shop_name">新平县高山果园</h2>
                     <div class="flex items-center text-xs text-neutral-500 mt-1">
-                        <span class="bg-primary/10 text-primary px-2 py-0.5 rounded mr-2">有机认证</span>
-                        <span>粉丝 1.2w</span>
+                        <span class="bg-primary/10 text-primary px-2 py-0.5 rounded mr-2" data-i18n="tag_organic">有机认证</span>
+                        <span data-i18n="fans_count">粉丝 1.2w</span>
                     </div>
                 </div>
-                <button class="bg-primary text-white text-sm px-4 py-1.5 rounded-full">关注</button>
+                <button class="bg-primary text-white text-sm px-4 py-1.5 rounded-full" data-i18n="btn_follow">关注</button>
             </div>
             
             <div class="flex justify-around mt-4 text-center border-t border-neutral-100 pt-4">
                 <div>
                     <div class="font-bold text-lg">128</div>
-                    <div class="text-xs text-neutral-500">全部商品</div>
+                    <div class="text-xs text-neutral-500" data-i18n="stat_products">全部商品</div>
                 </div>
                 <div>
                     <div class="font-bold text-lg">4.9</div>
-                    <div class="text-xs text-neutral-500">店铺评分</div>
+                    <div class="text-xs text-neutral-500" data-i18n="stat_rating">店铺评分</div>
                 </div>
                 <div>
                     <div class="font-bold text-lg">365</div>
-                    <div class="text-xs text-neutral-500">成立天数</div>
+                    <div class="text-xs text-neutral-500" data-i18n="stat_days">成立天数</div>
                 </div>
             </div>
         </div>
 
         <!-- 商品列表 -->
         <div class="container mx-auto px-4 mt-4">
-            <h3 class="font-bold mb-3">热销推荐</h3>
+            <h3 class="font-bold mb-3" data-i18n="section_hot">热销推荐</h3>
             <div class="grid grid-cols-2 gap-3">
                 <!-- 商品1 -->
                 <a href="../products/detail.html" class="bg-white rounded-lg overflow-hidden shadow-sm">
                     <img src="https://p11-doubao-search-sign.byteimg.com/labis/image/f46a31d94aad051840dceffc6dba1a30~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=4NZj4gkEbh95C1lFJHmAuvqpIRQ%3D" alt="云南冰糖橙" class="w-full h-40 object-cover">
                     <div class="p-2">
-                        <h4 class="text-sm font-medium line-clamp-2 h-10">云南高山冰糖橙 新鲜采摘 无农药种植</h4>
+                        <h4 class="text-sm font-medium line-clamp-2 h-10" data-i18n="prod_orange_title">云南高山冰糖橙 新鲜采摘 无农药种植</h4>
                         <div class="flex justify-between items-center mt-2">
                             <span class="text-secondary font-bold text-base">¥19.9</span>
-                            <span class="text-xs text-neutral-400">已售1.2万</span>
+                            <span class="text-xs text-neutral-400" data-i18n="sold_count_1">已售1.2万</span>
                         </div>
                     </div>
                 </a>
@@ -85,15 +86,92 @@
                 <a href="#" class="bg-white rounded-lg overflow-hidden shadow-sm">
                     <img src="https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1981926772013924353~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=REUu%2BSJhIOib0pBmxbsc3ILWk7g%3D" alt="有机蔬菜组合" class="w-full h-40 object-cover">
                     <div class="p-2">
-                        <h4 class="text-sm font-medium line-clamp-2 h-10">有机蔬菜组合 当季新鲜 5种蔬菜混装</h4>
+                        <h4 class="text-sm font-medium line-clamp-2 h-10" data-i18n="prod_veg_title">有机蔬菜组合 当季新鲜 5种蔬菜混装</h4>
                         <div class="flex justify-between items-center mt-2">
                             <span class="text-secondary font-bold text-base">¥29.9</span>
-                            <span class="text-xs text-neutral-400">已售1.8万</span>
+                            <span class="text-xs text-neutral-400" data-i18n="sold_count_2">已售1.8万</span>
                         </div>
                     </div>
                 </a>
             </div>
         </div>
     </main>
+
+    <script>
+        const translations = {
+            'en': {
+                'page_title': 'Shop Details - Farm Fresh',
+                'shop_name': 'Xinping Alpine Orchard',
+                'tag_organic': 'Organic Certified',
+                'fans_count': 'Fans 12k',
+                'btn_follow': 'Follow',
+                'stat_products': 'Products',
+                'stat_rating': 'Rating',
+                'stat_days': 'Days Open',
+                'section_hot': 'Hot Recommendations',
+                'prod_orange_title': 'Yunnan Alpine Sugar Orange Freshly Picked',
+                'sold_count_1': 'Sold 12k',
+                'prod_veg_title': 'Organic Vegetable Combo Seasonal Fresh',
+                'sold_count_2': 'Sold 18k',
+                'btn_share': 'Share',
+                'btn_more': 'More'
+            },
+            'zh': {
+                'page_title': '店铺详情 - 农鲜优选',
+                'shop_name': '新平县高山果园',
+                'tag_organic': '有机认证',
+                'fans_count': '粉丝 1.2w',
+                'btn_follow': '关注',
+                'stat_products': '全部商品',
+                'stat_rating': '店铺评分',
+                'stat_days': '成立天数',
+                'section_hot': '热销推荐',
+                'prod_orange_title': '云南高山冰糖橙 新鲜采摘 无农药种植',
+                'sold_count_1': '已售1.2万',
+                'prod_veg_title': '有机蔬菜组合 当季新鲜 5种蔬菜混装',
+                'sold_count_2': '已售1.8万',
+                'btn_share': '分享',
+                'btn_more': '更多'
+            }
+        };
+
+        function setLanguage(lang) {
+            const elements = document.querySelectorAll('[data-i18n]');
+            elements.forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+            
+            const titleElements = document.querySelectorAll('[data-i18n-title]');
+            titleElements.forEach(el => {
+                const key = el.getAttribute('data-i18n-title');
+                if (translations[lang] && translations[lang][key]) {
+                    el.title = translations[lang][key];
+                }
+            });
+
+            document.title = translations[lang]['page_title'];
+            document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+            localStorage.setItem('preferred_language', lang);
+            
+            const langBtn = document.getElementById('lang-toggle');
+            if(langBtn) {
+                langBtn.textContent = lang === 'en' ? 'EN' : '中文';
+            }
+        }
+
+        function toggleLanguage() {
+            const currentLang = localStorage.getItem('preferred_language') || 'en';
+            const newLang = currentLang === 'en' ? 'zh' : 'en';
+            setLanguage(newLang);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('preferred_language') || 'en';
+            setLanguage(savedLang);
+        });
+    </script>
 </body>
 </html>

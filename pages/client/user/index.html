@@ -67,8 +67,11 @@
     <!-- 顶部导航栏 -->
     <header class="bg-gradient-to-r from-[#22c55e] to-[#16a34a] sticky top-0 z-50 shadow-sm">
         <div class="container mx-auto px-4 py-3 flex items-center justify-between">
-            <h1 class="text-lg font-bold text-white">个人中心</h1>
+            <h1 class="text-lg font-bold text-white" data-i18n="title_user_center">个人中心</h1>
             <div class="flex items-center space-x-4">
+                <button onclick="toggleLanguage()" class="h-8 px-2 flex items-center justify-center rounded-full bg-black/20 text-white backdrop-blur-sm font-bold text-xs" id="lang-toggle">
+                    EN
+                </button>
                 <a href="#" class="text-white">
                     <i class="fa fa-cog text-lg"></i>
                 </a>
@@ -87,10 +90,10 @@
                 <div class="flex items-center">
                     <img src="https://p3-doubao-search-sign.byteimg.com/labis/4013c57f70c40b320c5f07431351612c~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821261&x-signature=8v2yU8b6q7p1m5n9r0t2e3w6z5c4x7a8s9d0f1g2h3j4k5l6~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821261&x-signature=8v2yU8b6q7p1m5n9r0t2e3w6z5c4x7a8s9d0f1g2h3j4k5l6" alt="用户头像" class="w-16 h-16 rounded-full border-2 border-white">
                     <div class="ml-4">
-                        <h2 class="text-lg font-bold">张小鲜</h2>
-                        <p class="text-sm text-white/80">普通会员 | 积分: 235</p>
+                        <h2 class="text-lg font-bold" data-i18n="user_name">张小鲜</h2>
+                        <p class="text-sm text-white/80" data-i18n="user_level_score">普通会员 | 积分: 235</p>
                     </div>
-                    <button class="ml-auto bg-white/20 text-white px-4 py-1 rounded-full text-sm">
+                    <button class="ml-auto bg-white/20 text-white px-4 py-1 rounded-full text-sm" data-i18n="btn_edit_profile">
                         编辑资料
                     </button>
                 </div>
@@ -101,9 +104,9 @@
         <section class="bg-white mt-2 p-4">
             <div class="container mx-auto">
                 <div class="flex justify-between items-center mb-4">
-                    <h2 class="text-base font-bold">我的订单</h2>
+                    <h2 class="text-base font-bold" data-i18n="title_my_orders">我的订单</h2>
                     <a href="#" class="text-sm text-neutral-500 flex items-center">
-                        全部订单
+                        <span data-i18n="btn_all_orders">全部订单</span>
                         <i class="fa fa-angle-right ml-1"></i>
                     </a>
                 </div>
@@ -112,27 +115,27 @@
                         <div class="w-10 h-10 rounded-full bg-red-50 flex items-center justify-center mb-1">
                             <i class="fa fa-shopping-bag text-red-500"></i>
                         </div>
-                        <span class="text-xs text-neutral-600">待付款</span>
+                        <span class="text-xs text-neutral-600" data-i18n="status_pending_pay">待付款</span>
                         <span class="absolute -mt-8 -mr-2 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">2</span>
                     </a>
                     <a href="#" class="stat-card flex flex-col items-center">
                         <div class="w-10 h-10 rounded-full bg-orange-50 flex items-center justify-center mb-1">
                             <i class="fa fa-truck text-orange-500"></i>
                         </div>
-                        <span class="text-xs text-neutral-600">待发货</span>
+                        <span class="text-xs text-neutral-600" data-i18n="status_pending_ship">待发货</span>
                     </a>
                     <a href="#" class="stat-card flex flex-col items-center relative">
                         <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center mb-1">
                             <i class="fa fa-truck text-blue-500"></i>
                         </div>
-                        <span class="text-xs text-neutral-600">待收货</span>
+                        <span class="text-xs text-neutral-600" data-i18n="status_pending_receive">待收货</span>
                         <span class="absolute -mt-8 -mr-2 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">1</span>
                     </a>
                     <a href="#" class="stat-card flex flex-col items-center">
                         <div class="w-10 h-10 rounded-full bg-green-50 flex items-center justify-center mb-1">
                             <i class="fa fa-comment text-green-500"></i>
                         </div>
-                        <span class="text-xs text-neutral-600">待评价</span>
+                        <span class="text-xs text-neutral-600" data-i18n="status_pending_review">待评价</span>
                     </a>
                 </div>
             </div>
@@ -148,7 +151,7 @@
                             <div class="w-8 h-8 rounded-full bg-purple-50 flex items-center justify-center mr-3">
                                 <i class="fa fa-heart text-purple-500"></i>
                             </div>
-                            <span class="text-neutral-700">我的收藏</span>
+                            <span class="text-neutral-700" data-i18n="menu_favorites">我的收藏</span>
                         </div>
                         <i class="fa fa-angle-right text-neutral-400"></i>
                     </a>
@@ -157,7 +160,7 @@
                             <div class="w-8 h-8 rounded-full bg-yellow-50 flex items-center justify-center mr-3">
                                 <i class="fa fa-map-marker text-yellow-500"></i>
                             </div>
-                            <span class="text-neutral-700">收货地址</span>
+                            <span class="text-neutral-700" data-i18n="menu_address">收货地址</span>
                         </div>
                         <i class="fa fa-angle-right text-neutral-400"></i>
                     </a>
@@ -166,10 +169,10 @@
                             <div class="w-8 h-8 rounded-full bg-red-50 flex items-center justify-center mr-3">
                                 <i class="fa fa-ticket text-red-500"></i>
                             </div>
-                            <span class="text-neutral-700">优惠券</span>
+                            <span class="text-neutral-700" data-i18n="menu_coupons">优惠券</span>
                         </div>
                         <div class="flex items-center">
-                            <span class="text-xs text-red-500 mr-2">3张可用</span>
+                            <span class="text-xs text-red-500 mr-2" data-i18n="coupon_available">3张可用</span>
                             <i class="fa fa-angle-right text-neutral-400"></i>
                         </div>
                     </a>
@@ -182,7 +185,7 @@
                             <div class="w-8 h-8 rounded-full bg-green-50 flex items-center justify-center mr-3">
                                 <i class="fa fa-leaf text-green-500"></i>
                             </div>
-                            <span class="text-neutral-700">溯源查询</span>
+                            <span class="text-neutral-700" data-i18n="menu_trace">溯源查询</span>
                         </div>
                         <i class="fa fa-angle-right text-neutral-400"></i>
                     </a>
@@ -191,7 +194,7 @@
                             <div class="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center mr-3">
                                 <i class="fa fa-headphones text-blue-500"></i>
                             </div>
-                            <span class="text-neutral-700">客服中心</span>
+                            <span class="text-neutral-700" data-i18n="menu_service">客服中心</span>
                         </div>
                         <i class="fa fa-angle-right text-neutral-400"></i>
                     </a>
@@ -200,7 +203,7 @@
                             <div class="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center mr-3">
                                 <i class="fa fa-question-circle text-gray-500"></i>
                             </div>
-                            <span class="text-neutral-700">常见问题</span>
+                            <span class="text-neutral-700" data-i18n="menu_faq">常见问题</span>
                         </div>
                         <i class="fa fa-angle-right text-neutral-400"></i>
                     </a>
@@ -212,7 +215,7 @@
                         <div class="w-8 h-8 rounded-full bg-indigo-50 flex items-center justify-center mr-3">
                             <i class="fa fa-briefcase text-indigo-500"></i>
                         </div>
-                        <span class="text-neutral-700">商家管理</span>
+                        <span class="text-neutral-700" data-i18n="menu_manager">商家管理</span>
                     </div>
                     <i class="fa fa-angle-right text-neutral-400"></i>
                 </a>
@@ -221,10 +224,10 @@
                         <div class="w-8 h-8 rounded-full bg-pink-50 flex items-center justify-center mr-3">
                             <i class="fa fa-user-plus text-pink-500"></i>
                         </div>
-                        <span class="text-neutral-700">成为团长</span>
+                        <span class="text-neutral-700" data-i18n="menu_leader">成为团长</span>
                     </div>
                     <div class="flex items-center">
-                        <span class="text-xs text-green-500 mr-2">立即申请</span>
+                        <span class="text-xs text-green-500 mr-2" data-i18n="apply_now">立即申请</span>
                         <i class="fa fa-angle-right text-neutral-400"></i>
                     </div>
                 </a>
@@ -233,7 +236,7 @@
         
         <!-- 退出登录 -->
         <section class="mt-4 px-4">
-            <button class="w-full bg-white text-neutral-600 py-3 rounded-lg font-medium">
+            <button class="w-full bg-white text-neutral-600 py-3 rounded-lg font-medium" data-i18n="btn_logout">
                 退出登录
             </button>
         </section>
@@ -245,19 +248,19 @@
             <div class="flex justify-around">
             <a href="../../../index.html" class="flex flex-col items-center py-2 text-neutral-500">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
-                <span class="text-xs mt-1">首页</span>
+                <span class="text-xs mt-1" data-i18n="nav_home">首页</span>
             </a>
             <a href="../products/category.html" class="flex flex-col items-center py-2 text-neutral-500">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
-                <span class="text-xs mt-1">分类</span>
+                <span class="text-xs mt-1" data-i18n="nav_category">分类</span>
             </a>
             <a href="../cart/index.html" class="flex flex-col items-center py-2 text-neutral-500">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
-                <span class="text-xs mt-1">购物车</span>
+                <span class="text-xs mt-1" data-i18n="nav_cart">购物车</span>
             </a>
             <a href="#" class="flex flex-col items-center py-2 text-primary">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
-                <span class="text-xs mt-1">我的</span>
+                <span class="text-xs mt-1" data-i18n="nav_user">我的</span>
             </a>
         </div>
         </div>
@@ -347,6 +350,95 @@
                 alert('已退出登录');
                 // 这里可以添加跳转到登录页面的逻辑
             }
+        });
+    </script>
+    <script>
+        const translations = {
+            zh: {
+                title_user_center: "个人中心",
+                user_name: "张小鲜",
+                user_level_score: "普通会员 | 积分: 235",
+                btn_edit_profile: "编辑资料",
+                title_my_orders: "我的订单",
+                btn_all_orders: "全部订单",
+                status_pending_pay: "待付款",
+                status_pending_ship: "待发货",
+                status_pending_receive: "待收货",
+                status_pending_review: "待评价",
+                menu_favorites: "我的收藏",
+                menu_address: "收货地址",
+                menu_coupons: "优惠券",
+                coupon_available: "3张可用",
+                menu_trace: "溯源查询",
+                menu_service: "客服中心",
+                menu_faq: "常见问题",
+                menu_manager: "商家管理",
+                menu_leader: "成为团长",
+                apply_now: "立即申请",
+                btn_logout: "退出登录",
+                nav_home: "首页",
+                nav_category: "分类",
+                nav_cart: "购物车",
+                nav_user: "我的"
+            },
+            en: {
+                title_user_center: "User Center",
+                user_name: "Zhang Xiaoxian",
+                user_level_score: "Member | Points: 235",
+                btn_edit_profile: "Edit Profile",
+                title_my_orders: "My Orders",
+                btn_all_orders: "All Orders",
+                status_pending_pay: "Unpaid",
+                status_pending_ship: "Unshipped",
+                status_pending_receive: "Receiving",
+                status_pending_review: "Review",
+                menu_favorites: "Favorites",
+                menu_address: "Addresses",
+                menu_coupons: "Coupons",
+                coupon_available: "3 Available",
+                menu_trace: "Traceability",
+                menu_service: "Service",
+                menu_faq: "FAQ",
+                menu_manager: "Merchant",
+                menu_leader: "Become Leader",
+                apply_now: "Apply Now",
+                btn_logout: "Logout",
+                nav_home: "Home",
+                nav_category: "Category",
+                nav_cart: "Cart",
+                nav_user: "Me"
+            }
+        };
+
+        function updateContent(lang) {
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+            
+            // Update html lang attribute
+            document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+            
+            // Update toggle button text
+            const toggleBtn = document.getElementById('lang-toggle');
+            if (toggleBtn) {
+                toggleBtn.textContent = lang === 'zh' ? 'EN' : '中';
+            }
+        }
+
+        function toggleLanguage() {
+            const currentLang = localStorage.getItem('language') || 'zh';
+            const newLang = currentLang === 'zh' ? 'en' : 'zh';
+            localStorage.setItem('language', newLang);
+            updateContent(newLang);
+        }
+
+        // Initialize language
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('language') || 'zh';
+            updateContent(savedLang);
         });
     </script>
 </body>

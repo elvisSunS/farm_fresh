@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>平台数据看板 - 农鲜直供</title>
+    <title data-i18n="platform_dashboard_title">平台数据看板 - 农鲜直供</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome -->
@@ -43,10 +43,10 @@
         <aside class="w-64 bg-white shadow-md hidden md:block z-10">
             <div class="p-4 border-b border-neutral-200">
                 <div class="flex items-center">
-                    <img src="https://p11-doubao-search-sign.byteimg.com/labis/eaf84bf2520e967e6d4db590818bd958~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=8DLZ5%2BoAwhkHNcG0fc9zE0pgRGc%3D" alt="农鲜直供" class="h-8 w-8 rounded-full">
-                    <h1 class="ml-2 text-lg font-bold text-primary">农鲜直供平台</h1>
+                    <img src="https://p11-doubao-search-sign.byteimg.com/labis/eaf84bf2520e967e6d4db590818bd958~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=8DLZ5%2BoAwhkHNcG0fc9zE0pgRGc%3D" alt="Farm Fresh" data-i18n-alt="alt_platform_logo" class="h-8 w-8 rounded-full">
+                    <h1 class="ml-2 text-lg font-bold text-primary" data-i18n="platform_name">农鲜直供平台</h1>
                 </div>
-                <p class="text-xs text-neutral-500 mt-1">数据决策中心</p>
+                <p class="text-xs text-neutral-500 mt-1" data-i18n="data_decision_center">数据决策中心</p>
             </div>
             
             <nav class="mt-4">
@@ -54,19 +54,19 @@
                     <li>
                         <a href="#" class="flex items-center px-4 py-3 bg-green-50 text-primary border-r-4 border-primary">
                             <i class="fa fa-bar-chart w-6 text-center"></i>
-                            <span class="ml-2">数据看板</span>
+                            <span class="ml-2" data-i18n="nav_dashboard">数据看板</span>
                         </a>
                     </li>
                     <li>
                         <a href="#" class="flex items-center px-4 py-3 text-neutral-600 hover:bg-neutral-50">
                             <i class="fa fa-truck w-6 text-center"></i>
-                            <span class="ml-2">供应链管理</span>
+                            <span class="ml-2" data-i18n="nav_supply_chain">供应链管理</span>
                         </a>
                     </li>
                     <li>
                         <a href="#" class="flex items-center px-4 py-3 text-neutral-600 hover:bg-neutral-50">
                             <i class="fa fa-video-camera w-6 text-center"></i>
-                            <span class="ml-2">直播监控</span>
+                            <span class="ml-2" data-i18n="nav_live_monitor">直播监控</span>
                         </a>
                     </li>
                 </ul>
@@ -78,9 +78,12 @@
             <!-- 顶部栏 -->
             <header class="bg-white shadow-sm z-10">
                 <div class="container mx-auto px-4 py-3 flex justify-between items-center">
-                    <h2 class="text-xl font-bold text-neutral-800">全平台数据概览</h2>
+                    <h2 class="text-xl font-bold text-neutral-800" data-i18n="platform_overview_title">全平台数据概览</h2>
                     <div class="flex items-center space-x-4">
-                        <span class="text-sm text-neutral-500">数据更新时间: 2023-12-10 16:30</span>
+                        <span class="text-sm text-neutral-500"><span data-i18n="data_update_time_prefix">数据更新时间: </span>2023-12-10 16:30</span>
+                        <button onclick="toggleLanguage()" class="px-3 py-1 bg-neutral-100 rounded text-sm font-bold text-neutral-600 hover:bg-neutral-200 transition-colors" id="lang-toggle">
+                            EN
+                        </button>
                         <div class="w-8 h-8 bg-neutral-200 rounded-full flex items-center justify-center">
                             <i class="fa fa-user text-neutral-500"></i>
                         </div>
@@ -93,24 +96,24 @@
                 <!-- 关键指标卡片 -->
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
                     <div class="bg-white p-4 rounded-lg shadow-sm">
-                        <h3 class="text-sm text-neutral-500">今日总交易额 (GMV)</h3>
+                        <h3 class="text-sm text-neutral-500" data-i18n="card_gmv_title">今日总交易额 (GMV)</h3>
                         <p class="text-2xl font-bold text-neutral-800 mt-1">¥128,450</p>
-                        <p class="text-xs text-green-500 mt-1"><i class="fa fa-arrow-up"></i> 15.2% 较昨日</p>
+                        <p class="text-xs text-green-500 mt-1"><i class="fa fa-arrow-up"></i> 15.2% <span data-i18n="vs_yesterday">较昨日</span></p>
                     </div>
                     <div class="bg-white p-4 rounded-lg shadow-sm">
-                        <h3 class="text-sm text-neutral-500">今日活跃团长</h3>
+                        <h3 class="text-sm text-neutral-500" data-i18n="card_active_leaders_title">今日活跃团长</h3>
                         <p class="text-2xl font-bold text-neutral-800 mt-1">342</p>
-                        <p class="text-xs text-green-500 mt-1"><i class="fa fa-arrow-up"></i> 5.8% 较昨日</p>
+                        <p class="text-xs text-green-500 mt-1"><i class="fa fa-arrow-up"></i> 5.8% <span data-i18n="vs_yesterday">较昨日</span></p>
                     </div>
                     <div class="bg-white p-4 rounded-lg shadow-sm">
-                        <h3 class="text-sm text-neutral-500">直播间实时观看</h3>
+                        <h3 class="text-sm text-neutral-500" data-i18n="card_live_viewers_title">直播间实时观看</h3>
                         <p class="text-2xl font-bold text-neutral-800 mt-1">12,504</p>
-                        <p class="text-xs text-red-500 mt-1"><i class="fa fa-fire"></i> 火热进行中</p>
+                        <p class="text-xs text-red-500 mt-1"><i class="fa fa-fire"></i> <span data-i18n="live_status_hot">火热进行中</span></p>
                     </div>
                     <div class="bg-white p-4 rounded-lg shadow-sm">
-                        <h3 class="text-sm text-neutral-500">待发货订单</h3>
+                        <h3 class="text-sm text-neutral-500" data-i18n="card_pending_orders_title">待发货订单</h3>
                         <p class="text-2xl font-bold text-neutral-800 mt-1">1,205</p>
-                        <p class="text-xs text-blue-500 mt-1">需尽快处理</p>
+                        <p class="text-xs text-blue-500 mt-1" data-i18n="action_needed_asap">需尽快处理</p>
                     </div>
                 </div>
                 
@@ -118,27 +121,27 @@
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     <!-- 社区购买偏好 -->
                     <div class="bg-white p-6 rounded-lg shadow-sm">
-                        <h3 class="font-bold text-lg mb-4 text-neutral-800">各社区品类购买偏好</h3>
+                        <h3 class="font-bold text-lg mb-4 text-neutral-800" data-i18n="chart_category_pref_title">各社区品类购买偏好</h3>
                         <div class="h-64">
                             <canvas id="categoryChart"></canvas>
                         </div>
-                        <p class="text-xs text-neutral-500 mt-3 text-center">数据说明：基于近30天阳光小区、幸福里等核心社区的订单数据分析</p>
+                        <p class="text-xs text-neutral-500 mt-3 text-center" data-i18n="chart_category_pref_desc">数据说明：基于近30天阳光小区、幸福里等核心社区的订单数据分析</p>
                     </div>
                     
                     <!-- 每日下单高峰 -->
                     <div class="bg-white p-6 rounded-lg shadow-sm">
-                        <h3 class="font-bold text-lg mb-4 text-neutral-800">用户下单时间分布</h3>
+                        <h3 class="font-bold text-lg mb-4 text-neutral-800" data-i18n="chart_order_time_title">用户下单时间分布</h3>
                         <div class="h-64">
                             <canvas id="timeChart"></canvas>
                         </div>
-                        <p class="text-xs text-neutral-500 mt-3 text-center">数据说明：用于指导团长社群推送的最佳时间点</p>
+                        <p class="text-xs text-neutral-500 mt-3 text-center" data-i18n="chart_order_time_desc">数据说明：用于指导团长社群推送的最佳时间点</p>
                     </div>
                 </div>
                 
                 <div class="grid grid-cols-1 gap-6 mt-6">
                      <!-- 直播转化漏斗 -->
                      <div class="bg-white p-6 rounded-lg shadow-sm">
-                        <h3 class="font-bold text-lg mb-4 text-neutral-800">直播带货转化漏斗</h3>
+                        <h3 class="font-bold text-lg mb-4 text-neutral-800" data-i18n="chart_live_funnel_title">直播带货转化漏斗</h3>
                         <div class="h-64 w-full flex justify-center">
                             <canvas id="funnelChart"></canvas>
                         </div>
@@ -149,97 +152,239 @@
     </div>
 
     <script>
-        // 1. 各社区品类购买偏好 (雷达图)
-        const ctxCategory = document.getElementById('categoryChart').getContext('2d');
-        new Chart(ctxCategory, {
-            type: 'radar',
-            data: {
-                labels: ['蔬菜', '水果', '肉禽', '蛋奶', '零食', '粮油'],
-                datasets: [{
-                    label: '阳光小区',
-                    data: [85, 70, 60, 90, 40, 50],
-                    fill: true,
-                    backgroundColor: 'rgba(34, 197, 94, 0.2)',
-                    borderColor: '#22c55e',
-                    pointBackgroundColor: '#22c55e',
-                    pointBorderColor: '#fff',
-                    pointHoverBackgroundColor: '#fff',
-                    pointHoverBorderColor: '#22c55e'
-                }, {
-                    label: '幸福里',
-                    data: [50, 80, 85, 60, 75, 40],
-                    fill: true,
-                    backgroundColor: 'rgba(249, 115, 22, 0.2)',
-                    borderColor: '#f97316',
-                    pointBackgroundColor: '#f97316',
-                    pointBorderColor: '#fff',
-                    pointHoverBackgroundColor: '#fff',
-                    pointHoverBorderColor: '#f97316'
-                }]
+        const translations = {
+            zh: {
+                platform_dashboard_title: "平台数据看板 - 农鲜直供",
+                platform_name: "农鲜直供平台",
+                alt_platform_logo: "农鲜直供",
+                data_decision_center: "数据决策中心",
+                nav_dashboard: "数据看板",
+                nav_supply_chain: "供应链管理",
+                nav_live_monitor: "直播监控",
+                platform_overview_title: "全平台数据概览",
+                data_update_time_prefix: "数据更新时间: ",
+                card_gmv_title: "今日总交易额 (GMV)",
+                vs_yesterday: "较昨日",
+                card_active_leaders_title: "今日活跃团长",
+                card_live_viewers_title: "直播间实时观看",
+                live_status_hot: "火热进行中",
+                card_pending_orders_title: "待发货订单",
+                action_needed_asap: "需尽快处理",
+                chart_category_pref_title: "各社区品类购买偏好",
+                chart_category_pref_desc: "数据说明：基于近30天阳光小区、幸福里等核心社区的订单数据分析",
+                chart_order_time_title: "用户下单时间分布",
+                chart_order_time_desc: "数据说明：用于指导团长社群推送的最佳时间点",
+                chart_live_funnel_title: "直播带货转化漏斗",
+                
+                // Chart Labels
+                category_vegetables: "蔬菜",
+                category_fruits: "水果",
+                category_meat: "肉禽",
+                category_dairy: "蛋奶",
+                category_snacks: "零食",
+                category_oil: "粮油",
+                community_sunshine: "阳光小区",
+                community_happiness: "幸福里",
+                chart_orders_label: "订单量",
+                funnel_exposure: "曝光人数",
+                funnel_click: "点击进入",
+                funnel_view: "商品浏览",
+                funnel_cart: "加入购物车",
+                funnel_pay: "支付成功",
+                chart_conversion_label: "转化人数"
             },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                elements: {
-                    line: { borderWidth: 3 }
-                }
-            }
-        });
+            en: {
+                platform_dashboard_title: "Platform Dashboard - Farm Fresh",
+                platform_name: "Farm Fresh Platform",
+                alt_platform_logo: "Farm Fresh",
+                data_decision_center: "Data Decision Center",
+                nav_dashboard: "Dashboard",
+                nav_supply_chain: "Supply Chain",
+                nav_live_monitor: "Live Monitor",
+                platform_overview_title: "Platform Overview",
+                data_update_time_prefix: "Updated: ",
+                card_gmv_title: "Today's GMV",
+                vs_yesterday: "vs Yesterday",
+                card_active_leaders_title: "Active Leaders",
+                card_live_viewers_title: "Live Viewers",
+                live_status_hot: "Live Now",
+                card_pending_orders_title: "Pending Orders",
+                action_needed_asap: "Action Needed",
+                chart_category_pref_title: "Community Category Preference",
+                chart_category_pref_desc: "Based on last 30 days data from core communities",
+                chart_order_time_title: "Order Time Distribution",
+                chart_order_time_desc: "Best time for leader community promotion",
+                chart_live_funnel_title: "Live Streaming Funnel",
 
-        // 2. 用户下单时间分布 (折线图)
-        const ctxTime = document.getElementById('timeChart').getContext('2d');
-        new Chart(ctxTime, {
-            type: 'line',
-            data: {
-                labels: ['6:00', '9:00', '12:00', '15:00', '18:00', '21:00', '24:00'],
-                datasets: [{
-                    label: '订单量',
-                    data: [120, 350, 480, 200, 850, 600, 150],
-                    fill: true,
-                    backgroundColor: 'rgba(59, 130, 246, 0.1)',
-                    borderColor: '#3b82f6',
-                    tension: 0.4
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: { display: false }
+                // Chart Labels
+                category_vegetables: "Vegetables",
+                category_fruits: "Fruits",
+                category_meat: "Meat",
+                category_dairy: "Dairy",
+                category_snacks: "Snacks",
+                category_oil: "Oil",
+                community_sunshine: "Sunshine Community",
+                community_happiness: "Happiness Community",
+                chart_orders_label: "Orders",
+                funnel_exposure: "Exposure",
+                funnel_click: "Click",
+                funnel_view: "View",
+                funnel_cart: "Add to Cart",
+                funnel_pay: "Payment",
+                chart_conversion_label: "Conversions"
+            }
+        };
+
+        let categoryChart, timeChart, funnelChart;
+
+        function setLanguage(lang) {
+            const t = translations[lang];
+            
+            // Text Content
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t[key]) el.textContent = t[key];
+            });
+
+            // Alt Text
+            document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+                const key = el.getAttribute('data-i18n-alt');
+                if (t[key]) el.alt = t[key];
+            });
+
+            // Update Lang Toggle Button
+            document.getElementById('lang-toggle').textContent = lang === 'en' ? '中文' : 'EN';
+            document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+            localStorage.setItem('preferred_language', lang);
+
+            // Update Charts
+            if (categoryChart) {
+                categoryChart.data.labels = [
+                    t.category_vegetables, t.category_fruits, t.category_meat, 
+                    t.category_dairy, t.category_snacks, t.category_oil
+                ];
+                categoryChart.data.datasets[0].label = t.community_sunshine;
+                categoryChart.data.datasets[1].label = t.community_happiness;
+                categoryChart.update();
+            }
+
+            if (timeChart) {
+                timeChart.data.datasets[0].label = t.chart_orders_label;
+                timeChart.update();
+            }
+
+            if (funnelChart) {
+                funnelChart.data.labels = [
+                    t.funnel_exposure, t.funnel_click, t.funnel_view, 
+                    t.funnel_cart, t.funnel_pay
+                ];
+                funnelChart.data.datasets[0].label = t.chart_conversion_label;
+                funnelChart.update();
+            }
+        }
+
+        function toggleLanguage() {
+            const current = localStorage.getItem('preferred_language') || 'zh';
+            setLanguage(current === 'zh' ? 'en' : 'zh');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. 各社区品类购买偏好 (雷达图)
+            const ctxCategory = document.getElementById('categoryChart').getContext('2d');
+            categoryChart = new Chart(ctxCategory, {
+                type: 'radar',
+                data: {
+                    labels: ['Vegetables', 'Fruits', 'Meat', 'Dairy', 'Snacks', 'Oil'],
+                    datasets: [{
+                        label: 'Sunshine Community',
+                        data: [85, 70, 60, 90, 40, 50],
+                        fill: true,
+                        backgroundColor: 'rgba(34, 197, 94, 0.2)',
+                        borderColor: '#22c55e',
+                        pointBackgroundColor: '#22c55e',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: '#22c55e'
+                    }, {
+                        label: 'Happiness Garden',
+                        data: [50, 80, 85, 60, 75, 40],
+                        fill: true,
+                        backgroundColor: 'rgba(249, 115, 22, 0.2)',
+                        borderColor: '#f97316',
+                        pointBackgroundColor: '#f97316',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: '#f97316'
+                    }]
                 },
-                scales: {
-                    y: { beginAtZero: true }
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    elements: {
+                        line: { borderWidth: 3 }
+                    }
                 }
-            }
-        });
+            });
 
-        // 3. 直播转化漏斗 (柱状图模拟漏斗)
-        const ctxFunnel = document.getElementById('funnelChart').getContext('2d');
-        new Chart(ctxFunnel, {
-            type: 'bar',
-            data: {
-                labels: ['曝光人数', '点击进入', '商品浏览', '加入购物车', '支付成功'],
-                datasets: [{
-                    label: '转化人数',
-                    data: [50000, 12500, 8000, 3200, 2800],
-                    backgroundColor: [
-                        '#9ca3af',
-                        '#60a5fa',
-                        '#34d399',
-                        '#fcd34d',
-                        '#f87171'
-                    ],
-                    borderRadius: 5
-                }]
-            },
-            options: {
-                indexAxis: 'y',
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: { display: false }
+            // 2. 用户下单时间分布 (折线图)
+            const ctxTime = document.getElementById('timeChart').getContext('2d');
+            timeChart = new Chart(ctxTime, {
+                type: 'line',
+                data: {
+                    labels: ['6:00', '9:00', '12:00', '15:00', '18:00', '21:00', '24:00'],
+                    datasets: [{
+                        label: 'Orders',
+                        data: [120, 350, 480, 200, 850, 600, 150],
+                        fill: true,
+                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        borderColor: '#3b82f6',
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: { beginAtZero: true }
+                    }
                 }
-            }
+            });
+
+            // 3. 直播转化漏斗 (柱状图模拟漏斗)
+            const ctxFunnel = document.getElementById('funnelChart').getContext('2d');
+            funnelChart = new Chart(ctxFunnel, {
+                type: 'bar',
+                data: {
+                    labels: ['Exposure', 'Click', 'View', 'Cart', 'Pay'],
+                    datasets: [{
+                        label: 'Conversions',
+                        data: [50000, 12500, 8000, 3200, 2800],
+                        backgroundColor: [
+                            '#9ca3af',
+                            '#60a5fa',
+                            '#34d399',
+                            '#fcd34d',
+                            '#f87171'
+                        ],
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+
+            // Initialize Language
+            const savedLang = localStorage.getItem('preferred_language') || 'zh';
+            setLanguage(savedLang);
         });
     </script>
 </body>

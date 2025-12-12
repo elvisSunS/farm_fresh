@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>确认订单</title>
+    <title data-i18n="title_checkout">确认订单</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
     <script>
@@ -33,11 +33,16 @@
 <body class="bg-neutral-100 pb-24">
     <!-- 顶部导航 -->
     <header class="bg-white shadow-sm sticky top-0 z-50">
-        <div class="container mx-auto px-4 h-12 flex items-center">
-            <button onclick="history.back()" class="w-10 h-10 flex items-center justify-center -ml-2 text-neutral-600" aria-label="返回">
+        <div class="container mx-auto px-4 h-12 flex items-center justify-between">
+            <button onclick="history.back()" class="w-10 h-10 flex items-center justify-center -ml-2 text-neutral-600" aria-label="返回" title="Back" data-i18n-aria-label="title_back" data-i18n-title="title_back">
                 <i class="fa fa-angle-left text-2xl"></i>
             </button>
-            <h1 class="flex-1 text-center text-lg font-bold text-neutral-800 pr-8">确认订单</h1>
+            <h1 class="text-lg font-bold text-neutral-800" data-i18n="title_checkout">确认订单</h1>
+            <div class="w-10 flex justify-end">
+                 <button onclick="toggleLanguage()" class="h-6 px-2 flex items-center justify-center rounded-full bg-neutral-200 text-neutral-600 font-bold text-xs" id="lang-toggle" title="Toggle Language">
+                    EN
+                </button>
+            </div>
         </div>
     </header>
 
@@ -48,20 +53,20 @@
             <div class="bg-white rounded-2xl p-4 shadow-sm relative z-0">
                 <!-- Station Name & Switch -->
                 <div class="flex justify-between items-start mb-2">
-                    <h3 class="font-bold text-lg text-neutral-900 leading-tight tracking-tight" id="pickup-point">加载中...</h3>
+                    <h3 class="font-bold text-lg text-neutral-900 leading-tight tracking-tight" id="pickup-point" data-i18n="msg_loading">加载中...</h3>
                     <button class="flex items-center text-primary text-xs font-bold shrink-0 ml-4 hover:bg-green-50 px-2 py-1 rounded-full transition-colors">
-                        切换 <i class="fa fa-angle-right ml-1 text-sm"></i>
+                        <span data-i18n="btn_switch">切换</span> <i class="fa fa-angle-right ml-1 text-sm"></i>
                     </button>
                 </div>
                 
                 <!-- Address & Map -->
                 <div class="flex justify-between items-start mb-3">
-                    <p class="text-xs text-neutral-500 pr-4 leading-relaxed line-clamp-2" id="pickup-address">加载中...</p>
+                    <p class="text-xs text-neutral-500 pr-4 leading-relaxed line-clamp-2" id="pickup-address" data-i18n="msg_loading">加载中...</p>
                     <div class="flex flex-col items-center text-neutral-600 shrink-0 ml-2 cursor-pointer hover:text-primary transition-colors">
                          <div class="w-6 h-6 rounded-full bg-neutral-100 flex items-center justify-center mb-0.5">
                              <i class="fa fa-location-arrow text-xs"></i>
                          </div>
-                         <span class="text-[10px] font-medium">地图</span>
+                         <span class="text-[10px] font-medium" data-i18n="label_map">地图</span>
                     </div>
                 </div>
                 
@@ -69,11 +74,11 @@
                 <div class="flex items-center text-xs mb-4 bg-neutral-50 p-2 rounded-lg">
                     <span class="text-primary flex items-center font-bold">
                         <i class="fa fa-map-marker mr-1 text-xs"></i>
-                        直线距离 1.3km
+                        <span data-i18n="label_distance">直线距离</span> 1.3km
                     </span>
                     <span class="mx-2 text-neutral-300">|</span>
                     <span class="text-neutral-500 flex items-center cursor-pointer hover:text-neutral-800 transition-colors font-medium">
-                        站点指引图片 <i class="fa fa-angle-right ml-1"></i>
+                        <span data-i18n="label_station_guide">站点指引图片</span> <i class="fa fa-angle-right ml-1"></i>
                     </span>
                 </div>
                 
@@ -81,9 +86,9 @@
                 
                 <!-- Phone Input -->
                 <div class="flex justify-between items-center">
-                    <span class="text-sm font-bold text-neutral-800 shrink-0 mr-4">取货电话</span>
+                    <span class="text-sm font-bold text-neutral-800 shrink-0 mr-4" data-i18n="label_phone">取货电话</span>
                     <div class="flex-1 flex items-center justify-between bg-neutral-50 rounded-lg px-3 py-1">
-                         <input type="tel" placeholder="请填写手机号" class="w-full text-sm text-neutral-800 placeholder-neutral-400 outline-none bg-transparent h-8 font-medium">
+                         <input type="tel" placeholder="请填写手机号" data-i18n-placeholder="placeholder_phone" class="w-full text-sm text-neutral-800 placeholder-neutral-400 outline-none bg-transparent h-8 font-medium" title="Phone Number">
                          <i class="fa fa-pencil-square-o text-neutral-400 ml-2 text-base"></i>
                     </div>
                 </div>
@@ -105,7 +110,7 @@
                 </div>
                 <div class="flex-1 flex flex-col justify-between py-1">
                     <div>
-                        <h3 class="text-base font-bold text-neutral-800 line-clamp-2 mb-2 leading-snug" id="product-name">加载中...</h3>
+                        <h3 class="text-base font-bold text-neutral-800 line-clamp-2 mb-2 leading-snug" id="product-name" data-i18n="msg_loading">加载中...</h3>
                         <p class="text-xs text-neutral-500 bg-neutral-100 px-2 py-1 rounded-md inline-block font-medium" id="product-spec">规格：默认</p>
                     </div>
                     <div class="flex justify-between items-end">
@@ -119,7 +124,7 @@
         <section class="bg-white rounded-2xl p-5 shadow-sm space-y-5">
             <!-- 规格选择 (占位) -->
             <div class="flex justify-between items-center">
-                <span class="text-base font-bold text-neutral-800">规格</span>
+                <span class="text-base font-bold text-neutral-800" data-i18n="label_spec">规格</span>
                 <div class="flex items-center text-sm text-neutral-500 font-medium">
                     <span id="selected-spec-display">默认规格</span>
                     <i class="fa fa-angle-right ml-2 text-lg"></i>
@@ -130,13 +135,13 @@
 
             <!-- 数量选择 -->
             <div class="flex justify-between items-center">
-                <span class="text-base font-bold text-neutral-800">购买数量</span>
+                <span class="text-base font-bold text-neutral-800" data-i18n="label_quantity">购买数量</span>
                 <div class="flex items-center gap-1">
-                    <button class="w-8 h-8 rounded-full bg-neutral-100 text-neutral-600 flex items-center justify-center hover:bg-neutral-200 transition-colors" onclick="updateQuantity(-1)" aria-label="减少数量">
+                    <button class="w-8 h-8 rounded-full bg-neutral-100 text-neutral-600 flex items-center justify-center hover:bg-neutral-200 transition-colors" onclick="updateQuantity(-1)" aria-label="减少数量" title="Decrease Quantity">
                         <i class="fa fa-minus text-xs"></i>
                     </button>
-                    <input type="number" id="quantity-input" value="1" readonly class="w-12 text-center text-base bg-transparent border-none focus:ring-0 p-0 font-bold text-neutral-800" aria-label="购买数量">
-                    <button class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center hover:bg-green-600 transition-colors shadow-sm" onclick="updateQuantity(1)" aria-label="增加数量">
+                    <input type="number" id="quantity-input" value="1" readonly class="w-12 text-center text-base bg-transparent border-none focus:ring-0 p-0 font-bold text-neutral-800" aria-label="购买数量" title="Quantity">
+                    <button class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center hover:bg-green-600 transition-colors shadow-sm" onclick="updateQuantity(1)" aria-label="增加数量" title="Increase Quantity">
                         <i class="fa fa-plus text-xs"></i>
                     </button>
                 </div>
@@ -147,16 +152,16 @@
         <!-- 4. 价格汇总区域 -->
         <section class="bg-white rounded-2xl p-5 shadow-sm space-y-3">
             <div class="flex justify-between items-center text-sm">
-                <span class="text-neutral-600">商品小计</span>
+                <span class="text-neutral-600" data-i18n="label_subtotal">商品小计</span>
                 <span class="font-bold text-neutral-800" id="subtotal-price">¥0.00</span>
             </div>
             <div class="flex justify-between items-center text-sm">
-                <span class="text-neutral-600">运费</span>
-                <span class="font-bold text-primary" id="shipping-fee">自提免运费</span>
+                <span class="text-neutral-600" data-i18n="label_shipping">运费</span>
+                <span class="font-bold text-primary" id="shipping-fee" data-i18n="val_free_shipping">自提免运费</span>
             </div>
             <hr class="border-neutral-100 my-3">
             <div class="flex justify-between items-center">
-                <span class="text-neutral-800 font-bold text-base">合计</span>
+                <span class="text-neutral-800 font-bold text-base" data-i18n="label_total">合计</span>
                 <span class="text-secondary font-bold text-2xl" id="total-price">¥0.00</span>
             </div>
         </section>
@@ -164,7 +169,7 @@
         <!-- 5. 活动提示区域 -->
         <section class="bg-orange-50 rounded-xl p-3 shadow-sm border border-orange-100 flex items-start gap-2">
             <i class="fa fa-tags text-secondary mt-0.5 text-sm"></i>
-            <p class="text-xs text-orange-700 leading-tight" id="activity-hint">
+            <p class="text-xs text-orange-700 leading-tight" id="activity-hint" data-i18n="msg_activity_hint">
                 本批次价格已包含团购优惠，如下单后未成团将自动退款。
             </p>
         </section>
@@ -174,14 +179,14 @@
     <footer class="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-md border-t border-neutral-200 z-50 safe-area-bottom pb-4 pt-3">
         <div class="container mx-auto px-4">
             <div class="flex items-center justify-center mb-3">
-                <span class="text-[10px] text-neutral-400 bg-neutral-100 px-3 py-1 rounded-full" id="footer-hint">提交后可在订单页面查看自提时间和取货信息</span>
+                <span class="text-[10px] text-neutral-400 bg-neutral-100 px-3 py-1 rounded-full" id="footer-hint" data-i18n="msg_footer_hint">提交后可在订单页面查看自提时间和取货信息</span>
             </div>
             <div class="flex items-center gap-4">
                 <div class="flex-1">
-                    <span class="text-xs text-neutral-500 font-medium">合计:</span>
+                    <span class="text-xs text-neutral-500 font-medium" data-i18n="label_total_colon">合计:</span>
                     <span class="text-secondary font-bold text-2xl" id="footer-total-price">¥0.00</span>
                 </div>
-                <button class="bg-primary text-white px-8 py-3 rounded-full font-bold shadow-lg shadow-green-200 hover:bg-green-600 transition-all w-2/3 text-lg" onclick="submitOrder()">
+                <button class="bg-primary text-white px-8 py-3 rounded-full font-bold shadow-lg shadow-green-200 hover:bg-green-600 transition-all w-2/3 text-lg" onclick="submitOrder()" data-i18n="btn_submit_order" title="Submit Order">
                     提交订单
                 </button>
             </div>
@@ -189,22 +194,194 @@
     </footer>
 
     <script>
+        const translations = {
+            zh: {
+                title_checkout: "确认订单",
+                btn_switch: "切换",
+                label_map: "地图",
+                label_distance: "直线距离",
+                label_station_guide: "站点指引图片",
+                label_phone: "取货电话",
+                placeholder_phone: "请填写手机号",
+                label_spec: "规格",
+                label_quantity: "购买数量",
+                label_subtotal: "商品小计",
+                label_shipping: "运费",
+                val_free_shipping: "自提免运费",
+                label_total: "合计",
+                msg_activity_hint: "本批次价格已包含团购优惠，如下单后未成团将自动退款。",
+                msg_footer_hint: "提交后可在订单页面查看自提时间和取货信息",
+                label_total_colon: "合计:",
+                btn_submit_order: "提交订单",
+                btn_submitting: "提交中...",
+                alert_limit_exceeded: "每人限购 {limit} 份",
+                alert_order_success: "订单提交成功！\n\n自提点：{point}\n合计金额：¥{total}",
+                spec_prefix: "规格：",
+                limit_hint_prefix: "每个账户限购 ",
+                limit_hint_suffix: " 份",
+                title_back: "返回",
+                title_toggle_lang: "切换语言",
+                title_phone: "手机号",
+                alt_product_image: "商品图片",
+                aria_decrease_qty: "减少数量",
+                title_decrease_qty: "减少数量",
+                aria_quantity: "购买数量",
+                title_quantity: "购买数量",
+                aria_increase_qty: "增加数量",
+                title_increase_qty: "增加数量",
+                title_submit_order: "提交订单",
+                mock_community_name: "幸福里社区",
+                mock_pickup_point: "幸福里社区便利店自提点",
+                mock_pickup_address: "北京市朝阳区幸福里小区 3 号楼 101 商铺",
+                mock_pickup_time: "预计明日 16:00 - 20:00 可自提",
+                mock_pickup_hint: "到店报手机号或出示订单码自提",
+                msg_loading: "加载中...",
+                default_product_name: "未命名商品",
+                default_spec: "默认规格"
+            },
+            en: {
+                title_checkout: "Checkout",
+                btn_switch: "Switch",
+                label_map: "Map",
+                label_distance: "Distance",
+                label_station_guide: "Station Guide",
+                label_phone: "Phone",
+                placeholder_phone: "Enter phone number",
+                label_spec: "Spec",
+                label_quantity: "Quantity",
+                label_subtotal: "Subtotal",
+                label_shipping: "Shipping",
+                val_free_shipping: "Free Pickup",
+                label_total: "Total",
+                msg_activity_hint: "Group buy discount included. Auto-refund if group fails.",
+                msg_footer_hint: "View pickup time and info in order page after submission",
+                label_total_colon: "Total:",
+                btn_submit_order: "Submit Order",
+                btn_submitting: "Submitting...",
+                alert_limit_exceeded: "Limit {limit} per person",
+                alert_order_success: "Order Submitted!\n\nPickup Point: {point}\nTotal: ¥{total}",
+                spec_prefix: "Spec: ",
+                limit_hint_prefix: "Limit ",
+                limit_hint_suffix: " per account",
+                title_back: "Back",
+                title_toggle_lang: "Switch Language",
+                title_phone: "Phone Number",
+                alt_product_image: "Product Image",
+                aria_decrease_qty: "Decrease Quantity",
+                title_decrease_qty: "Decrease Quantity",
+                aria_quantity: "Quantity",
+                title_quantity: "Quantity",
+                aria_increase_qty: "Increase Quantity",
+                title_increase_qty: "Increase Quantity",
+                title_submit_order: "Submit Order",
+                mock_community_name: "Sunshine Community",
+                mock_pickup_point: "Sunshine Community Convenience Store Pickup Point",
+                mock_pickup_address: "Shop 101, Building 3, Sunshine Community, Chaoyang District, Beijing",
+                mock_pickup_time: "Expected pickup: Tomorrow 16:00 - 20:00",
+                mock_pickup_hint: "Show phone number or order code at pickup",
+                msg_loading: "Loading...",
+                default_product_name: "Unnamed Product",
+                default_spec: "Default Spec"
+            }
+        };
+
+        function updateContent(lang) {
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+            
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
+                const key = element.getAttribute('data-i18n-placeholder');
+                if (translations[lang] && translations[lang][key]) {
+                    element.placeholder = translations[lang][key];
+                }
+            });
+
+            // Handle data-i18n-alt
+            document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+                const key = el.getAttribute('data-i18n-alt');
+                if (translations[lang] && translations[lang][key]) {
+                    el.alt = translations[lang][key];
+                }
+            });
+
+            // Handle data-i18n-title
+            document.querySelectorAll('[data-i18n-title]').forEach(el => {
+                const key = el.getAttribute('data-i18n-title');
+                if (translations[lang] && translations[lang][key]) {
+                    el.title = translations[lang][key];
+                }
+            });
+
+            // Handle data-i18n-aria-label
+            document.querySelectorAll('[data-i18n-aria-label]').forEach(el => {
+                const key = el.getAttribute('data-i18n-aria-label');
+                if (translations[lang] && translations[lang][key]) {
+                    el.setAttribute('aria-label', translations[lang][key]);
+                }
+            });
+
+            document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+            
+            const toggleBtn = document.getElementById('lang-toggle');
+            if (toggleBtn) {
+                toggleBtn.textContent = lang === 'zh' ? 'EN' : '中';
+            }
+
+            // Update dynamic strings
+            const productName = orderData.product.name || translations[lang].default_product_name;
+            document.getElementById('product-name').textContent = productName;
+            
+            const productSpec = orderData.product.spec || translations[lang].default_spec;
+            document.getElementById('product-spec').textContent = translations[lang].spec_prefix + productSpec;
+            const specDisplay = document.getElementById('selected-spec-display');
+            if (specDisplay) specDisplay.textContent = productSpec;
+
+            if (orderData.product.limit) {
+                document.getElementById('limit-hint').textContent = translations[lang].limit_hint_prefix + orderData.product.limit + translations[lang].limit_hint_suffix;
+            }
+
+            // Update Mock Data
+            const communityName = orderData.community.name || translations[lang].mock_community_name;
+            document.getElementById('community-name').textContent = communityName;
+            
+            document.getElementById('pickup-point').textContent = orderData.community.pickupPoint || translations[lang].mock_pickup_point;
+            document.getElementById('pickup-address').textContent = orderData.community.address || translations[lang].mock_pickup_address;
+            
+            if (translations[lang].mock_pickup_time) {
+                document.getElementById('pickup-time').textContent = orderData.community.time || translations[lang].mock_pickup_time;
+            }
+            if (translations[lang].mock_pickup_hint) {
+                document.getElementById('pickup-hint').textContent = orderData.community.hint || translations[lang].mock_pickup_hint;
+            }
+        }
+
+        function toggleLanguage() {
+            const currentLang = localStorage.getItem('language') || 'zh';
+            const newLang = currentLang === 'zh' ? 'en' : 'zh';
+            localStorage.setItem('language', newLang);
+            updateContent(newLang);
+        }
+
         // 模拟外部传入的数据
         // 在实际场景中，这些数据可能来自 URL 参数、LocalStorage 或 API
         let orderData = {
             community: {
-                name: "幸福里社区",
-                pickupPoint: "幸福里社区便利店自提点",
-                address: "北京市朝阳区幸福里小区 3 号楼 101 商铺",
-                time: "预计明日 16:00 - 20:00 可自提",
-                hint: "到店报手机号或出示订单码自提"
+                name: null,
+                pickupPoint: null,
+                address: null,
+                time: null,
+                hint: null
             },
             product: {
                 id: "",
-                name: "",
+                name: null,
                 image: "",
                 price: 0,
-                spec: "默认规格",
+                spec: null,
                 limit: 5
             },
             activity: {
@@ -219,7 +396,7 @@
             // 1. 解析 URL 参数获取商品信息
             const urlParams = new URLSearchParams(window.location.search);
             orderData.product.id = urlParams.get('id') || '0';
-            orderData.product.name = urlParams.get('name') || '未命名商品';
+            orderData.product.name = urlParams.get('name') || null;
             orderData.product.image = urlParams.get('image') || 'https://via.placeholder.com/150';
             orderData.product.price = parseFloat(urlParams.get('price')) || 0;
             if (urlParams.get('spec')) {
@@ -229,35 +406,32 @@
                 currentQuantity = parseInt(urlParams.get('quantity')) || 1;
             }
             
-            // 2. 填充社区信息
-            document.getElementById('community-name').textContent = orderData.community.name;
-            document.getElementById('pickup-point').textContent = orderData.community.pickupPoint;
-            document.getElementById('pickup-address').textContent = orderData.community.address;
-            document.getElementById('pickup-time').textContent = orderData.community.time;
-            document.getElementById('pickup-hint').textContent = orderData.community.hint;
+            // 2. 填充社区信息 (handled by updateContent)
 
             // 3. 填充商品信息
-            document.getElementById('product-name').textContent = orderData.product.name;
+            // document.getElementById('product-name').textContent = orderData.product.name; // handled by updateContent
             document.getElementById('product-image').src = orderData.product.image;
             document.getElementById('product-price').textContent = '¥' + orderData.product.price.toFixed(2);
-            document.getElementById('product-spec').textContent = '规格：' + orderData.product.spec;
-            document.getElementById('selected-spec-display').textContent = orderData.product.spec;
-            document.getElementById('limit-hint').textContent = `每个账户限购 ${orderData.product.limit} 份`;
+            
             document.getElementById('quantity-input').value = currentQuantity;
-
-            // 4. 填充活动信息
-            document.getElementById('activity-hint').textContent = orderData.activity.hint;
 
             // 5. 计算价格
             updatePrice();
+            
+            // 6. Initialize Language
+            const currentLang = localStorage.getItem('language') || 'zh';
+            updateContent(currentLang);
         }
 
         // 更新数量
         function updateQuantity(change) {
             const newQuantity = currentQuantity + change;
             if (newQuantity < 1) return;
+            
+            const lang = localStorage.getItem('language') || 'zh';
             if (newQuantity > orderData.product.limit) {
-                alert(`每人限购 ${orderData.product.limit} 份`);
+                const msg = translations[lang].alert_limit_exceeded.replace('{limit}', orderData.product.limit);
+                alert(msg);
                 return;
             }
             currentQuantity = newQuantity;
@@ -276,21 +450,25 @@
         // 提交订单
         function submitOrder() {
             const btn = document.querySelector('footer button');
-            const originalText = btn.textContent;
+            // const originalText = btn.textContent; // Use data-i18n key instead
+            const lang = localStorage.getItem('language') || 'zh';
             
             btn.disabled = true;
-            btn.textContent = '提交中...';
+            btn.textContent = translations[lang].btn_submitting;
             btn.classList.add('opacity-75');
 
             // 模拟提交延迟
             setTimeout(() => {
-                alert('订单提交成功！\n\n自提点：' + orderData.community.pickupPoint + '\n合计金额：¥' + (orderData.product.price * currentQuantity).toFixed(2));
+                const msg = translations[lang].alert_order_success
+                    .replace('{point}', orderData.community.pickupPoint)
+                    .replace('{total}', (orderData.product.price * currentQuantity).toFixed(2));
+                alert(msg);
                 // 实际场景应跳转到订单详情或支付页
                 // window.location.href = 'order-detail.html?id=...';
                 
                 // 恢复按钮状态
                 btn.disabled = false;
-                btn.textContent = originalText;
+                btn.textContent = translations[lang].btn_submit_order;
                 btn.classList.remove('opacity-75');
             }, 1000);
         }

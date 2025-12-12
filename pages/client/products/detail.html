@@ -81,12 +81,16 @@
                 }
             }
             if (sales) {
+                const lang = localStorage.getItem('preferred_language') || 'en';
+                const prefix = (typeof translations !== 'undefined' && translations[lang] && translations[lang]['sold_prefix']) ? translations[lang]['sold_prefix'] : (lang === 'en' ? 'Sold ' : '已售 ');
+                const unit = (typeof translations !== 'undefined' && translations[lang] && translations[lang]['sold_unit']) ? translations[lang]['sold_unit'] : (lang === 'en' ? '' : '件');
+
                 // 如果传入的sales是纯数字，添加"已售"前缀
                 // 如果已经包含"已售"，则直接显示
                 if (/^\d+$/.test(sales)) {
-                    document.getElementById('product-sales').textContent = '已售 ' + sales + '件';
+                    document.getElementById('product-sales').textContent = prefix + sales + unit;
                 } else {
-                     document.getElementById('product-sales').textContent = '已售 ' + sales;
+                     document.getElementById('product-sales').textContent = prefix + sales;
                 }
             }
             if (image) {
@@ -152,17 +156,20 @@
     <!-- 顶部导航栏 -->
     <header class="bg-gradient-to-r from-[#22c55e] to-[#16a34a] sticky top-0 z-50 shadow-sm">
         <div class="container mx-auto px-4 py-3 flex items-center">
-            <button onclick="window.history.back()" class="text-white mr-4" title="返回">
+            <button onclick="window.history.back()" class="text-white mr-4" title="返回" data-i18n-title="title_back">
                 <i class="fa fa-arrow-left text-lg"></i>
             </button>
-            <h1 class="text-lg font-bold flex-1 text-center text-white">商品详情</h1>
-            <div class="flex items-center space-x-4">
-                <a href="#" class="text-white">
-                    <i class="fa fa-share-alt text-lg"></i>
-                </a>
-                <a href="#" class="text-white">
-                    <i class="fa fa-heart-o text-lg"></i>
-                </a>
+            <h1 class="text-lg font-bold flex-1 text-center text-white" data-i18n="title_details">商品详情</h1>
+            <div class="flex items-center space-x-3">
+                <button onclick="toggleLanguage()" class="h-8 px-2 flex items-center justify-center rounded-full bg-black/20 text-white backdrop-blur-sm font-bold text-xs" id="lang-toggle">
+                    EN
+                </button>
+                <button class="w-8 h-8 flex items-center justify-center rounded-full bg-black/20 text-white backdrop-blur-sm" title="分享" data-i18n-title="title_share">
+                    <i class="fa fa-share-alt"></i>
+                </button>
+                <button class="w-8 h-8 flex items-center justify-center rounded-full bg-black/20 text-white backdrop-blur-sm" title="更多" data-i18n-title="title_more">
+                    <i class="fa fa-ellipsis-h"></i>
+                </button>
             </div>
         </div>
     </header>
@@ -174,7 +181,7 @@
             <div class="swiper-container h-full w-full">
                 <div class="swiper-wrapper h-full" id="swiper-wrapper">
                     <div class="swiper-slide h-full bg-white">
-                        <img id="product-image-1" src="https://p11-doubao-search-sign.byteimg.com/labis/image/f46a31d94aad051840dceffc6dba1a30~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=4NZj4gkEbh95C1lFJHmAuvqpIRQ%3D" alt="商品图片" class="w-full h-full object-contain">
+                        <img id="product-image-1" src="https://p11-doubao-search-sign.byteimg.com/labis/image/f46a31d94aad051840dceffc6dba1a30~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=4NZj4gkEbh95C1lFJHmAuvqpIRQ%3D" alt="商品图片" data-i18n-alt="alt_product_image" class="w-full h-full object-contain">
                     </div>
                 </div>
                 <div class="absolute bottom-[10px] left-0 right-0 flex justify-center space-x-1" id="swiper-dots">
@@ -189,9 +196,9 @@
                 <div class="flex items-baseline">
                     <span id="product-price" class="text-secondary font-bold text-2xl">¥19.9</span>
                     <span id="product-original-price" class="text-neutral-400 line-through ml-2 text-sm">¥29.9</span>
-                    <span class="ml-3 bg-red-50 text-red-500 text-xs px-2 py-1 rounded">限时特惠</span>
+                    <span class="ml-3 bg-red-50 text-red-500 text-xs px-2 py-1 rounded" data-i18n="label_limited_offer">限时特惠</span>
                 </div>
-                <h2 id="product-title" class="text-lg font-bold mt-2">云南高山冰糖橙 新鲜采摘 无农药种植</h2>
+                <h2 id="product-title" class="text-lg font-bold mt-2" data-i18n="default_product_title">云南高山冰糖橙 新鲜采摘 无农药种植</h2>
                 <div class="flex items-center mt-2">
                     <div class="flex text-yellow-400 text-xs">
                         <i class="fa fa-star"></i>
@@ -200,13 +207,13 @@
                         <i class="fa fa-star"></i>
                         <i class="fa fa-star-half-o"></i>
                     </div>
-                    <span class="text-xs text-neutral-500 ml-1">4.8 (234条评价)</span>
+                    <span class="text-xs text-neutral-500 ml-1">4.8 (234<span data-i18n="reviews_suffix">条评价</span>)</span>
                     <span class="text-xs text-neutral-400 mx-2">|</span>
-                    <span id="product-sales" class="text-xs text-neutral-500">已售 1.2万件</span>
+                    <span id="product-sales" class="text-xs text-neutral-500" data-i18n="default_sales">已售 1.2万件</span>
                 </div>
                 <div class="flex items-center mt-3 bg-green-50 p-2 rounded-lg">
                     <i class="fa fa-leaf text-primary mr-2"></i>
-                    <span class="text-sm text-neutral-700">有机认证 · 无农药 · 自然成熟</span>
+                    <span class="text-sm text-neutral-700" data-i18n="label_organic_desc">有机认证 · 无农药 · 自然成熟</span>
                 </div>
             </div>
         </section>
@@ -216,30 +223,30 @@
             <div class="container mx-auto px-4">
                 <!-- 优惠券 -->
                 <a href="coupons.html" class="flex items-center mb-4 block">
-                    <span class="text-sm font-bold text-neutral-700 w-12">优惠</span>
+                    <span class="text-sm font-bold text-neutral-700 w-12" data-i18n="label_discount">优惠</span>
                     <div class="flex-1 flex flex-wrap gap-2">
-                        <span class="text-xs text-red-500 border border-red-500 px-2 py-0.5 rounded">满29减5</span>
-                        <span class="text-xs text-red-500 border border-red-500 px-2 py-0.5 rounded">新客立减3</span>
+                        <span class="text-xs text-red-500 border border-red-500 px-2 py-0.5 rounded" data-i18n="coupon_29_5">满29减5</span>
+                        <span class="text-xs text-red-500 border border-red-500 px-2 py-0.5 rounded" data-i18n="coupon_new_3">新客立减3</span>
                     </div>
                     <i class="fa fa-angle-right text-neutral-400"></i>
                 </a>
                 
                 <!-- 套餐选择 -->
                 <a id="specs-link" href="specs.html" class="flex items-center mb-4 block">
-                    <span class="text-sm font-bold text-neutral-700 w-12">选择</span>
+                    <span class="text-sm font-bold text-neutral-700 w-12" data-i18n="label_select">选择</span>
                     <div class="flex-1">
-                        <span class="text-sm text-neutral-800" id="spec-preview-text">加载中...</span>
+                        <span class="text-sm text-neutral-800" id="spec-preview-text" data-i18n="loading">加载中...</span>
                     </div>
                     <i class="fa fa-angle-right text-neutral-400"></i>
                 </a>
                 
                 <!-- 服务保障 -->
                 <a href="service-guarantee.html" class="flex items-center block">
-                    <span class="text-sm font-bold text-neutral-700 w-12">服务</span>
+                    <span class="text-sm font-bold text-neutral-700 w-12" data-i18n="label_service">服务</span>
                     <div class="flex-1 flex items-center space-x-3">
-                        <span class="text-xs text-neutral-600 flex items-center"><i class="fa fa-check-circle-o text-primary mr-1"></i>坏单包赔</span>
-                        <span class="text-xs text-neutral-600 flex items-center"><i class="fa fa-check-circle-o text-primary mr-1"></i>极速退款</span>
-                        <span class="text-xs text-neutral-600 flex items-center"><i class="fa fa-check-circle-o text-primary mr-1"></i>全程溯源</span>
+                        <span class="text-xs text-neutral-600 flex items-center"><i class="fa fa-check-circle-o text-primary mr-1"></i><span data-i18n="service_compensation">坏单包赔</span></span>
+                        <span class="text-xs text-neutral-600 flex items-center"><i class="fa fa-check-circle-o text-primary mr-1"></i><span data-i18n="service_refund">极速退款</span></span>
+                        <span class="text-xs text-neutral-600 flex items-center"><i class="fa fa-check-circle-o text-primary mr-1"></i><span data-i18n="service_trace">全程溯源</span></span>
                     </div>
                     <i class="fa fa-angle-right text-neutral-400"></i>
                 </a>
@@ -251,18 +258,18 @@
             <div class="container mx-auto px-4">
                 <h2 class="text-sm font-bold text-neutral-700 mb-3 flex items-center">
                     <i class="fa fa-qrcode text-primary mr-2"></i>
-                    溯源档案
+                    <span data-i18n="title_trace">溯源档案</span>
                 </h2>
                 <div class="bg-neutral-50 rounded-lg p-3">
                     <div class="flex items-start mb-3 border-b border-neutral-200 pb-3">
-                        <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1824127835362557967~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821261&x-signature=SDYaLgRKEb077qTJXSSllPZG5oY%3D" alt="农户" class="w-12 h-12 rounded-full object-cover mr-3">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1824127835362557967~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821261&x-signature=SDYaLgRKEb077qTJXSSllPZG5oY%3D" alt="农户" data-i18n-alt="alt_farmer" class="w-12 h-12 rounded-full object-cover mr-3">
                         <div>
                             <div class="flex items-center">
-                                <h3 class="text-sm font-bold text-neutral-800">李建国</h3>
-                                <span class="ml-2 bg-primary text-white text-[10px] px-1.5 py-0.5 rounded">认证农户</span>
+                                <h3 class="text-sm font-bold text-neutral-800" data-i18n="farmer_name">李建国</h3>
+                                <span class="ml-2 bg-primary text-white text-[10px] px-1.5 py-0.5 rounded" data-i18n="label_certified_farmer">认证农户</span>
                             </div>
-                            <p class="text-xs text-neutral-500 mt-1">种植年限：15年 | 信用分：98</p>
-                            <p class="text-xs text-neutral-500 mt-0.5"><i class="fa fa-map-marker text-neutral-400 mr-1"></i>云南省玉溪市新平县高山种植基地</p>
+                            <p class="text-xs text-neutral-500 mt-1" data-i18n="farmer_stats">种植年限：15年 | 信用分：98</p>
+                            <p class="text-xs text-neutral-500 mt-0.5"><i class="fa fa-map-marker text-neutral-400 mr-1"></i><span data-i18n="farmer_loc">云南省玉溪市新平县高山种植基地</span></p>
                         </div>
                     </div>
                     
@@ -274,26 +281,26 @@
                             <div class="absolute left-0 top-1 w-3 h-3 bg-green-500 rounded-full border-2 border-white z-10"></div>
                             <div>
                                 <p class="text-xs text-neutral-500">2023-11-20</p>
-                                <p class="text-sm font-medium text-neutral-800">果实采摘</p>
-                                <p class="text-xs text-neutral-500">糖度检测达标，人工采摘</p>
+                                <p class="text-sm font-medium text-neutral-800" data-i18n="trace_step_1">果实采摘</p>
+                                <p class="text-xs text-neutral-500" data-i18n="trace_desc_1">糖度检测达标，人工采摘</p>
                             </div>
                         </div>
                         <div class="flex items-start relative pl-4">
                             <div class="absolute left-0 top-1 w-3 h-3 bg-green-500 rounded-full border-2 border-white z-10"></div>
                             <div>
                                 <p class="text-xs text-neutral-500">2023-11-21</p>
-                                <p class="text-sm font-medium text-neutral-800">分拣包装</p>
-                                <p class="text-xs text-neutral-500">通过智能分选机筛选果径</p>
+                                <p class="text-sm font-medium text-neutral-800" data-i18n="trace_step_2">分拣包装</p>
+                                <p class="text-xs text-neutral-500" data-i18n="trace_desc_2">通过智能分选机筛选果径</p>
                             </div>
                         </div>
                         <div class="flex items-start relative pl-4">
                             <div class="absolute left-0 top-1 w-3 h-3 bg-green-500 rounded-full border-2 border-white z-10"></div>
                             <div>
                                 <p class="text-xs text-neutral-500">2023-11-21</p>
-                                <p class="text-sm font-medium text-neutral-800">农残检测</p>
+                                <p class="text-sm font-medium text-neutral-800" data-i18n="trace_step_3">农残检测</p>
                                 <div class="mt-1">
                                     <span class="text-xs bg-green-50 text-green-600 px-1 py-0.5 rounded border border-green-200">
-                                        <i class="fa fa-check-circle mr-1"></i>检测合格
+                                        <i class="fa fa-check-circle mr-1"></i><span data-i18n="trace_passed">检测合格</span>
                                     </span>
                                 </div>
                             </div>
@@ -302,7 +309,7 @@
                     
                     <div class="mt-3 pt-2 border-t border-neutral-200 text-center">
                         <button class="text-xs text-neutral-500 flex items-center justify-center w-full">
-                            查看完整溯源报告 <i class="fa fa-angle-right ml-1"></i>
+                            <span data-i18n="btn_view_full_trace">查看完整溯源报告</span> <i class="fa fa-angle-right ml-1"></i>
                         </button>
                     </div>
                 </div>
@@ -314,8 +321,8 @@
             <div class="border-b border-neutral-200">
                 <div class="container mx-auto px-4">
                     <div class="flex">
-                        <button class="py-3 px-4 text-sm tab-active">商品详情</button>
-                        <button class="py-3 px-4 text-sm text-neutral-500">用户评价(234)</button>
+                        <button class="py-3 px-4 text-sm tab-active" data-i18n="tab_details">商品详情</button>
+                        <button class="py-3 px-4 text-sm text-neutral-500" data-i18n="tab_reviews_count">用户评价(234)</button>
                     </div>
                 </div>
             </div>
@@ -324,53 +331,53 @@
             <div id="detail-content" class="container mx-auto px-4 py-4">
                 <div class="space-y-4">
                     <div>
-                        <h3 class="text-base font-bold mb-2">商品介绍</h3>
-                        <p class="text-sm text-neutral-600 leading-relaxed">
+                        <h3 class="text-base font-bold mb-2" data-i18n="title_intro">商品介绍</h3>
+                        <p class="text-sm text-neutral-600 leading-relaxed" data-i18n="text_intro_1">
                             云南高山冰糖橙，种植于海拔1800米的高山地区，这里昼夜温差大，光照充足，土壤肥沃，非常适合橙子生长。我们采用有机种植方式，不使用任何化学农药和化肥，让橙子自然生长，自然成熟。
                         </p>
-                        <p class="text-sm text-neutral-600 leading-relaxed mt-2">
+                        <p class="text-sm text-neutral-600 leading-relaxed mt-2" data-i18n="text_intro_2">
                             冰糖橙果实饱满，果皮薄而光滑，果肉细嫩多汁，甜度高，口感清爽，富含维生素C和多种矿物质，是您健康生活的理想选择。
                         </p>
                     </div>
                     
                     <div>
-                        <h3 class="text-base font-bold mb-2">规格参数</h3>
+                        <h3 class="text-base font-bold mb-2" data-i18n="title_specs">规格参数</h3>
                         <div class="bg-neutral-50 rounded-lg p-3">
                             <div class="flex justify-between py-1">
-                                <span class="text-sm text-neutral-600">产地</span>
-                                <span class="text-sm text-neutral-800">云南省玉溪市新平县</span>
+                                <span class="text-sm text-neutral-600" data-i18n="spec_origin">产地</span>
+                                <span class="text-sm text-neutral-800" data-i18n="spec_origin_value">云南省玉溪市新平县</span>
                             </div>
                             <div class="flex justify-between py-1">
-                                <span class="text-sm text-neutral-600">规格</span>
-                                <span class="text-sm text-neutral-800" id="product-spec-display">5斤装（约12-15个）</span>
+                                <span class="text-sm text-neutral-600" data-i18n="spec_unit">规格</span>
+                                <span class="text-sm text-neutral-800" id="product-spec-display" data-i18n="spec_unit_value">5斤装（约12-15个）</span>
                             </div>
                             <div class="flex justify-between py-1">
-                                <span class="text-sm text-neutral-600">储存方式</span>
-                                <span class="text-sm text-neutral-800">常温避光保存，或冷藏</span>
+                                <span class="text-sm text-neutral-600" data-i18n="spec_storage">储存方式</span>
+                                <span class="text-sm text-neutral-800" data-i18n="spec_storage_value">常温避光保存，或冷藏</span>
                             </div>
                             <div class="flex justify-between py-1">
-                                <span class="text-sm text-neutral-600">保质期</span>
-                                <span class="text-sm text-neutral-800">15天</span>
+                                <span class="text-sm text-neutral-600" data-i18n="spec_shelf_life">保质期</span>
+                                <span class="text-sm text-neutral-800" data-i18n="spec_shelf_life_value">15天</span>
                             </div>
                         </div>
                     </div>
                     
                     <div>
-                        <h3 class="text-base font-bold mb-2">食用建议</h3>
-                        <p class="text-sm text-neutral-600 leading-relaxed">
+                        <h3 class="text-base font-bold mb-2" data-i18n="title_suggestion">食用建议</h3>
+                        <p class="text-sm text-neutral-600 leading-relaxed" data-i18n="suggestion_1">
                             1. 橙子收到后，建议先放置2-3天，让其糖化，口感更佳。
                         </p>
-                        <p class="text-sm text-neutral-600 leading-relaxed">
+                        <p class="text-sm text-neutral-600 leading-relaxed" data-i18n="suggestion_2">
                             2. 食用前用清水洗净，可连皮一起食用，皮中含有丰富的精油。
                         </p>
-                        <p class="text-sm text-neutral-600 leading-relaxed">
+                        <p class="text-sm text-neutral-600 leading-relaxed" data-i18n="suggestion_3">
                             3. 也可榨汁饮用，或制作沙拉、甜点等。
                         </p>
                     </div>
                     
                     <!-- 商品图片展示 -->
                     <div>
-                        <img id="detail-image-1" src="https://p11-doubao-search-sign.byteimg.com/labis/image/f46a31d94aad051840dceffc6dba1a30~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=4NZj4gkEbh95C1lFJHmAuvqpIRQ%3D" alt="商品详情图" class="w-full rounded-lg">
+                        <img id="detail-image-1" src="https://p11-doubao-search-sign.byteimg.com/labis/image/f46a31d94aad051840dceffc6dba1a30~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=4NZj4gkEbh95C1lFJHmAuvqpIRQ%3D" alt="商品详情图" data-i18n-alt="alt_detail_image" class="w-full rounded-lg">
                     </div>
                 </div>
             </div>
@@ -392,35 +399,35 @@
                     </div>
                     <div class="flex-1">
                         <div class="flex items-center mb-1">
-                            <span class="text-xs text-neutral-600 w-8">5星</span>
+                            <span class="text-xs text-neutral-600 w-8" data-i18n="star_5">5星</span>
                             <div class="flex-1 h-2 bg-neutral-200 rounded-full overflow-hidden">
                                 <div class="h-full bg-yellow-400 rounded-full" style="width: 75%"></div>
                             </div>
                             <span class="text-xs text-neutral-500 w-8 text-right">75%</span>
                         </div>
                         <div class="flex items-center mb-1">
-                            <span class="text-xs text-neutral-600 w-8">4星</span>
+                            <span class="text-xs text-neutral-600 w-8" data-i18n="star_4">4星</span>
                             <div class="flex-1 h-2 bg-neutral-200 rounded-full overflow-hidden">
                                 <div class="h-full bg-yellow-400 rounded-full" style="width: 15%"></div>
                             </div>
                             <span class="text-xs text-neutral-500 w-8 text-right">15%</span>
                         </div>
                         <div class="flex items-center mb-1">
-                            <span class="text-xs text-neutral-600 w-8">3星</span>
+                            <span class="text-xs text-neutral-600 w-8" data-i18n="star_3">3星</span>
                             <div class="flex-1 h-2 bg-neutral-200 rounded-full overflow-hidden">
                                 <div class="h-full bg-yellow-400 rounded-full" style="width: 5%"></div>
                             </div>
                             <span class="text-xs text-neutral-500 w-8 text-right">5%</span>
                         </div>
                         <div class="flex items-center mb-1">
-                            <span class="text-xs text-neutral-600 w-8">2星</span>
+                            <span class="text-xs text-neutral-600 w-8" data-i18n="star_2">2星</span>
                             <div class="flex-1 h-2 bg-neutral-200 rounded-full overflow-hidden">
                                 <div class="h-full bg-yellow-400 rounded-full" style="width: 3%"></div>
                             </div>
                             <span class="text-xs text-neutral-500 w-8 text-right">3%</span>
                         </div>
                         <div class="flex items-center">
-                            <span class="text-xs text-neutral-600 w-8">1星</span>
+                            <span class="text-xs text-neutral-600 w-8" data-i18n="star_1">1星</span>
                             <div class="flex-1 h-2 bg-neutral-200 rounded-full overflow-hidden">
                                 <div class="h-full bg-yellow-400 rounded-full" style="width: 2%"></div>
                             </div>
@@ -431,11 +438,11 @@
                 
                 <!-- 评价标签 -->
                 <div class="flex flex-wrap gap-2 mb-4">
-                    <span class="bg-neutral-100 text-neutral-700 text-xs px-3 py-1 rounded-full">新鲜(124)</span>
-                    <span class="bg-neutral-100 text-neutral-700 text-xs px-3 py-1 rounded-full">甜度高(98)</span>
-                    <span class="bg-neutral-100 text-neutral-700 text-xs px-3 py-1 rounded-full">多汁(87)</span>
-                    <span class="bg-neutral-100 text-neutral-700 text-xs px-3 py-1 rounded-full">口感好(76)</span>
-                    <span class="bg-neutral-100 text-neutral-700 text-xs px-3 py-1 rounded-full">包装好(54)</span>
+                    <span class="bg-neutral-100 text-neutral-700 text-xs px-3 py-1 rounded-full" data-i18n="tag_fresh">新鲜(124)</span>
+                    <span class="bg-neutral-100 text-neutral-700 text-xs px-3 py-1 rounded-full" data-i18n="tag_sweet">甜度高(98)</span>
+                    <span class="bg-neutral-100 text-neutral-700 text-xs px-3 py-1 rounded-full" data-i18n="tag_juicy">多汁(87)</span>
+                    <span class="bg-neutral-100 text-neutral-700 text-xs px-3 py-1 rounded-full" data-i18n="tag_tasty">口感好(76)</span>
+                    <span class="bg-neutral-100 text-neutral-700 text-xs px-3 py-1 rounded-full" data-i18n="tag_packing">包装好(54)</span>
                 </div>
                 
                 <!-- 评价列表 -->
@@ -448,7 +455,7 @@
                                     <span class="text-xs text-neutral-500">张</span>
                                 </div>
                                 <div class="ml-2">
-                                    <div class="text-xs font-medium">张先生</div>
+                                    <div class="text-xs font-medium" data-i18n="review_1_name">张先生</div>
                                     <div class="flex text-yellow-400 text-xs mt-1">
                                         <i class="fa fa-star"></i>
                                         <i class="fa fa-star"></i>
@@ -461,14 +468,14 @@
                             <div class="text-xs text-neutral-400">2023-11-10</div>
                         </div>
                         <div class="mt-2">
-                            <p class="text-sm text-neutral-700">橙子非常新鲜，口感很好，甜度适中，水分充足。包装也很用心，没有压坏的情况。孩子很喜欢吃，下次还会购买。</p>
+                            <p class="text-sm text-neutral-700" data-i18n="review_1_content">橙子非常新鲜，口感很好，甜度适中，水分充足。包装也很用心，没有压坏的情况。孩子很喜欢吃，下次还会购买。</p>
                         </div>
                         <div class="mt-2 flex gap-2">
                             <div class="w-16 h-16 bg-neutral-100 rounded overflow-hidden">
-                                <img src="https://p11-doubao-search-sign.byteimg.com/labis/image/f46a31d94aad051840dceffc6dba1a30~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=4NZj4gkEbh95C1lFJHmAuvqpIRQ%3D" alt="用户评价图片" class="w-full h-full object-cover">
+                                <img src="https://p11-doubao-search-sign.byteimg.com/labis/image/f46a31d94aad051840dceffc6dba1a30~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=4NZj4gkEbh95C1lFJHmAuvqpIRQ%3D" alt="用户评价图片" data-i18n-alt="alt_review_image" class="w-full h-full object-cover">
                             </div>
                             <div class="w-16 h-16 bg-neutral-100 rounded overflow-hidden">
-                                <img src="https://p3-doubao-search-sign.byteimg.com/ecom-shop-material/png_m_24adb1ff714c8dd8ef245086ef7531f6_sx_1836435_www1200-1200~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=kG27H7FC53togvKjKO1VNPayr4w%3D" alt="用户评价图片" class="w-full h-full object-cover">
+                                <img src="https://p3-doubao-search-sign.byteimg.com/ecom-shop-material/png_m_24adb1ff714c8dd8ef245086ef7531f6_sx_1836435_www1200-1200~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=kG27H7FC53togvKjKO1VNPayr4w%3D" alt="用户评价图片" data-i18n-alt="alt_review_image" class="w-full h-full object-cover">
                             </div>
                         </div>
                     </div>
@@ -481,7 +488,7 @@
                                     <span class="text-xs text-neutral-500">李</span>
                                 </div>
                                 <div class="ml-2">
-                                    <div class="text-xs font-medium">李女士</div>
+                                    <div class="text-xs font-medium" data-i18n="review_2_name">李女士</div>
                                     <div class="flex text-yellow-400 text-xs mt-1">
                                         <i class="fa fa-star"></i>
                                         <i class="fa fa-star"></i>
@@ -494,7 +501,7 @@
                             <div class="text-xs text-neutral-400">2023-11-08</div>
                         </div>
                         <div class="mt-2">
-                            <p class="text-sm text-neutral-700">橙子收到了，很新鲜，但是有几个稍微有点青，放了两天后就变黄了，甜度也提高了。总体来说还是不错的，性价比高。</p>
+                            <p class="text-sm text-neutral-700" data-i18n="review_2_content">橙子收到了，很新鲜，但是有几个稍微有点青，放了两天后就变黄了，甜度也提高了。总体来说还是不错的，性价比高。</p>
                         </div>
                     </div>
                     
@@ -506,7 +513,7 @@
                                     <span class="text-xs text-neutral-500">王</span>
                                 </div>
                                 <div class="ml-2">
-                                    <div class="text-xs font-medium">王女士</div>
+                                    <div class="text-xs font-medium" data-i18n="review_3_name">王女士</div>
                                     <div class="flex text-yellow-400 text-xs mt-1">
                                         <i class="fa fa-star"></i>
                                         <i class="fa fa-star"></i>
@@ -519,18 +526,18 @@
                             <div class="text-xs text-neutral-400">2023-11-05</div>
                         </div>
                         <div class="mt-2">
-                            <p class="text-sm text-neutral-700">这是我第三次购买了，橙子的品质一直很稳定，新鲜度高，口感好，家里人都很喜欢。团长服务也很好，送货及时，包装完好。</p>
+                            <p class="text-sm text-neutral-700" data-i18n="review_3_content">这是我第三次购买了，橙子的品质一直很稳定，新鲜度高，口感好，家里人都很喜欢。团长服务也很好，送货及时，包装完好。</p>
                         </div>
                         <div class="mt-2 flex gap-2">
                             <div class="w-16 h-16 bg-neutral-100 rounded overflow-hidden">
-                                <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1060959709442080891~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821261&x-signature=idNQHBKnvenwNgqX2BWV4dvktkk%3D" alt="用户评价图片" class="w-full h-full object-cover">
+                                <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1060959709442080891~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821261&x-signature=idNQHBKnvenwNgqX2BWV4dvktkk%3D" alt="用户评价图片" data-i18n-alt="alt_review_image" class="w-full h-full object-cover">
                             </div>
                         </div>
                     </div>
                     
                     <!-- 查看更多评价 -->
                     <div class="text-center mt-4">
-                        <button class="text-primary text-sm flex items-center justify-center mx-auto">
+                        <button class="text-primary text-sm flex items-center justify-center mx-auto" data-i18n="btn_more_reviews">
                             查看更多评价
                             <i class="fa fa-angle-down ml-1"></i>
                         </button>
@@ -543,28 +550,28 @@
         <!-- 推荐商品 -->
         <section class="bg-white py-4 mt-2">
             <div class="container mx-auto px-4">
-                <h3 class="text-base font-bold mb-3">猜你喜欢</h3>
+                <h3 class="text-base font-bold mb-3" data-i18n="title_recommend">猜你喜欢</h3>
                 <div class="grid grid-cols-2 gap-3">
                     <!-- 推荐商品1 -->
                     <a href="detail.html?id=5&name=新鲜水果拼盘%20精选6种时令水果&price=39.9&originalPrice=49.9&sales=23000&image=https%3A%2F%2Fp11-doubao-search-sign.byteimg.com%2Flabis%2Fb36887421500fd1e1bf53ac9563872d4~tplv-be4g95zd3a-image.jpeg%3Frk3s%3D542c0f93%26x-expires%3D1780821242%26x-signature%3DFSp3fHlPDf3GiBBD8hJDfYXtE7w%253D" class="bg-white rounded-lg overflow-hidden shadow-sm block">
-                        <img src="https://p11-doubao-search-sign.byteimg.com/labis/b36887421500fd1e1bf53ac9563872d4~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=FSp3fHlPDf3GiBBD8hJDfYXtE7w%3D" alt="新鲜水果拼盘" class="w-full h-32 object-cover">
+                        <img src="https://p11-doubao-search-sign.byteimg.com/labis/b36887421500fd1e1bf53ac9563872d4~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=FSp3fHlPDf3GiBBD8hJDfYXtE7w%3D" alt="新鲜水果拼盘" data-i18n-alt="alt_rec_1" class="w-full h-32 object-cover">
                         <div class="p-2">
-                            <h4 class="text-xs font-medium line-clamp-2 h-8">新鲜水果拼盘 精选6种时令水果</h4>
+                            <h4 class="text-xs font-medium line-clamp-2 h-8" data-i18n="rec_prod_1_title">新鲜水果拼盘 精选6种时令水果</h4>
                             <div class="flex justify-between items-center mt-1">
                                 <span class="text-secondary font-bold text-sm">¥39.9</span>
-                                <span class="text-xs text-neutral-400">已售2.3万件</span>
+                                <span class="text-xs text-neutral-400" data-i18n="sold_23k">已售2.3万件</span>
                             </div>
                         </div>
                     </a>
                     
                     <!-- 推荐商品2 -->
                     <a href="detail.html?id=7&name=有机蔬菜组合%20当季新鲜%205种蔬菜混装&price=29.9&originalPrice=39.9&sales=18000&image=https%3A%2F%2Fp11-doubao-search-sign.byteimg.com%2Ftos-cn-i-be4g95zd3a%2F1981926772013924353~tplv-be4g95zd3a-image.jpeg%3Frk3s%3D542c0f93%26x-expires%3D1780821242%26x-signature%3DREUu%252BSJhIOib0pBmxbsc3ILWk7g%253D" class="bg-white rounded-lg overflow-hidden shadow-sm block">
-                        <img src="https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1981926772013924353~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=REUu%2BSJhIOib0pBmxbsc3ILWk7g%3D" alt="有机蔬菜组合" class="w-full h-32 object-cover">
+                        <img src="https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1981926772013924353~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1780821242&x-signature=REUu%2BSJhIOib0pBmxbsc3ILWk7g%3D" alt="有机蔬菜组合" data-i18n-alt="alt_rec_2" class="w-full h-32 object-cover">
                         <div class="p-2">
-                            <h4 class="text-xs font-medium line-clamp-2 h-8">有机蔬菜组合 当季新鲜 5种蔬菜混装</h4>
+                            <h4 class="text-xs font-medium line-clamp-2 h-8" data-i18n="rec_prod_2_title">有机蔬菜组合 当季新鲜 5种蔬菜混装</h4>
                             <div class="flex justify-between items-center mt-1">
                                 <span class="text-secondary font-bold text-sm">¥29.9</span>
-                                <span class="text-xs text-neutral-400">已售1.8万件</span>
+                                <span class="text-xs text-neutral-400" data-i18n="sold_18k">已售1.8万件</span>
                             </div>
                         </div>
                     </a>
@@ -584,21 +591,21 @@
                             <path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/>
                             <path d="M21 16v2a4 4 0 0 1-4 4h-5"/>
                         </svg>
-                        <span class="text-[10px]">客服</span>
+                        <span class="text-[10px]" data-i18n="btn_service">客服</span>
                     </a>
                     <button id="fav-btn" class="flex flex-col items-center text-neutral-500 hover:text-secondary transition-colors group" onclick="toggleFav()">
                         <!-- Lucide Heart Icon -->
                         <svg id="fav-icon" class="w-6 h-6 mb-0.5 stroke-neutral-500 group-hover:stroke-secondary transition-colors" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
                         </svg>
-                        <span class="text-[10px]">收藏</span>
+                        <span class="text-[10px]" data-i18n="btn_fav">收藏</span>
                     </button>
                 </div>
                 <div class="flex-1 flex items-center space-x-2">
-                    <button id="add-to-cart-btn" class="flex-1 bg-primary text-white rounded-full h-10 text-sm font-medium shadow-sm hover:bg-green-600 transition-colors">
+                    <button id="add-to-cart-btn" class="flex-1 bg-primary text-white rounded-full h-10 text-sm font-medium shadow-sm hover:bg-green-600 transition-colors" data-i18n="btn_add_cart">
                         加入购物车
                     </button>
-                    <button id="buy-now-btn" class="flex-1 bg-secondary text-white rounded-full h-10 text-sm font-medium shadow-sm hover:bg-orange-600 transition-colors">
+                    <button id="buy-now-btn" class="flex-1 bg-secondary text-white rounded-full h-10 text-sm font-medium shadow-sm hover:bg-orange-600 transition-colors" data-i18n="btn_buy_now">
                         立即购买
                     </button>
                 </div>
@@ -694,7 +701,7 @@
                 icon.classList.add('scale-110');
                 setTimeout(() => icon.classList.remove('scale-110'), 200);
                 
-                alert('已收藏商品');
+                alert(translations[localStorage.getItem('preferred_language') || 'en']['alert_fav_added']);
             } else {
                 // Inactive state: Outline neutral heart
                 icon.setAttribute('fill', 'none');
@@ -704,7 +711,7 @@
                 
                 text.className = 'text-[10px]';
                 
-                alert('已取消收藏');
+                alert(translations[localStorage.getItem('preferred_language') || 'en']['alert_fav_removed']);
             }
         }
         
@@ -712,7 +719,7 @@
         const addToCartBtn = document.getElementById('add-to-cart-btn');
         addToCartBtn.addEventListener('click', function() {
             // 这里不再需要读取 quantityInput，默认为 1
-            alert(`已成功加入购物车，数量：1`);
+            alert(translations[localStorage.getItem('preferred_language') || 'en']['alert_cart_added']);
         });
         
         // 立即购买
@@ -738,6 +745,319 @@
             // 跳转到确认订单页
             window.location.href = '../orders/checkout.html?' + params.toString();
         });
+
+        // 多语言支持
+        const translations = {
+            'en': {
+                'placeholder_search': 'Search products',
+                'label_limited_offer': 'Limited Offer',
+                'label_monthly_sales': 'Monthly Sales 5000+',
+                'label_shipping_time': '48h Shipping',
+                'label_guarantee': 'Fake 1 Compensate 4',
+                'service_compensation': 'Damaged Fruit Compensation',
+                'label_discount': 'Discount',
+                'label_shop_coupon': 'Shop Coupon',
+                'coupon_100_10': 'Over 100 get 10 off',
+                'label_get_coupon': 'Get Coupon',
+                'label_specs': 'Specs',
+                'label_selected': 'Selected',
+                'spec_5kg': '5kg Pack',
+                'qty_1': '1 Pc',
+                'label_service': 'Service',
+                'service_free_shipping': 'Free Shipping',
+                'tab_details': 'Details',
+                'tab_reviews': 'Reviews',
+                'title_details': 'Product Details',
+                'detail_origin': 'Direct from Origin',
+                'title_specs': 'Specifications',
+                'spec_brand': 'Brand',
+                'brand_name': 'Farm Fresh',
+                'spec_origin_loc': 'Origin',
+                'origin_yunnan': 'Xinping, Yunnan',
+                'spec_net_weight': 'Net Weight',
+                'weight_5kg': '5kg',
+                'spec_shelf_life': 'Shelf Life',
+                'life_15_days': '15 Days',
+                'spec_storage': 'Storage',
+                'storage_method': 'Room Temp / Refrigerated',
+                'title_suggestion': 'Serving Suggestion',
+                'suggestion_text': 'After receiving, it is recommended to let the oranges sit for 2-3 days to sweeten for better taste.',
+                'title_notice': 'Notice',
+                'notice_text': 'Fresh products cannot be rejected. If there are quality issues, please contact customer service within 24 hours of receipt.',
+                'title_reviews': 'Reviews',
+                'review_rate': '98% Positive',
+                'review_all': 'All (128)',
+                'review_latest': 'Latest (56)',
+                'review_pic': 'With Pics (32)',
+                'btn_more_reviews': 'View More Reviews',
+                'title_recommend': 'You May Also Like',
+                'sold_23k': 'Sold 23k',
+                'sold_18k': 'Sold 18k',
+                'rec_prod_1_title': 'Fresh Fruit Platter 6 Seasonal Fruits',
+                'rec_prod_2_title': 'Organic Vegetable Combo Seasonal Fresh 5 Types',
+                'btn_service': 'Service',
+                'btn_fav': 'Favorite',
+                'btn_add_cart': 'Add to Cart',
+                'btn_buy_now': 'Buy Now',
+                'alert_fav_added': 'Added to favorites',
+                'alert_fav_removed': 'Removed from favorites',
+                'alert_cart_added': 'Added to cart, Quantity: 1',
+                'label_organic_desc': 'Organic · Pesticide-free · Naturally Ripened',
+                'coupon_29_5': '¥5 off over ¥29',
+                'coupon_new_3': 'New customer ¥3 off',
+                'label_select': 'Select',
+                'loading': 'Loading...',
+                'service_refund': 'Fast Refund',
+                'service_trace': 'Full Traceability',
+                'title_trace': 'Traceability Record',
+                'farmer_name': 'Li Jianguo',
+                'label_certified_farmer': 'Certified Farmer',
+                'farmer_stats': 'Experience: 15 Years | Credit Score: 98',
+                'farmer_loc': 'Xinping Alpine Base, Yuxi, Yunnan',
+                'trace_step_1': 'Harvesting',
+                'trace_desc_1': 'Sugar level qualified, hand-picked',
+                'trace_step_2': 'Sorting & Packing',
+                'trace_desc_2': 'Sorted by smart machine',
+                'trace_step_3': 'Pesticide Test',
+                'trace_passed': 'Passed',
+                'btn_view_full_trace': 'View Full Traceability Report',
+                'tab_reviews_count': 'Reviews (234)',
+                'title_intro': 'Product Introduction',
+                'text_intro_1': 'Yunnan Alpine Sugar Oranges are grown at an altitude of 1800 meters, with large temperature difference between day and night, sufficient sunshine, and fertile soil, very suitable for orange growth. We use organic planting methods, no chemical pesticides and fertilizers, allowing oranges to grow and ripen naturally.',
+                'text_intro_2': 'The fruit is full, the skin is thin and smooth, the flesh is tender and juicy, high sweetness, refreshing taste, rich in Vitamin C and various minerals, an ideal choice for your healthy life.',
+                'spec_origin': 'Origin',
+                'spec_origin_value': 'Xinping, Yuxi, Yunnan',
+                'spec_unit': 'Spec',
+                'spec_unit_value': '5kg (approx. 12-15 pcs)',
+                'spec_storage': 'Storage',
+                'spec_storage_value': 'Room temperature away from light, or refrigerated',
+                'spec_shelf_life': 'Shelf Life',
+                'spec_shelf_life_value': '15 Days',
+                'title_suggestion': 'Serving Suggestion',
+                'suggestion_1': '1. After receiving, it is recommended to let the oranges sit for 2-3 days to sweeten for better taste.',
+                'suggestion_2': '2. Wash with clean water before eating. Can be eaten with peel, which is rich in essential oils.',
+                'suggestion_3': '3. Can also be juiced, or used in salads, desserts, etc.',
+                'rating_5_star': '5 Stars',
+                'default_product_title': 'Yunnan Alpine Sugar Oranges Freshly Picked Pesticide-free',
+                'default_sales': 'Sold 12k pcs',
+                'reviews_suffix': 'Reviews',
+                'sold_prefix': 'Sold ',
+                'sold_unit': ' pcs',
+                'star_5': '5 Stars',
+                'star_4': '4 Stars',
+                'star_3': '3 Stars',
+                'star_2': '2 Stars',
+                'star_1': '1 Star',
+                'tag_fresh': 'Fresh(124)',
+                'tag_sweet': 'High Sweetness(98)',
+                'tag_juicy': 'Juicy(87)',
+                'tag_tasty': 'Tasty(76)',
+                'tag_packing': 'Good Packing(54)',
+                'review_1_name': 'Mr. Zhang',
+                'review_1_content': 'The oranges are very fresh, taste great, moderate sweetness, and plenty of juice. The packaging is also very careful, no damage. The kids love them, will buy again.',
+                'review_2_name': 'Ms. Li',
+                'review_2_content': 'Received the oranges, very fresh, but a few are slightly green. After keeping for two days, they turned yellow and sweetness increased. Overall good, good value.',
+                'review_3_name': 'Ms. Wang',
+                'review_3_content': 'This is my third purchase, quality is always stable, high freshness, good taste, family loves them. Group leader service is also good, timely delivery, intact packaging.',
+                'title_back': 'Back',
+                'title_share': 'Share',
+                'title_more': 'More',
+                'alt_product_image': 'Product Image',
+                'alt_detail_image': 'Product Detail Image',
+                'alt_farmer': 'Farmer',
+                'alt_review_image': 'Review Image',
+                'alt_rec_1': 'Fresh Fruit Platter',
+                'alt_rec_2': 'Organic Vegetable Combo',
+                'title_suffix': 'Product Details'
+            },
+            'zh': {
+                'placeholder_search': '搜索商品',
+                'label_limited_offer': '限时特惠',
+                'label_monthly_sales': '月销 5000+',
+                'label_shipping_time': '48小时发货',
+                'label_guarantee': '假一赔四',
+                'service_compensation': '坏果包赔',
+                'label_discount': '优惠',
+                'label_shop_coupon': '店铺优惠券',
+                'coupon_100_10': '满100减10',
+                'label_get_coupon': '领券',
+                'label_specs': '规格',
+                'label_selected': '已选',
+                'spec_5kg': '5kg装',
+                'qty_1': '1个',
+                'label_service': '服务',
+                'service_free_shipping': '包邮',
+                'tab_details': '商品详情',
+                'tab_reviews': '用户评价',
+                'title_details': '商品详情',
+                'detail_origin': '产地直供',
+                'title_specs': '规格参数',
+                'spec_brand': '品牌',
+                'brand_name': '农鲜优选',
+                'spec_origin_loc': '产地',
+                'origin_yunnan': '云南新平',
+                'spec_net_weight': '净含量',
+                'weight_5kg': '5kg',
+                'spec_shelf_life': '保质期',
+                'life_15_days': '15天',
+                'spec_storage': '贮存方式',
+                'storage_method': '常温/冷藏',
+                'title_suggestion': '食用建议',
+                'suggestion_text': '橙子收到后，建议先放置2-3天，让其糖化，口感更佳。',
+                'title_notice': '温馨提示',
+                'notice_text': '生鲜产品不接受拒收，如有质量问题请在签收后24小时内联系客服处理。',
+                'title_reviews': '用户评价',
+                'review_rate': '好评度 98%',
+                'review_all': '全部(128)',
+                'review_latest': '最新(56)',
+                'review_pic': '有图(32)',
+                'btn_more_reviews': '查看更多评价',
+                'title_recommend': '猜你喜欢',
+                'sold_23k': '已售2.3万件',
+                'sold_18k': '已售1.8万件',
+                'rec_prod_1_title': '新鲜水果拼盘 精选6种时令水果',
+                'rec_prod_2_title': '有机蔬菜组合 当季新鲜 5种蔬菜混装',
+                'btn_service': '客服',
+                'btn_fav': '收藏',
+                'btn_add_cart': '加入购物车',
+                'btn_buy_now': '立即购买',
+                'alert_fav_added': '已收藏商品',
+                'alert_fav_removed': '已取消收藏',
+                'alert_cart_added': '已成功加入购物车，数量：1',
+                'label_organic_desc': '有机认证 · 无农药 · 自然成熟',
+                'coupon_29_5': '满29减5',
+                'coupon_new_3': '新客立减3',
+                'label_select': '选择',
+                'loading': '加载中...',
+                'service_refund': '极速退款',
+                'service_trace': '全程溯源',
+                'title_trace': '溯源档案',
+                'farmer_name': '李建国',
+                'label_certified_farmer': '认证农户',
+                'farmer_stats': '种植年限：15年 | 信用分：98',
+                'farmer_loc': '云南省玉溪市新平县高山种植基地',
+                'trace_step_1': '果实采摘',
+                'trace_desc_1': '糖度检测达标，人工采摘',
+                'trace_step_2': '分拣包装',
+                'trace_desc_2': '通过智能分选机筛选果径',
+                'trace_step_3': '农残检测',
+                'trace_passed': '检测合格',
+                'btn_view_full_trace': '查看完整溯源报告',
+                'tab_reviews_count': '用户评价(234)',
+                'title_intro': '商品介绍',
+                'text_intro_1': '云南高山冰糖橙，种植于海拔1800米的高山地区，这里昼夜温差大，光照充足，土壤肥沃，非常适合橙子生长。我们采用有机种植方式，不使用任何化学农药和化肥，让橙子自然生长，自然成熟。',
+                'text_intro_2': '冰糖橙果实饱满，果皮薄而光滑，果肉细嫩多汁，甜度高，口感清爽，富含维生素C和多种矿物质，是您健康生活的理想选择。',
+                'spec_origin': '产地',
+                'spec_origin_value': '云南省玉溪市新平县',
+                'spec_unit': '规格',
+                'spec_unit_value': '5斤装（约12-15个）',
+                'spec_storage': '储存方式',
+                'spec_storage_value': '常温避光保存，或冷藏',
+                'spec_shelf_life': '保质期',
+                'spec_shelf_life_value': '15天',
+                'title_suggestion': '食用建议',
+                'suggestion_1': '1. 橙子收到后，建议先放置2-3天，让其糖化，口感更佳。',
+                'suggestion_2': '2. 食用前用清水洗净，可连皮一起食用，皮中含有丰富的精油。',
+                'suggestion_3': '3. 也可榨汁饮用，或制作沙拉、甜点等。',
+                'rating_5_star': '5星',
+                'default_product_title': '云南高山冰糖橙 新鲜采摘 无农药种植',
+                'default_sales': '已售 1.2万件',
+                'reviews_suffix': '条评价',
+                'sold_prefix': '已售 ',
+                'sold_unit': '件',
+                'star_5': '5星',
+                'star_4': '4星',
+                'star_3': '3星',
+                'star_2': '2星',
+                'star_1': '1星',
+                'tag_fresh': '新鲜(124)',
+                'tag_sweet': '甜度高(98)',
+                'tag_juicy': '多汁(87)',
+                'tag_tasty': '口感好(76)',
+                'tag_packing': '包装好(54)',
+                'review_1_name': '张先生',
+                'review_1_content': '橙子非常新鲜，口感很好，甜度适中，水分充足。包装也很用心，没有压坏的情况。孩子很喜欢吃，下次还会购买。',
+                'review_2_name': '李女士',
+                'review_2_content': '橙子收到了，很新鲜，但是有几个稍微有点青，放了两天后就变黄了，甜度也提高了。总体来说还是不错的，性价比高。',
+                'review_3_name': '王女士',
+                'review_3_content': '这是我第三次购买了，橙子的品质一直很稳定，新鲜度高，口感好，家里人都很喜欢。团长服务也很好，送货及时，包装完好。',
+                'title_back': '返回',
+                'title_share': '分享',
+                'title_more': '更多',
+                'alt_product_image': '商品图片',
+                'alt_detail_image': '商品详情图',
+                'alt_farmer': '农户',
+                'alt_review_image': '用户评价图片',
+                'alt_rec_1': '新鲜水果拼盘',
+                'alt_rec_2': '有机蔬菜组合',
+                'title_suffix': '商品详情'
+            }
+        };
+
+        function setLanguage(lang) {
+            const elements = document.querySelectorAll('[data-i18n]');
+            elements.forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    if (el.tagName === 'INPUT' && el.getAttribute('placeholder')) {
+                        el.placeholder = translations[lang][key];
+                    } else {
+                        el.textContent = translations[lang][key];
+                    }
+                }
+            });
+
+            // Handle data-i18n-alt
+            document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+                const key = el.getAttribute('data-i18n-alt');
+                if (translations[lang] && translations[lang][key]) {
+                    el.alt = translations[lang][key];
+                }
+            });
+
+            // Handle data-i18n-title
+            document.querySelectorAll('[data-i18n-title]').forEach(el => {
+                const key = el.getAttribute('data-i18n-title');
+                if (translations[lang] && translations[lang][key]) {
+                    el.title = translations[lang][key];
+                }
+            });
+
+            // Handle data-i18n-aria-label
+            document.querySelectorAll('[data-i18n-aria-label]').forEach(el => {
+                const key = el.getAttribute('data-i18n-aria-label');
+                if (translations[lang] && translations[lang][key]) {
+                    el.setAttribute('aria-label', translations[lang][key]);
+                }
+            });
+
+            // Update page title suffix if needed
+            if (translations[lang] && translations[lang]['title_suffix']) {
+                 const currentTitle = document.title.split(' - ')[0];
+                 document.title = currentTitle + ' - ' + translations[lang]['title_suffix'];
+            } else if (translations[lang] && translations[lang]['title_details']) {
+                 // Fallback if we just want to set the whole title
+                 // But here the title is dynamic "Product Name - Details"
+            }
+
+            document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+            localStorage.setItem('preferred_language', lang);
+            
+            const langBtn = document.getElementById('lang-toggle');
+            if(langBtn) {
+                langBtn.textContent = lang === 'en' ? 'EN' : '中文';
+            }
+        }
+
+        function toggleLanguage() {
+            const currentLang = localStorage.getItem('preferred_language') || 'en';
+            const newLang = currentLang === 'en' ? 'zh' : 'en';
+            setLanguage(newLang);
+        }
+
+        // Initialize language
+        const savedLang = localStorage.getItem('preferred_language') || 'en';
+        setLanguage(savedLang);
     </script>
 </body>
 </html>
